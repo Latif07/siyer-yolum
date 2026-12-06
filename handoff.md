@@ -1,6 +1,6 @@
 # Oturum Devir Notu — Siyer Yolum
 
-> Son güncelleme: 2026-12-06 · Son commit: `ecebc98` (main) · Her hafta güncellenir (aşağıdaki "Haftalık güncelleme" bölümüne bak).
+> Son güncelleme: 2026-12-06 · Son commit: bkz. `git log` (ekran sadeleştirme dahil) (main) · Her hafta güncellenir (aşağıdaki "Haftalık güncelleme" bölümüne bak).
 > Yeni oturumda önce bu dosyayı oku, sonra `CLAUDE.md`'yi.
 
 ## 01 · Hedef
@@ -40,6 +40,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 7. Kendi SVG çizimleri (12 gerçekçi + 12 çocuksu); resim açıklamaları sayfa sonu "Kaynaklar"a taşındı.
 8. Uzman toplantısı yol haritası (6 madde) → v0.2.0 (bkz. 02).
 9. Hesap girişi + bulut eşitleme.
+10. Ekran sadeleştirme: sekmeler 4→3 (Bugün, Yol, Ben); Sınavlar ve İlerleme ekranları kaldırıldı; dönem sınavı Yol'da dönemin sonunda; Yol dönemleri akordeon (mevcut dönem açık); Ana ekran tek 'Devam et' kartı + ilerleme çubuğu; seri/ilerleme özeti Ben'de; ders ekranında harita+foto katlanır (çocukta kapalı).
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
@@ -57,15 +58,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 | Âyet metinleri | Kur'an Yolum verisinden alındı; **Diyanet'e karşı elle doğrulanmadı**. |
 
 ## 06 · Sıradaki adım
-**A. Ekran sadeleştirme (kullanıcı istedi: "fazla ekran olmasın, gerekirse baştan yazarız").** 2026-12-06 ekran incelemesinin bulguları (tek oturumda yapılan inceleme; çok ajanlı toplantı yapılmadı, istenirse yapılır):
-- **Ana ekran** şişkin: günün bilgisi + Devam et + üç kart (Yol/Sınav/İlerleme). Son ikisi alt sekmeyle aynı işi yapıyor → kaldır; ilerleme halkasını "Devam et" kartına koy; tekrar kartı yalnız zamanı gelince görünsün.
-- **İlerleme** ayrı ekran, "Ben" altında gömülü; dönem çubukları Yol'da zaten var → ekranı kaldır; seri + toplam ilerleme "Ben" üstüne (veya Bugün'e) özet olarak.
-- **Sınavlar** sekmesi: 9 bölüm sınavı ayrı sekme. Öneri: her dönemin sonuna Yol'da "Dönem sınavı" düğümü; sekme sayısı 4 → 3 (Bugün, Yol, Ben).
-- **Yol**: 52 ders tek uzun liste → dönemleri akordeon yap, yalnız mevcut dönem açık.
-- **Ders** ekranı çok uzun (çizim, harita, foto, zaman çizelgesi, âyet, düşün, ayrıntı, kaynaklar): sırayı sadeleştir; harita/foto/ayrıntıyı katlanır yap, çocuk modunda daha az blok.
-- **Mod/Dil**: mod her üst çubukta, dil yalnız "Ben"de → ilk açılışta tek seferlik seçim, sonra yalnız "Ben".
-- Hedef ekran sayısı: Bugün, Yol, Ders, Soru, Ben (+ mola/kapı örtü kartları). Şu an: ana, yol, ders, soru, sinavlar, sinav, ilerleme, ben, tekrar, mola, kapı.
-- Yapınca: `EKRAN`/`SEKME`/`SEKME_EKRAN`, smoke `EKRANLAR` ve bu dosya güncellenir.
+**A. Ekran sadeleştirme: yapıldı (bkz. 04-10).** Kalanlar: ders ekranını daha da kısalt (çocuk modunda daha az blok); mod/dil için ilk açılışta tek seferlik seçim; gerçek telefonda kullanıcı testi.
 
 **B. Doğrulamalar:** gerçek hesapla giriş + eşitleme dene; Firestore kuralı; Firebase Authorized domains'e `latif07.github.io`; âyet metinlerini Diyanet'le karşılaştır; son Pages çalıştırması başarılı mı bak.
 

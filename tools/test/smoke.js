@@ -11,7 +11,7 @@ const sunucu = http.createServer((q, r) => {
   r.writeHead(200, { 'Content-Type': TIP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 // Çizilmesi gereken ekranlar. Yeni ekran eklenince buraya ekle.
-const EKRANLAR = [['ana'], ['yol'], ['sinavlar'], ['ilerleme'], ['ben'], ['tekrar'], ['mola']];
+const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola']];
 
 (async () => {
   await new Promise(c => sunucu.listen(0, c));

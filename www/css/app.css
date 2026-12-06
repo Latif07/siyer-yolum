@@ -144,3 +144,8 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .mealay { margin: 0 0 6px; line-height: 1.6; } .ayet small { color: var(--soluk); }
 .dusun p { margin: 0; line-height: 1.6; font-style: italic; }
 .nazik { text-align: left; } .tekrar-kart { border-left: 4px solid var(--renk, #0f5a47); }
+
+/* Yol: dönemler akordeon, dönem sınavı düğümü */
+.donem > summary { list-style: none; cursor: pointer; } .donem > summary::-webkit-details-marker { display: none; }
+.donem > summary h2 { position: relative; padding-right: 42px; } .donem > summary h2::after { content: '▾'; position: absolute; right: 16px; top: 12px; opacity: .85; } .donem:not([open]) > summary h2::after { content: '▸'; }
+.sinav-dugum button { border-style: dashed; }
