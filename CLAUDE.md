@@ -2,6 +2,9 @@
 
 Peygamberimizin hayatını ve dört halife dönemini adım adım anlatan Capacitor/Android uygulaması (Kur'an Yolum ile aynı mimari). Saf JS, derleme adımı yok. Web kodu: `www/`.
 
+## Devir
+- Oturum başında `handoff.md` oku (hedef, son durum, hatalar, sıradaki adım). İş bitince/haftalık güncelle.
+
 ## Kurallar
 - Cevaplar kısa olsun; istenmeyen refactor yapma.
 - İçerik `www/js/data.js` içinde (dönemler, dersler, sorular, harita, "daha fazla bilgi"). Tarih ve olaylar TDV İslâm Ansiklopedisi «Muhammed» maddesi ve kronolojisine göre yazılır (islamansiklopedisi.org.tr/muhammed); farklı rivayet varsa ikisi de yazılır. Kaynak uydurma, video adresi uydurma.
