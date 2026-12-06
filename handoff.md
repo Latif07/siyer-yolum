@@ -62,7 +62,9 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 **B. Doğrulamalar:** gerçek hesapla giriş + eşitleme dene; Firestore kuralı; Firebase Authorized domains'e `latif07.github.io`; âyet metinlerini Diyanet'le karşılaştır; son Pages çalıştırması başarılı mı bak.
 
-**C. İçerik/görsel açıkları:** erken çocukluk dersleri ve Hudeybiye/Fetih/Tebük/Mûte/Hayber için çizim; eksik fotoğraflar; Uhud ok çizimi küçük/sıkışık; Siyer Atlası izin talebi kullanıcıda bekliyor.
+**C0. "Daha fazla bilgi" genişletme (devam ediyor):** `www/js/detay-ek.js` içinde `EK(id,[TR],[EN])` ile mevcut ayrıntıya paragraf eklenir (kaynak: scratchpad'deki DİA önbelleği; yeniden almak için `curl -A curl/8 https://islamansiklopedisi.org.tr/<slug>`). Yapılan 15 ders: siyer-ilmi…omer-islam (giriş, çocukluk, gençlik, vahiy, gizli, habese). Kalan: acik, boykot, huzun, taif, isra, akabe ile tüm Medine, Aile ve Halifeler dersleri (≈37). Hedef: ders başına ≈1500+ karakter, yalnız okunmuş kaynaktan.
+
+**C. İçerik/görsel açıkları:** büyük modda daha fazla/gerçek görsel isteniyor: Siyer Atlası izin olmadan kullanılamaz; yapılabilir olan: lisans doğrulamalı yeni Commons fotoğrafları (31 dersin fotoğrafı yok).  erken çocukluk dersleri ve Hudeybiye/Fetih/Tebük/Mûte/Hayber için çizim; eksik fotoğraflar; Uhud ok çizimi küçük/sıkışık; Siyer Atlası izin talebi kullanıcıda bekliyor.
 
 **D. Ertelenenler:** kıraat/ses; ebeveyn süre sınırı; boşluk doldurma tipi soru.
 
