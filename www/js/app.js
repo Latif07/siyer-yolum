@@ -9,7 +9,8 @@
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
   const S = { mod: 'buyuk', tema: 'oto', biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
-  try { Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
+  let KAYITLI = false;
+  try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
   window.DIL = S.dil;
   const T = (tr, en) => (S.dil === 'en' ? en : tr);
@@ -108,7 +109,7 @@
 
   // ------------------------------------------------------------ yönlendirme (Kur'an Yolum'daki ekran yığını)
   const EKRAN = {};
-  let yigin = [['ana', []]];
+  let yigin = [[KAYITLI || S.hosgeldin ? 'ana' : 'ilk', []]];
   function git(ad, ...a) { yigin.push([ad, a]); ciz(); window.scrollTo(0, 0); }
   function geri() { if (yigin.length > 1) { yigin.pop(); ciz(); window.scrollTo(0, 0); } }
   function sekme(ad, ...a) { yigin = [[ad, a]]; ciz(); window.scrollTo(0, 0); }
@@ -129,7 +130,7 @@
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
   const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben' };
-  const TAM_EKRAN = ['ders', 'soru'];
+  const TAM_EKRAN = ['ders', 'soru', 'ilk'];
   function altMenu(ad) {
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
     document.body.classList.toggle('tam', TAM_EKRAN.includes(ad));
@@ -375,6 +376,19 @@
       b.dataset.i = i; $('#sec').append(b); });
   };
 
+  // İlk açılış: dil ve mod tek seferde seçilir (sonra yalnız "Ben" ekranından değişir)
+  EKRAN.ilk = function () {
+    app.innerHTML = `<main style="padding-top:40px"><div style="text-align:center;margin-bottom:20px"><span class="logo" style="display:inline-block;transform:scale(1.8);margin-bottom:14px">${IKON.ay}</span><h1 style="margin:0">Siyer Yolum</h1><p class="soluk">${T('Peygamberimizin hayatını adım adım öğren', 'Learn the Prophet’s life step by step')}</p></div>
+      <p class="baslik">Dil / Language</p>
+      <div class="secim" style="grid-template-columns:repeat(2,1fr)"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
+      <p class="baslik">${T('Kim okuyacak?', 'Who is reading?')}</p>
+      <div class="secim" style="grid-template-columns:repeat(2,1fr)"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Büyük', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
+      <p class="soluk kucukyazi">${T('Daha sonra “Ben” ekranından değiştirebilirsin.', 'You can change this later in “Me”.')}</p>
+      <button class="btn" id="basla">${T('Başla', 'Start')} ${ik('ileri')}</button></main>`;
+    app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));
+    app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
+    $('#basla').onclick = () => { S.hosgeldin = 1; kaydet(); sekme('ana'); };
+  };
   EKRAN.tekrar = function () {
     const l = tekrarSorulari(); if (!l.length) return sekme('ana');
     Q = { S: l, anahtar: 't-tekrar', ileri: null, baslik: T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Kısa tekrar', cocuk() ? 'Do you remember?' : 'Quick review'), renk: '#0f5a47', k: 0, puan: 0 };

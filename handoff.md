@@ -40,7 +40,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 7. Kendi SVG çizimleri (12 gerçekçi + 12 çocuksu); resim açıklamaları sayfa sonu "Kaynaklar"a taşındı.
 8. Uzman toplantısı yol haritası (6 madde) → v0.2.0 (bkz. 02).
 9. Hesap girişi + bulut eşitleme.
-10. Ekran sadeleştirme: sekmeler 4→3 (Bugün, Yol, Ben); Sınavlar ve İlerleme ekranları kaldırıldı; dönem sınavı Yol'da dönemin sonunda; Yol dönemleri akordeon (mevcut dönem açık); Ana ekran tek 'Devam et' kartı + ilerleme çubuğu; seri/ilerleme özeti Ben'de; ders ekranında harita+foto katlanır (çocukta kapalı).
+10. Ekran sadeleştirme: sekmeler 4→3 (Bugün, Yol, Ben); Sınavlar ve İlerleme ekranları kaldırıldı; dönem sınavı Yol'da dönemin sonunda; Yol dönemleri akordeon (mevcut dönem açık); Ana ekran tek 'Devam et' kartı + ilerleme çubuğu; seri/ilerleme özeti Ben'de; ders ekranında harita+foto katlanır (çocukta kapalı); çocuk modunda âyet ve kaynaklar da katlanır; ilk açılışta dil+mod seçim ekranı (`EKRAN.ilk`, yalnız kayıtsız yeni kullanıcıda).
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
@@ -58,7 +58,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 | Âyet metinleri | Kur'an Yolum verisinden alındı; **Diyanet'e karşı elle doğrulanmadı**. |
 
 ## 06 · Sıradaki adım
-**A. Ekran sadeleştirme: yapıldı (bkz. 04-10).** Kalanlar: ders ekranını daha da kısalt (çocuk modunda daha az blok); mod/dil için ilk açılışta tek seferlik seçim; gerçek telefonda kullanıcı testi.
+**A. Ekran sadeleştirme: yapıldı (bkz. 04-10).** Kalan: gerçek telefonda kullanıcı testi (çocuk + yetişkin), geri bildirime göre ince ayar.
 
 **B. Doğrulamalar:** gerçek hesapla giriş + eşitleme dene; Firestore kuralı; Firebase Authorized domains'e `latif07.github.io`; âyet metinlerini Diyanet'le karşılaştır; son Pages çalıştırması başarılı mı bak.
 
