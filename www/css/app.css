@@ -149,3 +149,4 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .donem > summary { list-style: none; cursor: pointer; } .donem > summary::-webkit-details-marker { display: none; }
 .donem > summary h2 { position: relative; padding-right: 42px; } .donem > summary h2::after { content: '▾'; position: absolute; right: 16px; top: 12px; opacity: .85; } .donem:not([open]) > summary h2::after { content: '▸'; }
 .sinav-dugum button { border-style: dashed; }
+.ayet > summary, .kaynaklar > summary { cursor: pointer; }

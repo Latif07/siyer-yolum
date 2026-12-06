@@ -221,12 +221,15 @@
     if (typeof AYET !== 'undefined' && AYET[id]) L.push(`<b>${T('Âyet', 'Verse')}:</b> ${T('Arapça metin Tanzil.net’ten, Türkçe meal Diyanet İşleri Başkanlığı’ndan', 'Arabic text from Tanzil.net, translation Saheeh International')} · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>`);
     L.push(T('Tarihler DİA kronolojisine göredir; “~” tahmini demektir. Farklı rivayet varsa ikisi de yazılır.', 'Dates follow the DİA chronology; “~” means approximate. Where accounts differ, both are given.'));
     if (!L.length) return '';
-    return `<section class="kaynaklar" aria-label="${T('Kaynaklar', 'Sources')}"><h3>${T('Kaynaklar', 'Sources')}</h3><ul>${L.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
+    const liste = `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    return cocuk() ? `<details class="kaynaklar"><summary><b>${T('Kaynaklar', 'Sources')}</b></summary>${liste}</details>` : `<section class="kaynaklar" aria-label="${T('Kaynaklar', 'Sources')}"><h3>${T('Kaynaklar', 'Sources')}</h3>${liste}</section>`;
   }
   // Konuyla ilgili âyet (iniş sebebi iddiası değil): Arapça + Diyanet meali / Saheeh International
   function ayetKarti(id) {
     const a = typeof AYET !== 'undefined' && AYET[id]; if (!a) return '';
-    return `<section class="ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3><p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc((S.dil === 'en' ? a.en : a.tr).join(' '))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small></section>`;
+    const ic = `<p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc((S.dil === 'en' ? a.en : a.tr).join(' '))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small>`;
+    // çocuk modunda ekran kısa kalsın: âyet katlanır
+    return cocuk() ? `<details class="ayet"><summary><b>${T('Konuyla ilgili âyet', 'A related verse')}</b></summary>${ic}</details>` : `<section class="ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3>${ic}</section>`;
   }
   function dusun(id) {
     const z = typeof DUSUN !== 'undefined' && DUSUN[id]; if (!z) return '';
