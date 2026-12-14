@@ -201,7 +201,8 @@
 
   // Kendi çizimlerimiz (SVG): figürsüz, sembolik; anlatımı pekiştirir
   function cizim(id) {
-    const C = (typeof CIZIM !== 'undefined' && CIZIM[id]); if (!C) return '';
+    // Büyük modda çizim yok: gerçek fotoğraf, harita ve belgeler kullanılır; çizimler yalnız çocuk modunda
+    const C = cocuk() && (typeof CIZIM !== 'undefined' && CIZIM[id]); if (!C) return '';
     const K = cocuk() && typeof CIZIM_C !== 'undefined' && CIZIM_C[id];
     return `<figure class="harita cizim" style="margin:14px 0" role="img" aria-label="${esc(T(C.ad[0], C.ad[1]))}">${(K || C.svg)()}</figure>`;
   }
@@ -213,7 +214,7 @@
   // Sayfa sonundaki "Kaynaklar": çizim, harita ve fotoğraf bilgileri resimlerin altında değil burada
   function kaynaklar(id) {
     const L = [], C = (typeof CIZIM !== 'undefined' && CIZIM[id]), G = (typeof GORSEL !== 'undefined' && GORSEL[id]) || [], A = (typeof ATLAS !== 'undefined' && ATLAS[id]) || [];
-    if (C) L.push(`<b>${T('Çizim', 'Illustration')}:</b> ${esc(T(C.ad[0], C.ad[1]))}. ${T('Siyer Yolum’un kendi çizimi; sembolik, insan figürü yok.', 'Drawn for Seerah Path; symbolic, no human figures.')}`);
+    if (C && cocuk()) L.push(`<b>${T('Çizim', 'Illustration')}:</b> ${esc(T(C.ad[0], C.ad[1]))}. ${T('Siyer Yolum’un kendi çizimi; sembolik, insan figürü yok.', 'Drawn for Seerah Path; symbolic, no human figures.')}`);
     if (HARITA[id]) L.push(`<b>${T('Harita', 'Map')}:</b> ${T('şematik; kıyı çizgisi Natural Earth verisi (kamu malı), yerler ve yollar yaklaşıktır.', 'schematic; coastline from Natural Earth data (public domain), places and routes are approximate.')}`);
     G.forEach(g => L.push(`<b>${T('Fotoğraf', 'Photo')}:</b> ${esc(T(g.baslik[0], g.baslik[1]))} · ${esc(g.yazar)}, ${esc(g.lisans)} · <a href="${esc(g.kaynak)}" target="_blank" rel="noopener">Wikimedia Commons</a>`));
     A.forEach(g => L.push(`<b>${T('Görsel', 'Image')}:</b> ${esc(g.baslik)} · Siyer Atlası, Siyer Vakfı`));
@@ -237,7 +238,7 @@
     return `<section class="dusun"><h3>${T('Bugün bize ne diyor?', 'What does this say to us today?')}</h3><p>${esc(T(z[0], z[1]))}</p></section>`;
   }
   function medya(id) {
-    const h = harita(id) + gorsel(id) + atlas(id); if (!h) return '';
+    const h = gorsel(id) + atlas(id) + harita(id); if (!h) return '';
     return `<details class="detay" ${cocuk() ? '' : 'open'}><summary>${ik('harita')} ${T('Harita ve fotoğraflar', 'Map and photos')}</summary>${h}</details>`;
   }
   // Kitaptaki (Siyer-i Nebî) bölüm adı: dersin başlığının altında küçük satır
