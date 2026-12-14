@@ -1,10 +1,30 @@
 # Siyer Yolum
 
-Peygamberimizin hayatını çocukluktan vefatına, ardından dört halife dönemini adım adım anlatan uygulama. Çocuk ve büyük modu, şematik haritalar, ders sonu soruları ve bölüm sınavları var.
+**Peygamberimizin hayatını ve dört halife dönemini adım adım öğreten uygulama.** Kısa dersler bir yol haritası üzerinde ilerler; her dersin sonunda sorular, her bölümün sonunda sınav vardır.
 
-- `www/`: uygulama (tarayıcıda `www/index.html` açılır, derleme yok)
+**[▶ Tarayıcıda dene](https://latif07.github.io/siyer-yolum/)**
+
+*In short: a step-by-step app for learning the Prophet's life and the era of the four caliphs, with quizzes, in Turkish and English.*
+
+<p>
+  <img src="docs/ekran-1.jpg" alt="Ana ekran" width="30%">
+  <img src="docs/ekran-2.jpg" alt="Ders yolu" width="30%">
+</p>
+
+## Neler var?
+- Çocukluktan vefata ve dört halife dönemine uzanan ders yolu
+- Çocuk ve büyük modu
+- Şematik haritalar
+- Ders sonu soruları ve bölüm sınavları
+- Türkçe ve İngilizce
+
+## Durum
+Geliştiriliyor. İçerik taslaktır. Tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesiyle karşılaştırıldı; yayın öncesi Diyanet yayınlarıyla da doğrulanmalı.
+
+## Geliştirici notları
+HTML/JavaScript, derleme adımı yok. Android paketi Capacitor ile üretilir.
+
+- `www/`: uygulama (tarayıcıda `www/index.html` açılır)
 - `www/js/data.js`: dersler, sorular, harita ve "daha fazla bilgi" içeriği
 - `npm run test:smoke`: duman testi
 - APK: GitHub Actions → "APK derle" (commit mesajına `[apk]` yaz ya da elle başlat)
-
-İçerik taslaktır. Tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesiyle karşılaştırıldı; yayın öncesi Diyanet yayınlarıyla da doğrulanmalı.
