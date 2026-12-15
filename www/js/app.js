@@ -8,7 +8,7 @@
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
-  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, gecmis: {}, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -18,7 +18,7 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'yazi', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
+  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'gecmis', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -26,6 +26,7 @@
     Object.entries(u.sinav || {}).forEach(([k, v]) => { S.sinav[k] = Math.max(S.sinav[k] || 0, v); });
     if (u.seri && (u.seri.son || '') > (S.seri.son || '')) S.seri = u.seri;
     Object.entries(u.tekrar || {}).forEach(([k, r]) => { const y = S.tekrar[k]; if (!y || r.due > y.due) S.tekrar[k] = r; });
+    Object.entries(u.gecmis || {}).forEach(([k, v]) => { S.gecmis[k] = Math.max(S.gecmis[k] || 0, v); });
     if (u.gunluk && u.gunluk.tarih === gunBugun() && S.gunluk.tarih !== gunBugun()) S.gunluk = u.gunluk;
   }
   function bulutYukle(cb) {
@@ -88,6 +89,7 @@
   const ARALIK = [1, 3, 7, 21];
   const HASSAS_ONAY = {};
   let MOLA_SONRA = null;
+  let EBV = false; // ebeveyn bölümü açık mı (yalnız bu ekran açıkken)
 
   // ------------------------------------------------------------ ikonlar (büyükte çizgi ikon, çocukta emoji)
   const IK = d => `<svg class="ik" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -120,6 +122,7 @@
   function ciz() {
     temaUygula();
     const [ad, a] = yigin[yigin.length - 1];
+    if (ad !== 'ben' && ad !== 'kapi') EBV = false;
     EKRAN[ad](...a);
     app.querySelectorAll('.secim button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false'));
     app.querySelectorAll('[data-geri]').forEach(b => b.onclick = geri);
@@ -130,7 +133,7 @@
 
   const ust = (baslik, geriVar, sag) => `<header class="ust">${geriVar ? `<button class="geri" data-geri aria-label="${T('Geri', 'Back')}">${IKON.geri}</button>` : `<span class="logo">${IKON.ay}</span>`}<h1>${esc(baslik)}</h1>${sag || ''}</header>`;
   const modDugme = () => `<button class="sag" data-mod aria-label="${T('Mod: şu an ' + (cocuk() ? 'çocuk' : 'yetişkin') + '. Değiştirmek için dokun', 'Mode: currently ' + (cocuk() ? 'kids' : 'adult') + '. Tap to change')}">${IKON.degis}<span>${T(cocuk() ? 'Çocuk' : 'Yetişkin', cocuk() ? 'Kids' : 'Adult')}</span></button>`;
-  function modBagla() { const b = $('[data-mod]'); if (b) b.onclick = () => { S.mod = cocuk() ? 'buyuk' : 'cocuk'; kaydet(); ciz(); toast(T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode')); }; }
+  function modBagla() { const b = $('[data-mod]'); if (b) b.onclick = () => { const gec = () => { S.mod = cocuk() ? 'buyuk' : 'cocuk'; kaydet(); ciz(); toast(T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode')); }; if (cocuk()) git('kapi', gec); else gec(); }; }
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
@@ -322,11 +325,11 @@
   const karistir = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const havuz = z => DON.filter(d => z.donemler.includes(d.id)).flatMap(d => d.dersler).flatMap(x => x.sorular || []);
   function bitir(id) {
-    if (!S.biten[id]) { if (S.gunluk.tarih !== gunBugun()) S.gunluk = { tarih: gunBugun(), n: 0, devam: 0 }; S.gunluk.n++; }
+    if (!S.biten[id]) { if (S.gunluk.tarih !== gunBugun()) S.gunluk = { tarih: gunBugun(), n: 0, devam: 0 }; S.gunluk.n++; S.gecmis[gunBugun()] = (S.gecmis[gunBugun()] || 0) + 1; }
     S.biten[id] = 1; serisiYaz(); kaydet();
   }
   // çocuk modunda günde 3 dersten sonra nazik mola
-  const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= 3 && !S.gunluk.devam;
+  const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= (S.limit || 3) && !S.gunluk.devam;
   function sonrakineGit(sn, pop) {
     for (let i = 0; i < pop; i++) yigin.pop();
     if (sn && molaMi()) { MOLA_SONRA = sn; git('mola'); } else if (sn) git('ders', sn.x.id); else { toast(T('Bütün dersleri bitirdin', 'You finished all the lessons')); sekme('yol'); }
@@ -406,11 +409,11 @@
   };
   EKRAN.mola = function () {
     const sn = MOLA_SONRA;
-    app.innerHTML = `${ust(T('Mola', 'Break'), false)}<main><section class="kart nazik" style="text-align:center"><div class="buyuk" aria-hidden="true" style="font-size:3rem">🌙</div><h2>${T('Bugünlük bu kadar, yarın devam edelim', 'That’s enough for today, let’s continue tomorrow')}</h2><p class="soluk">${T('Üç ders okudun, harikasın. Biraz dinlenmek de güzeldir.', 'You read three lessons, well done. A little rest is nice too.')}</p></section>
+    app.innerHTML = `${ust(T('Mola', 'Break'), false)}<main><section class="kart nazik" style="text-align:center"><div class="buyuk" aria-hidden="true" style="font-size:3rem">🌙</div><h2>${T('Bugünlük bu kadar, yarın devam edelim', 'That’s enough for today, let’s continue tomorrow')}</h2><p class="soluk">${T((S.limit || 3) + ' ders okudun, harikasın. Biraz dinlenmek de güzeldir.', 'You read ' + (S.limit || 3) + ' lessons, well done. A little rest is nice too.')}</p></section>
       <button class="btn" id="ana">${T('Ana ekrana dön', 'Back to home')}</button>
       ${sn ? `<button class="btn ikincil" id="devam">${T('Yine de bir ders daha', 'One more lesson anyway')}</button>` : ''}</main>`;
     $('#ana').onclick = () => sekme('ana');
-    const dv = $('#devam'); if (dv) dv.onclick = () => { S.gunluk.devam = 1; kaydet(); yigin.pop(); git('ders', sn.x.id); };
+    const dv = $('#devam'); if (dv) dv.onclick = () => git('kapi', () => { S.gunluk.devam = 1; kaydet(); yigin.pop(); git('ders', sn.x.id); });
   };
   EKRAN.sinav = function (id) {
     const z = SIN.find(x => x.id === id); if (!z) return geri();
@@ -445,11 +448,37 @@
     $('#unuttum').onclick = async ev => { ev.preventDefault(); const e = $('#eposta').value; if (!e) { EKRAN.ben._hata = T('Önce e-posta adresini yaz.', 'Enter your email first.'); return ciz(); } try { const B = await new Promise(r => bulutYukle(r)); await B.sifreSifirla(e); toast(T('Şifre sıfırlama e-postası gönderildi', 'Password reset email sent')); } catch (x) { EKRAN.ben._hata = x.message; ciz(); } };
   }
   function hesapBaslatSifirla() { HESAP.u = null; hesapBaslat(); }
+  // Ebeveyn kapısı: çocuk modundan çıkış, mola atlama ve Ben ayarları için basit işlem sorusu
+  EKRAN.kapi = function (sonra) {
+    const a = 20 + Math.floor(Math.random() * 40), b = 20 + Math.floor(Math.random() * 40);
+    app.innerHTML = `${ust(T('Ebeveyn kapısı', 'Parent gate'), true)}<main><section class="kart nazik"><h2>${T('Bu bölüm büyükler için 🔒', 'This part is for grown-ups 🔒')}</h2><p class="soluk">${T('Devam etmek için işlemi çöz:', 'To continue, solve this sum:')}</p><p style="font-size:1.6rem;font-weight:700;margin:6px 0 12px">${a} + ${b} = ?</p><input id="kcev" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="width:100%;padding:12px;font-size:1.2rem;border:2px solid var(--cizgi);border-radius:12px;background:var(--kart);color:var(--metin)" aria-label="${T('Cevap', 'Answer')}"><p id="khata" class="soluk" role="alert" style="color:var(--kotu);min-height:1.4em"></p></section><button class="btn" id="kok">${T('Devam', 'Continue')}</button></main>`;
+    const ok = () => { if (+$('#kcev').value === a + b) { EBV = true; yigin.pop(); if (typeof sonra === 'function') sonra(); else ciz(); } else { $('#khata').textContent = T('Cevap doğru değil, tekrar dene.', 'That is not right, try again.'); $('#kcev').value = ''; } };
+    $('#kok').onclick = ok; $('#kcev').onkeydown = e => { if (e.key === 'Enter') ok(); };
+  };
+  // "Bu hafta": ebeveyn için özet (yalnız yerel veriden)
+  function haftaKarti() {
+    let hafta = 0; for (let i = 0; i < 7; i++) hafta += S.gecmis[gunEkle(-i)] || 0;
+    const b = gunBugun(), bekleyen = Object.values(S.tekrar).filter(r => r.due <= b).length;
+    const zor = {}; Object.entries(S.tekrar).forEach(([k, r]) => { if (r.lvl === 0) { const id = k.split('#')[0]; zor[id] = (zor[id] || 0) + 1; } });
+    const zl = Object.entries(zor).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([id]) => { const e = ders(id); return e ? e.x.baslik : id; });
+    const hz = (typeof HASSAS !== 'undefined' ? HASSAS : []).map(id => ders(id)).filter(e => e && !gecti(e.x.id)).slice(0, 3).map(e => e.x.baslik);
+    return `<section class="kart"><h2>${T('Bu hafta', 'This week')}</h2><p class="soluk" style="margin:0 0 6px"><b>${hafta}</b> ${T('ders tamamlandı (son 7 gün)', 'lessons completed (last 7 days)')} · <b>${bekleyen}</b> ${T('tekrar sorusu bekliyor', 'review questions waiting')}</p>
+      ${zl.length ? `<p class="soluk" style="margin:0 0 6px">${T('Tekrar edilmesi iyi olabilecek konular: ', 'Topics that may need a review: ')}${esc(zl.join(', '))}</p>` : ''}
+      ${hz.length ? `<p class="soluk" style="margin:0">${T('Birlikte okumak isteyebileceğin hüzünlü dersler: ', 'Sad lessons you may want to read together: ')}${esc(hz.join(', '))}</p>` : ''}</section>`;
+  }
   EKRAN.ben = function () {
     const sifirlaOnay = EKRAN.ben._onay;
+    if (cocuk() && !EBV) {
+      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
+      $('#ebv').onclick = () => git('kapi', () => { EBV = true; ciz(); });
+      return;
+    }
     app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>
       ${ozetKarti()}
+      ${haftaKarti()}
       ${hesapKarti()}
+      <p class="baslik">${T('Çocuk modunda günde kaç ders?', 'Lessons per day in kids mode')}</p>
+      <div class="secim" style="grid-template-columns:repeat(4,1fr)" role="group" aria-label="${T('Günlük ders sınırı', 'Daily lesson limit')}">${[1, 2, 3, 5].map(v => `<button data-lim="${v}" class="${(S.limit || 3) === v ? 'on' : ''}">${v}</button>`).join('')}</div>
       <p class="baslik" style="margin-top:4px">${T('Dil', 'Language')}</p>
       <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Dil', 'Language')}"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
       <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
@@ -468,6 +497,7 @@
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tema = b.dataset.t; kaydet(); ciz(); });
     app.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { S.yazi = +b.dataset.y; kaydet(); ciz(); });
+    app.querySelectorAll('[data-lim]').forEach(b => b.onclick = () => { S.limit = +b.dataset.lim; kaydet(); ciz(); });
     $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; S.biten = {}; S.sinav = {}; S.seri = { gun: 0, son: '' }; kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
   };
 
