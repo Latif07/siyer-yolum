@@ -157,3 +157,10 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .kaynaklar a, .hcap a, .ayet small a, .harita figcaption a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
 .kucukyazi { font-size: .875rem; } .hcap, .harita figcaption { font-size: .85rem; } .kaynaklar { font-size: .875rem; }
 .altmenu button { font-size: .8rem; }
+
+/* ---- Rozetler ve yıldızlar ---- */
+.rozetler { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.rozet { text-align: center; padding: 8px 4px; border: 1.5px dashed var(--cizgi); border-radius: 14px; opacity: .6; }
+.rozet.kazanildi { opacity: 1; border: 1.5px solid var(--ana); background: color-mix(in srgb, var(--ana) 10%, var(--kart)); }
+.rozet .re { display: block; font-size: 1.7rem; line-height: 1.3; } .rozet small { display: block; font-size: .78rem; line-height: 1.2; color: var(--metin); }
+.yildiz { color: #d99a1c; letter-spacing: 1px; }

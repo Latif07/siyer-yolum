@@ -8,7 +8,7 @@
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
-  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, gecmis: {}, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, gecmis: {}, yildiz: {}, enSeri: 0, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -18,7 +18,7 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'gecmis', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
+  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -26,6 +26,8 @@
     Object.entries(u.sinav || {}).forEach(([k, v]) => { S.sinav[k] = Math.max(S.sinav[k] || 0, v); });
     if (u.seri && (u.seri.son || '') > (S.seri.son || '')) S.seri = u.seri;
     Object.entries(u.tekrar || {}).forEach(([k, r]) => { const y = S.tekrar[k]; if (!y || r.due > y.due) S.tekrar[k] = r; });
+    Object.entries(u.yildiz || {}).forEach(([k, v]) => { S.yildiz[k] = Math.max(S.yildiz[k] || 0, v); });
+    S.enSeri = Math.max(S.enSeri || 0, u.enSeri || 0);
     Object.entries(u.gecmis || {}).forEach(([k, v]) => { S.gecmis[k] = Math.max(S.gecmis[k] || 0, v); });
     if (u.gunluk && u.gunluk.tarih === gunBugun() && S.gunluk.tarih !== gunBugun()) S.gunluk = u.gunluk;
   }
@@ -283,7 +285,7 @@
       <section class="kart" style="margin-bottom:0"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}<div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}"><i style="width:${bitti / tum * 100}%"></i></div></section>
       ${DON.map((d, di) => { const [b, t] = donemOran(d), acik = sira ? sira.d.id === d.id : di === DON.length - 1, zl = SIN.filter(z => { const ids = DON.filter(q => z.donemler.includes(q.id)); return ids.length && ids[ids.length - 1].id === d.id; });
         return `<details class="donem" style="--renk:${d.renk}" ${acik ? 'open' : ''}><summary><h2>${esc(d.ad)}<small>${esc(TRK(d.alt))} · ${T(b + '/' + t + ' ders', b + '/' + t + (t === 1 ? ' lesson' : ' lessons'))}</small></h2></summary><div class="yol">${d.dersler.map(x => { no++;
-          return `<div class="dugum ${gecti(x.id) ? 'bitti' : ''} ${sira && sira.x.id === x.id ? 'sirada' : ''}"><button data-ders="${x.id}" ${sira && sira.x.id === x.id ? 'aria-label="' + esc(x.baslik) + T(', sıradaki ders', ', next lesson') + '"' : ''}><span class="no">${gecti(x.id) ? IKON.tik.replace('width="24" height="24"', 'width="18" height="18"') : no}</span><span class="t">${esc(x.baslik)}<em>${esc(TRK(x.yil))}${x.bolum ? ' · ' + T('Bölüm ', 'Ch. ') + x.bolum : ''}</em></span></button></div>`; }).join('')}${zl.map(z => `<div class="dugum sinav-dugum"><button data-z="${z.id}"><span class="no">${ik('sinav')}</span><span class="t">${esc(z.ad)}<em>${S.sinav[z.id] != null ? T('en iyi ', 'best ') + S.sinav[z.id] + '/' + Math.min(10, havuz(z).length) : T('Dönem sınavı', 'Section quiz')}</em></span></button></div>`).join('')}</div></details>`; }).join('')}
+          return `<div class="dugum ${gecti(x.id) ? 'bitti' : ''} ${sira && sira.x.id === x.id ? 'sirada' : ''}"><button data-ders="${x.id}" ${sira && sira.x.id === x.id ? 'aria-label="' + esc(x.baslik) + T(', sıradaki ders', ', next lesson') + '"' : ''}><span class="no">${gecti(x.id) ? IKON.tik.replace('width="24" height="24"', 'width="18" height="18"') : no}</span><span class="t">${esc(x.baslik)}<em>${esc(TRK(x.yil))}${x.bolum ? ' · ' + T('Bölüm ', 'Ch. ') + x.bolum : ''}${gecti(x.id) ? ' · ' + yildizMetin(x.id) : ''}</em></span></button></div>`; }).join('')}${zl.map(z => `<div class="dugum sinav-dugum"><button data-z="${z.id}"><span class="no">${ik('sinav')}</span><span class="t">${esc(z.ad)}<em>${S.sinav[z.id] != null ? T('en iyi ', 'best ') + S.sinav[z.id] + '/' + Math.min(10, havuz(z).length) : T('Dönem sınavı', 'Section quiz')}</em></span></button></div>`).join('')}</div></details>`; }).join('')}
     </main>`;
     modBagla(); app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => git('sinav', b.dataset.z));
@@ -324,9 +326,12 @@
   let Q = null;
   const karistir = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const havuz = z => DON.filter(d => z.donemler.includes(d.id)).flatMap(d => d.dersler).flatMap(x => x.sorular || []);
+  // Ders başına 1-3 yıldız: okundu = 1, sınavda yarısından fazlası = 2, hepsi doğru = 3
+  const yildizMetin = id => { const n = S.yildiz[id] || 0; return `<span class="yildiz" role="img" aria-label="${T(n + ' yıldız', n + ' of 3 stars')}">${'★'.repeat(n)}<span style="opacity:.3">${'★'.repeat(3 - n)}</span></span>`; };
+  function yildizYaz(id, puan, toplam) { const n = puan >= toplam ? 3 : puan > toplam / 2 ? 2 : 1; if (n > (S.yildiz[id] || 0)) S.yildiz[id] = n; }
   function bitir(id) {
     if (!S.biten[id]) { if (S.gunluk.tarih !== gunBugun()) S.gunluk = { tarih: gunBugun(), n: 0, devam: 0 }; S.gunluk.n++; S.gecmis[gunBugun()] = (S.gecmis[gunBugun()] || 0) + 1; }
-    S.biten[id] = 1; serisiYaz(); kaydet();
+    S.biten[id] = 1; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet();
   }
   // çocuk modunda günde 3 dersten sonra nazik mola
   const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= (S.limit || 3) && !S.gunluk.devam;
@@ -347,17 +352,17 @@
   function serisiYaz() {
     const b = gunBugun(); if (S.seri.son === b) return;
     // bir gün ara verilse de seri sürer (dünden veya evvelsi günden)
-    S.seri = { gun: (S.seri.son === gunEkle(-1) || S.seri.son === gunEkle(-2)) ? S.seri.gun + 1 : 1, son: b };
+    S.seri = { gun: (S.seri.son === gunEkle(-1) || S.seri.son === gunEkle(-2)) ? S.seri.gun + 1 : 1, son: b }; S.enSeri = Math.max(S.enSeri || 0, S.seri.gun);
   }
   EKRAN.soru = function () {
     if (!Q) return sekme('ana');
     const ders_ = ders(Q.anahtar), sinavMi = Q.anahtar.startsWith('s-'), tekrarMi = Q.anahtar === 't-tekrar';
     const renk = Q.renk || '#0f5a47';
     if (Q.k >= Q.S.length) {
-      if (tekrarMi) { serisiYaz(); } else if (sinavMi) S.sinav[Q.anahtar] = Math.max(S.sinav[Q.anahtar] || 0, Q.puan); else if (Q.puan >= 1) bitir(Q.anahtar);
+      if (tekrarMi) { serisiYaz(); } else if (sinavMi) S.sinav[Q.anahtar] = Math.max(S.sinav[Q.anahtar] || 0, Q.puan); else if (Q.puan >= 1) { bitir(Q.anahtar); yildizYaz(Q.anahtar, Q.puan, Q.S.length); }
       kaydet();
       const iyi = Q.puan >= Q.S.length * 0.7;
-      app.innerHTML = `${ust(Q.baslik || (ders_ && ders_.x.baslik) || T('Sınav', 'Quiz'), true)}<main style="--renk:${renk}"><div class="sonuc"><div class="buyuk" aria-hidden="true">${cocuk() ? (iyi ? '🏆' : '💪') : ''}</div><h2>${Q.puan} / ${Q.S.length} ${T('doğru', 'correct')}</h2>
+      app.innerHTML = `${ust(Q.baslik || (ders_ && ders_.x.baslik) || T('Sınav', 'Quiz'), true)}<main style="--renk:${renk}"><div class="sonuc"><div class="buyuk" aria-hidden="true">${cocuk() ? (iyi ? '🏆' : '💪') : ''}</div><h2>${Q.puan} / ${Q.S.length} ${T('doğru', 'correct')}</h2>${!sinavMi && !tekrarMi && Q.puan >= 1 ? `<p style="font-size:2rem;margin:4px 0;color:var(--altin,#d99a1c)">${yildizMetin(Q.anahtar)}</p>` : ''}
         <p class="soluk">${iyi ? T(cocuk() ? 'Aferin!' : 'Ders tamamlandı.', cocuk() ? 'Well done!' : 'Lesson completed.') : (Q.puan >= 1 || sinavMi || tekrarMi) ? T('Biraz daha çalışmak iyi olabilir; dersi tekrar okuyup yeniden deneyebilirsin.', 'A little more practice could help; you can reread the lesson and try again.') : T('Bu ders henüz tamamlanmadı. Konuyu bir daha okuyup tekrar deneyebilirsin.', 'This lesson is not completed yet. You can read the topic again and retry.')}</p></div>
         ${Q.yanlis && Q.yanlis.length ? `<section class="kart"><h3 style="margin:0 0 8px">${T('Yanlışlar ve doğru cevaplar', 'Missed questions and the correct answers')}</h3>${Q.yanlis.map(q => `<p style="margin:0 0 10px"><b>${esc(q.s)}</b><br><span class="soluk">${T('Doğru cevap', 'Correct answer')}: ${esc(q.sec[q.d])}</span></p>`).join('')}</section>` : ''}
         ${!sinavMi && !tekrarMi && Q.puan < 1 ? `<button class="btn" id="tekrar">${T('Yeniden dene', 'Try again')}</button><button class="btn ikincil" id="oku">${T('Dersi tekrar oku', 'Reread the lesson')}</button>` : ''}
@@ -421,6 +426,29 @@
     yigin[yigin.length - 1] = ['soru', []]; ciz(); window.scrollTo(0, 0);
   };
 
+  // Rozetler: kayıtlı veriden hesaplanır (ayrıca saklanmaz)
+  function rozetler() {
+    const n = TUM.filter(e => gecti(e.x.id)).length, tum = TUM.length, seri = Math.max(S.enSeri || 0, S.seri.gun || 0);
+    const yil3 = Object.values(S.yildiz).filter(v => v === 3).length, tk = Object.values(S.tekrar).filter(r => r.lvl >= 1).length;
+    const R = [
+      ['🌱', n >= 1, 'İlk ders', 'First lesson', 'İlk dersini tamamla', 'Finish your first lesson'],
+      ['📖', n >= 5, '5 ders', '5 lessons', '5 ders tamamla', 'Finish 5 lessons'],
+      ['🧭', n >= 10, '10 ders', '10 lessons', '10 ders tamamla', 'Finish 10 lessons'],
+      ['⛰️', n >= 25, '25 ders', '25 lessons', '25 ders tamamla', 'Finish 25 lessons'],
+      ['🌟', n >= tum, 'Tüm dersler', 'All lessons', 'Bütün dersleri tamamla', 'Finish every lesson'],
+      ['🔥', seri >= 3, '3 günlük seri', '3-day streak', '3 gün üst üste ders yap', 'Study 3 days in a row'],
+      ['🌙', seri >= 7, '7 günlük seri', '7-day streak', '7 gün üst üste ders yap', 'Study 7 days in a row'],
+      ['☀️', seri >= 14, '14 günlük seri', '14-day streak', '14 gün üst üste ders yap', 'Study 14 days in a row'],
+      ['🎯', yil3 >= 5, '5 tam yıldız', '5 full stars', '5 derste sınavın hepsini doğru yap', 'Answer every question right in 5 lessons'],
+      ['🔁', tk >= 10, 'Tekrar ustası', 'Review master', 'Tekrar kutusunda 10 soruyu hatırla', 'Remember 10 questions in the review box']
+    ].map(([e, ok, a, b, ia, ib]) => ({ e, ok, ad: T(a, b), ip: T(ia, ib) }));
+    DON.forEach(d => { const dd = d.dersler.filter(x => !x.sinavsiz); R.push({ e: '🏅', ok: dd.length && dd.every(x => gecti(x.id)), ad: d.ad, ip: T('Bu bölümün bütün derslerini tamamla', 'Finish all lessons of this section') }); });
+    return R;
+  }
+  function rozetKarti() {
+    const R = rozetler(), k = R.filter(r => r.ok).length;
+    return `<section class="kart"><h2>${T('Rozetlerim', 'My badges')} <small class="soluk" style="font-weight:400;font-size:.8rem">· ${k}/${R.length}</small></h2><div class="rozetler">${R.map(r => `<div class="rozet ${r.ok ? 'kazanildi' : ''}" title="${esc(r.ip)}" role="img" aria-label="${esc(r.ad)}: ${r.ok ? T('kazanıldı', 'earned') : esc(r.ip)}"><span class="re" aria-hidden="true">${r.ok ? r.e : '🔒'}</span><small>${esc(r.ad)}</small></div>`).join('')}</div></section>`;
+  }
   function ozetKarti() {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length;
     return `<section class="kart"><h2>${S.seri.gun ? T(S.seri.gun + ' günlük seri', S.seri.gun + '-day streak') : T('İlerlemen', 'Your progress')}</h2><p class="soluk" style="margin:0 0 8px"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}</p><div class="ilerle" style="margin:0"><i style="width:${bitti / tum * 100}%"></i></div></section>`;
@@ -469,12 +497,13 @@
   EKRAN.ben = function () {
     const sifirlaOnay = EKRAN.ben._onay;
     if (cocuk() && !EBV) {
-      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
+      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}${rozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
       $('#ebv').onclick = () => git('kapi', () => { EBV = true; ciz(); });
       return;
     }
     app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>
       ${ozetKarti()}
+      ${rozetKarti()}
       ${haftaKarti()}
       ${hesapKarti()}
       <p class="baslik">${T('Çocuk modunda günde kaç ders?', 'Lessons per day in kids mode')}</p>
