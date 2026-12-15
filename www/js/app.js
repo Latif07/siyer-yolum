@@ -163,7 +163,7 @@
     document.body.classList.toggle('tam', TAM_EKRAN.includes(ad));
     if (TAM_EKRAN.includes(ad)) return;
     const n = document.createElement('nav'); n.className = 'altmenu'; n.setAttribute('aria-label', T('Ana menü', 'Main menu'));
-    n.innerHTML = SEKME.map(([e, i, y, z]) => `<button data-sek="${e}" class="${SEKME_EKRAN[ad] === e ? 'on' : ''}" ${SEKME_EKRAN[ad] === e ? 'aria-current="page"' : ''}>${ik(i)}<span>${T(y, z)}</span></button>`).join('');
+    n.innerHTML = SEKME.map(([e, i, y, z]) => `<button data-sek="${e}" class="${SEKME_EKRAN[ad] === e ? 'on' : ''}" ${SEKME_EKRAN[ad] === e ? 'aria-current="page"' : ''}>${IKON[i]}<span>${T(y, z)}</span></button>`).join('');
     document.body.appendChild(n);
     n.querySelectorAll('[data-sek]').forEach(b => b.onclick = () => sekme(b.dataset.sek));
   }

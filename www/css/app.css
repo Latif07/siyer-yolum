@@ -181,3 +181,9 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .ara-sonuc { display: block; text-align: left; width: 100%; min-height: 44px; padding: 10px 14px; border: 1.5px solid var(--cizgi); border-radius: 12px; background: var(--kart); color: var(--metin); font: inherit; font-weight: 600; }
 .ara-sonuc small { display: block; font-weight: 400; color: var(--soluk); font-size: .8rem; }
 .fav { float: right; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--cizgi); border-radius: 99px; background: var(--kart); color: var(--metin); font: inherit; font-size: .875rem; font-weight: 600; } .fav[aria-pressed="true"] { border-color: #d99a1c; color: #b8780a; }
+
+/* ---- Tasarım toplantısı: sakin üst çubuk düğmesi, koyu temada dönem başlıkları, sekme ikonları ---- */
+.ust .sag { background: transparent; border: 1.5px solid rgba(255,255,255,.5); }
+.altmenu button svg { width: 26px; height: 26px; stroke-width: 2.2; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="acik"]) .donem h2 { background: color-mix(in srgb, var(--renk) 48%, #101614); } }
+:root[data-tema="koyu"] .donem h2 { background: color-mix(in srgb, var(--renk) 48%, #101614); }
