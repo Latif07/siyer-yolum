@@ -187,3 +187,6 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .altmenu button svg { width: 26px; height: 26px; stroke-width: 2.2; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema="acik"]) .donem h2 { background: color-mix(in srgb, var(--renk) 48%, #101614); } }
 :root[data-tema="koyu"] .donem h2 { background: color-mix(in srgb, var(--renk) 48%, #101614); }
+
+/* ---- Terimler ---- */
+.terimler { margin: 8px 0 0; } .terimler dt { font-weight: 700; margin-top: 10px; } .terimler dd { margin: 2px 0 0; color: var(--soluk); line-height: 1.5; }

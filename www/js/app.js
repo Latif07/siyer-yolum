@@ -239,6 +239,15 @@
     return `<div class="atlas">${G.map(g => `<figure><img src="${esc(g.dosya)}" alt="${esc(T(g.baslik[0], g.baslik[1]))}" loading="lazy" onerror="this.closest('figure').remove()"></figure>`).join('')}</div>`;
   }
   // Sayfa sonundaki "Kaynaklar": çizim, harita ve fotoğraf bilgileri resimlerin altında değil burada
+  // Terimler: ders metninde geçen kavramların kısa açıklaması
+  function terimler(id, x, v, dt) {
+    if (typeof TERIM === 'undefined') return '';
+    const nr = z => String(z).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+    const metin = nr([x.baslik, v.ozet].concat(v.olaylar.map(o => o.b + ' ' + o.m), dt.metin || []).join(' ') + ' ');
+    const l = TERIM.filter(t => (t.d && t.d.includes(id)) || t.k.some(k => metin.includes(nr(k)))).slice(0, 8);
+    if (!l.length) return '';
+    return `<details class="detay"><summary>${ik('kitap')} ${T('Terimler', 'Terms')}</summary><dl class="terimler">${l.map(t => `<dt>${esc(T(t.ad[0], t.ad[1]))}</dt><dd>${esc(T(t.a[0], t.a[1]))}</dd>`).join('')}</dl></details>`;
+  }
   function kaynaklar(id) {
     const L = [], C = (typeof CIZIM !== 'undefined' && CIZIM[id]), G = (typeof GORSEL !== 'undefined' && GORSEL[id]) || [], A = (typeof ATLAS !== 'undefined' && ATLAS[id]) || [];
     if (C && cocuk()) L.push(`<b>${T('Çizim', 'Illustration')}:</b> ${esc(T(C.ad[0], C.ad[1]))}. ${T('Siyer Yolum’un kendi çizimi; sembolik, insan figürü yok.', 'Drawn for Seerah Path; symbolic, no human figures.')}`);
@@ -341,6 +350,7 @@
         ${(dt.sv || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('Siyer Vakfı dersleri', 'Siyer Foundation lectures (in Turkish)')}</p>${dt.sv.map(v => `<div class="kaynak-kart"><b>${esc(v.baslik)}</b><small>${esc(v.kisi)}</small><div class="kaynak-btn">${v.video ? `<a class="video" href="${esc(v.video)}" target="_blank" rel="noopener">${ik('video')} ${T('Videoyu izle', 'Watch the video')}</a>` : ''}<a class="lnk" href="${esc(v.sayfa)}" target="_blank" rel="noopener">${T('Ders sayfası', 'Lecture page')}</a>${v.pdf ? `<a class="lnk" href="${esc(v.pdf)}" target="_blank" rel="noopener">${T('Ders notu (PDF)', 'Lecture notes (PDF)')}</a>` : ''}</div></div>`).join('')}` : ''}
         ${(dt.dia || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('TDV İslâm Ansiklopedisi maddeleri', 'TDV Encyclopedia of Islam entries (in Turkish)')}</p><div class="kaynak-btn">${dt.dia.map(d => `<a class="lnk" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.ad)}</a>`).join('')}</div>` : ''}
       </details>`}
+      ${terimler(id, x, v, dt)}
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
       ${cocuk() && v.olaylar.length >= 3 ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
       <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${kaynaklar(id)}</main>`;
