@@ -156,6 +156,16 @@
     'medine-ilk': { ad: ['Mescid-i Nebevî’nin ilk hâli: hurma kütüğü direkler', 'The Prophet’s Mosque at first: palm-trunk pillars'], svg: medineIlk },
     sam: { ad: ['Mekke kervanları ticaret yolunda', 'A Meccan caravan on the trade road'], svg: sam },
     habese: { ad: ['Kızıldeniz’i aşan gemi: Habeşistan’a hicret', 'A ship crossing the Red Sea: migration to Abyssinia'], svg: habese },
-    hacer: { ad: ['Hacerülesved bir örtünün üzerinde, dört kabile', 'The Black Stone on a cloth, four tribes'], svg: hacer }
+    hacer: { ad: ['Hacerülesved bir örtünün üzerinde, dört kabile', 'The Black Stone on a cloth, four tribes'], svg: hacer },
+    hudeybiye: { ad: ['Hudeybiye: ağaç gölgesi, çadırlar ve anlaşma parşömeni', 'Hudaybiyya: the tree shade, tents and the treaty scroll'], svg: () => (window.CIZIM_C && CIZIM_C['hudeybiye'] ? CIZIM_C['hudeybiye']() : '') },
+    fetih: { ad: ['Mekke’nin fethi: açık kapı, beyaz bayrak ve zeytin dalı', 'The Conquest of Mecca: open gate, white flag and olive branch'], svg: () => (window.CIZIM_C && CIZIM_C['fetih'] ? CIZIM_C['fetih']() : '') },
+    tebuk: { ad: ['Tebük yolu: kavurucu sıcak, çadırlar ve su', 'The road to Tabuk: scorching heat, tents and water'], svg: () => (window.CIZIM_C && CIZIM_C['tebuk'] ? CIZIM_C['tebuk']() : '') },
+    mute: { ad: ['Mûte: kale, üç bayrak ve çöl yolu', 'Mu’ta: the fortress, three banners and the desert road'], svg: () => (window.CIZIM_C && CIZIM_C['mute'] ? CIZIM_C['mute']() : '') },
+    hayber: { ad: ['Hayber: kaleler ve hurmalıklar', 'Khaybar: forts and date groves'], svg: () => (window.CIZIM_C && CIZIM_C['hayber'] ? CIZIM_C['hayber']() : '') },
+    sut: { ad: ['Süt annenin yurdu: çayır, koyunlar ve çadır', 'The foster mother’s land: meadow, sheep and tent'], svg: () => (window.CIZIM_C && CIZIM_C['sut'] ? CIZIM_C['sut']() : '') },
+    amine: { ad: ['Yıldızlı gece, beşik ve hurma ağaçları', 'A starry night, a cradle and palm trees'], svg: () => (window.CIZIM_C && CIZIM_C['amine'] ? CIZIM_C['amine']() : '') },
+    taif: { ad: ['Tâif: surlar ve üzüm bağları', 'Ta’if: city walls and vineyards'], svg: () => (window.CIZIM_C && CIZIM_C['taif'] ? CIZIM_C['taif']() : '') },
+    akabe: { ad: ['Akabe gecesi: kayalar arasında dar geçit', 'The night of ‘Aqaba: a narrow pass between rocks'], svg: () => (window.CIZIM_C && CIZIM_C['akabe'] ? CIZIM_C['akabe']() : '') },
+    huneyn: { ad: ['Huneyn vadisi: kayalar, bayraklar ve hurmalar', 'The Hunayn valley: rocks, banners and palms'], svg: () => (window.CIZIM_C && CIZIM_C['huneyn'] ? CIZIM_C['huneyn']() : '') }
   };
 })();
