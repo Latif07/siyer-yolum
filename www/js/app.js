@@ -141,6 +141,7 @@
     temaUygula();
     const [ad, a] = yigin[yigin.length - 1];
     if (ad !== 'ben' && ad !== 'kapi') EBV = false;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
     EKRAN[ad](...a);
     app.querySelectorAll('.secim button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false'));
     app.querySelectorAll('[data-geri]').forEach(b => b.onclick = geri);
@@ -332,7 +333,7 @@
     const tarih = /~/.test(x.yil) ? ' · ' + T('tahmini', 'approximate') : (['fil', 'hatice'].includes(id) ? ' · ' + T('rivayetlere göre', 'according to reports') : '');
     app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}">
       <span class="chip">${esc(TRK(x.yil))}${tarih}</span><button class="fav" id="fav" aria-pressed="${S.favori[id] ? 'true' : 'false'}" aria-label="${T('Kaydet', 'Save')}">${S.favori[id] ? '★' : '☆'} <span>${T(S.favori[id] ? 'Kaydedildi' : 'Kaydet', S.favori[id] ? 'Saved' : 'Save')}</span></button><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="ileri">${T('Sınav', 'Quiz')}</button></nav>`}
-      <div class="ozet">${esc(v.ozet)}</div>${cizim(id)}${medya(id)}
+      <div class="ozet">${esc(v.ozet)}</div>${'speechSynthesis' in window ? `<button class="btn ikincil dar" id="dinle" aria-pressed="false">🔊 <span>${T('Dinle', 'Listen')}</span></button>` : ''}${cizim(id)}${medya(id)}
       <div class="zaman" id="s-olay">${v.olaylar.map(o => `<div class="olay"><b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
       ${ayetKarti(id)}${dusun(id)}
       ${cocuk() && !DET_ACIK[id] ? `<button class="bolum" id="buyukoku"><span class="ikon">${ik('kitap')}</span><span class="bad">${T('Büyüklerle oku 🔒', 'Read with a grown-up 🔒')}<small class="soluk" style="display:block;font-weight:400">${T('Ayrıntılı yetişkin anlatımı ve kaynak bağlantıları', 'Detailed adult account and source links')}</small></span></button>` : `<details class="detay" id="s-bilgi" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T(cocuk() ? 'Daha çok öğren' : 'Daha fazla bilgi', cocuk() ? 'Learn more' : 'More information')}</summary>
@@ -341,10 +342,20 @@
         ${(dt.dia || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('TDV İslâm Ansiklopedisi maddeleri', 'TDV Encyclopedia of Islam entries (in Turkish)')}</p><div class="kaynak-btn">${dt.dia.map(d => `<a class="lnk" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.ad)}</a>`).join('')}</div>` : ''}
       </details>`}
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
+      ${cocuk() && v.olaylar.length >= 3 ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
       <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${kaynaklar(id)}</main>`;
     // İleri: soruları beklemeden bir sonraki derse geçer (ders okunmuş sayılır); sorular isteğe bağlı
     $('#ileri').onclick = () => { bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
     okumaIzle(id);
+    const oy = $('#oyun'); if (oy) oy.onclick = () => git('oyun', id);
+    const dn = $('#dinle'); if (dn) dn.onclick = () => {
+      const ss = window.speechSynthesis, acik = dn.getAttribute('aria-pressed') === 'true'; ss.cancel();
+      if (acik) { dn.setAttribute('aria-pressed', 'false'); dn.querySelector('span').textContent = T('Dinle', 'Listen'); return; }
+      const metin = [x.baslik, v.ozet].concat(v.olaylar.map(o => o.b + '. ' + o.m)).join('. '), u = new SpeechSynthesisUtterance(metin);
+      u.lang = S.dil === 'en' ? 'en-GB' : 'tr-TR'; u.rate = cocuk() ? .9 : 1;
+      u.onend = u.onerror = () => { dn.setAttribute('aria-pressed', 'false'); dn.querySelector('span').textContent = T('Dinle', 'Listen'); };
+      dn.setAttribute('aria-pressed', 'true'); dn.querySelector('span').textContent = T('Durdur', 'Stop'); ss.speak(u);
+    };
     $('#fav').onclick = () => { if (S.favori[id]) delete S.favori[id]; else S.favori[id] = 1; kaydet(); ciz(); };
     const bo = $('#buyukoku'); if (bo) bo.onclick = () => git('kapi', () => { DET_ACIK[id] = 1; ciz(); });
     app.querySelectorAll('[data-git-s]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.gitS); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); } });
@@ -521,6 +532,23 @@
     app.innerHTML = `${ust(T('Ebeveyn kapısı', 'Parent gate'), true)}<main><section class="kart nazik"><h2>${T('Bu bölüm büyükler için 🔒', 'This part is for grown-ups 🔒')}</h2><p class="soluk">${T('Devam etmek için işlemi çöz:', 'To continue, solve this sum:')}</p><p style="font-size:1.6rem;font-weight:700;margin:6px 0 12px">${a} + ${b} = ?</p><input id="kcev" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="width:100%;padding:12px;font-size:1.2rem;border:2px solid var(--cizgi);border-radius:12px;background:var(--kart);color:var(--metin)" aria-label="${T('Cevap', 'Answer')}"><p id="khata" class="soluk" role="alert" style="color:var(--kotu);min-height:1.4em"></p></section><button class="btn" id="kok">${T('Devam', 'Continue')}</button></main>`;
     const ok = () => { if (+$('#kcev').value === a + b) { EBV = true; yigin.pop(); if (typeof sonra === 'function') sonra(); else ciz(); } else { $('#khata').textContent = T('Cevap doğru değil, tekrar dene.', 'That is not right, try again.'); $('#kcev').value = ''; } };
     $('#kok').onclick = ok; $('#kcev').onkeydown = e => { if (e.key === 'Enter') ok(); };
+  };
+  // Çocuk etkinliği: dersteki olayları doğru sıraya diz (dokunarak)
+  EKRAN.oyun = function (id) {
+    const e = ders(id); if (!e) return sekme('ana');
+    const v = e.x[S.mod] || e.x.buyuk, ol = v.olaylar.map((o, i) => ({ i, t: (o.e ? o.e + ' ' : '') + o.b }));
+    const st = EKRAN.oyun._s && EKRAN.oyun._s.id === id ? EKRAN.oyun._s : (EKRAN.oyun._s = { id, k: 0, sira: karistir(ol), yanlis: 0 });
+    const bitti = st.k >= ol.length;
+    app.innerHTML = `${ust(T('Olayları sırala', 'Put the events in order'), true)}<main style="--renk:${e.d.renk}"><h2 class="ders-baslik" style="font-size:1.2rem">${esc(e.x.baslik)}</h2>
+      <p class="soluk">${bitti ? '' : T('Önce hangisi oldu? Sırayla dokun.', 'Which came first? Tap them in order.')}</p>
+      ${bitti ? `<section class="kart nazik" style="text-align:center"><div class="buyuk" aria-hidden="true" style="font-size:3rem">🎉</div><h2>${T('Aferin!', 'Well done!')}</h2><p class="soluk">${T('Olayları doğru sıraya dizdin.', 'You put the events in the right order.')}</p></section>` : ''}
+      <div id="oyun-liste">${st.sira.map(o => `<button class="sik" data-o="${o.i}" data-harf="${o.i < st.k ? o.i + 1 : '?'}" ${o.i < st.k ? 'disabled class="sik dogru"' : ''}>${esc(o.t)}</button>`).join('')}</div>
+      <p class="soluk" id="oyun-ip" role="status" aria-live="polite"></p>
+      ${bitti ? `<button class="btn" id="oyun-bitti">${T('Derse dön', 'Back to the lesson')}</button>` : ''}</main>`;
+    app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      if (+b.dataset.o === st.k) { st.k++; ciz(); } else { $('#oyun-ip').textContent = T('Hmm, bir daha düşün 🙂', 'Hmm, think again 🙂'); b.classList.add('yanlis'); b.dataset.ek = ''; setTimeout(() => b.classList.remove('yanlis'), 700); }
+    });
+    const ob = $('#oyun-bitti'); if (ob) ob.onclick = () => { EKRAN.oyun._s = null; geri(); };
   };
   // "Bu hafta": ebeveyn için özet (yalnız yerel veriden)
   function haftaKarti() {
