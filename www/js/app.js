@@ -91,6 +91,7 @@
   const ARALIK = [1, 3, 7, 21];
   const HASSAS_ONAY = {};
   let MOLA_SONRA = null;
+  const DET_ACIK = {}; // çocuk modunda ebeveyn kapısı açılmış dersler
   let EBV = false; // ebeveyn bölümü açık mı (yalnız bu ekran açıkken)
 
   // ------------------------------------------------------------ ikonlar (büyükte çizgi ikon, çocukta emoji)
@@ -234,14 +235,14 @@
     L.push(T('Tarihler DİA kronolojisine göredir; “~” tahmini demektir. Farklı rivayet varsa ikisi de yazılır.', 'Dates follow the DİA chronology; “~” means approximate. Where accounts differ, both are given.'));
     if (!L.length) return '';
     const liste = `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
-    return cocuk() ? `<details class="kaynaklar"><summary><b>${T('Kaynaklar', 'Sources')}</b></summary>${liste}</details>` : `<section class="kaynaklar" aria-label="${T('Kaynaklar', 'Sources')}"><h3>${T('Kaynaklar', 'Sources')}</h3>${liste}</section>`;
+    return `<details class="kaynaklar"><summary><b>${T('Kaynaklar', 'Sources')}</b></summary>${liste}</details>`;
   }
   // Konuyla ilgili âyet (iniş sebebi iddiası değil): Arapça + Diyanet meali / Saheeh International
   function ayetKarti(id) {
     const a = typeof AYET !== 'undefined' && AYET[id]; if (!a) return '';
     const ic = `<p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc((S.dil === 'en' ? a.en : a.tr).join(' '))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small>`;
     // çocuk modunda ekran kısa kalsın: âyet katlanır
-    return cocuk() ? `<details class="ayet"><summary><b>${T('Konuyla ilgili âyet', 'A related verse')}</b></summary>${ic}</details>` : `<section class="ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3>${ic}</section>`;
+    return cocuk() ? `<details class="ayet" id="s-ayet"><summary><b>${T('Konuyla ilgili âyet', 'A related verse')}</b></summary>${ic}</details>` : `<section class="ayet" id="s-ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3>${ic}</section>`;
   }
   function dusun(id) {
     const z = typeof DUSUN !== 'undefined' && DUSUN[id]; if (!z) return '';
@@ -306,19 +307,21 @@
     }
     const tarih = /~/.test(x.yil) ? ' · ' + T('tahmini', 'approximate') : (['fil', 'hatice'].includes(id) ? ' · ' + T('rivayetlere göre', 'according to reports') : '');
     app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}">
-      <span class="chip">${esc(TRK(x.yil))}${tarih}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}
+      <span class="chip">${esc(TRK(x.yil))}${tarih}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="ileri">${T('Sınav', 'Quiz')}</button></nav>`}
       <div class="ozet">${esc(v.ozet)}</div>${cizim(id)}${medya(id)}
-      <div class="zaman">${v.olaylar.map(o => `<div class="olay"><b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
+      <div class="zaman" id="s-olay">${v.olaylar.map(o => `<div class="olay"><b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
       ${ayetKarti(id)}${dusun(id)}
-      <details class="detay" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T(cocuk() ? 'Daha çok öğren' : 'Daha fazla bilgi', cocuk() ? 'Learn more' : 'More information')}</summary>
+      ${cocuk() && !DET_ACIK[id] ? `<button class="bolum" id="buyukoku"><span class="ikon">${ik('kitap')}</span><span class="bad">${T('Büyüklerle oku 🔒', 'Read with a grown-up 🔒')}<small class="soluk" style="display:block;font-weight:400">${T('Ayrıntılı yetişkin anlatımı ve kaynak bağlantıları', 'Detailed adult account and source links')}</small></span></button>` : `<details class="detay" id="s-bilgi" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T(cocuk() ? 'Daha çok öğren' : 'Daha fazla bilgi', cocuk() ? 'Learn more' : 'More information')}</summary>
         ${(dt.metin || []).map(m => `<p>${esc(m)}</p>`).join('') || '<p class="soluk">' + T('Bu ders için ayrıntılı anlatım daha sonra eklenecek.', 'A detailed account for this lesson will be added later.') + '</p>'}
         ${(dt.sv || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('Siyer Vakfı dersleri', 'Siyer Foundation lectures (in Turkish)')}</p>${dt.sv.map(v => `<div class="kaynak-kart"><b>${esc(v.baslik)}</b><small>${esc(v.kisi)}</small><div class="kaynak-btn">${v.video ? `<a class="video" href="${esc(v.video)}" target="_blank" rel="noopener">${ik('video')} ${T('Videoyu izle', 'Watch the video')}</a>` : ''}<a class="lnk" href="${esc(v.sayfa)}" target="_blank" rel="noopener">${T('Ders sayfası', 'Lecture page')}</a>${v.pdf ? `<a class="lnk" href="${esc(v.pdf)}" target="_blank" rel="noopener">${T('Ders notu (PDF)', 'Lecture notes (PDF)')}</a>` : ''}</div></div>`).join('')}` : ''}
         ${(dt.dia || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('TDV İslâm Ansiklopedisi maddeleri', 'TDV Encyclopedia of Islam entries (in Turkish)')}</p><div class="kaynak-btn">${dt.dia.map(d => `<a class="lnk" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.ad)}</a>`).join('')}</div>` : ''}
-      </details>
+      </details>`}
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
       <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${kaynaklar(id)}</main>`;
     // İleri: soruları beklemeden bir sonraki derse geçer (ders okunmuş sayılır); sorular isteğe bağlı
     $('#ileri').onclick = () => { bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
+    const bo = $('#buyukoku'); if (bo) bo.onclick = () => git('kapi', () => { DET_ACIK[id] = 1; ciz(); });
+    app.querySelectorAll('[data-git-s]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.gitS); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); } });
     $('#soru').onclick = () => { Q = { S: karistir(x.sorular), anahtar: id, ileri: sn, baslik: '', renk: d.renk, k: 0, puan: 0 }; git('soru'); };
   };
 
