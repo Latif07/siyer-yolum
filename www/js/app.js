@@ -77,7 +77,9 @@
   function dilAyarla(d) { S.dil = d; yerel(); kaydet(); ciz(); }
   const ders = id => TUM.find(e => e.x.id === id);
   const siradaki = () => TUM.find(e => !gecti(e.x.id) && e.x.cocuk);
-  const sonraki = id => { const i = TUM.findIndex(e => e.x.id === id); return TUM[i + 1] || null; };
+  const sonraki = id => { // ilk bitmemiş ders (bu ders hariç); hepsi bittiyse kitaptaki sıradaki ders
+    const b = TUM.find(e => e.x.id !== id && !gecti(e.x.id)); if (b) return b;
+    const i = TUM.findIndex(e => e.x.id === id); return TUM[i + 1] || null; };
   const donemOran = d => { const l = d.dersler; return [l.filter(x => gecti(x.id)).length, l.length]; };
   const gunBugun = () => new Date().toISOString().slice(0, 10);
   const gunEkle = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -256,7 +258,7 @@
   // ------------------------------------------------------------ ekranlar
   EKRAN.ana = function () {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira = siradaki();
-    const gun = TUM[Math.floor(Date.now() / 864e5) % TUM.length], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
+    const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.now() / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
     app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, modDugme())}<main>
       <p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>
       ${o ? `<section class="bilgi-kart"><small>${T(cocuk() ? 'Günün bilgisi' : 'Günün siyer bilgisi', cocuk() ? 'Fact of the day' : 'Seerah fact of the day')} · ${esc(gun.x.yil)}</small><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p><button class="btn acik dar" data-ders="${gun.x.id}">${T('Dersi aç', 'Open the lesson')} ${ik('ileri')}</button></section>` : ''}
