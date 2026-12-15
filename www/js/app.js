@@ -49,6 +49,8 @@
     }));
   }
   const gecti = id => !!S.biten[id];
+  // İngilizcede Türkçe kalan dönem/etiket adları
+  const TRK = z => S.dil === 'en' ? ({ 'Giriş': 'Introduction', 'Konu bölümleri': 'Topics' }[z] || z) : z;
   const cocuk = () => S.mod === 'cocuk';
   function temaUygula() {
     const k = document.documentElement; if (S.tema === 'oto') k.removeAttribute('data-tema'); else k.dataset.tema = S.tema;
@@ -127,8 +129,8 @@
   function toast(m) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
   const ust = (baslik, geriVar, sag) => `<header class="ust">${geriVar ? `<button class="geri" data-geri aria-label="${T('Geri', 'Back')}">${IKON.geri}</button>` : `<span class="logo">${IKON.ay}</span>`}<h1>${esc(baslik)}</h1>${sag || ''}</header>`;
-  const modDugme = () => `<button class="sag" data-mod aria-label="${T('Mod: şu an ' + (cocuk() ? 'çocuk' : 'büyük') + '. Değiştirmek için dokun', 'Mode: currently ' + (cocuk() ? 'kids' : 'adult') + '. Tap to change')}">${IKON.degis}<span>${T(cocuk() ? 'Çocuk' : 'Büyük', cocuk() ? 'Kids' : 'Adult')}</span></button>`;
-  function modBagla() { const b = $('[data-mod]'); if (b) b.onclick = () => { S.mod = cocuk() ? 'buyuk' : 'cocuk'; kaydet(); ciz(); toast(T(cocuk() ? 'Çocuk modu' : 'Büyük modu', cocuk() ? 'Kids mode' : 'Adult mode')); }; }
+  const modDugme = () => `<button class="sag" data-mod aria-label="${T('Mod: şu an ' + (cocuk() ? 'çocuk' : 'yetişkin') + '. Değiştirmek için dokun', 'Mode: currently ' + (cocuk() ? 'kids' : 'adult') + '. Tap to change')}">${IKON.degis}<span>${T(cocuk() ? 'Çocuk' : 'Yetişkin', cocuk() ? 'Kids' : 'Adult')}</span></button>`;
+  function modBagla() { const b = $('[data-mod]'); if (b) b.onclick = () => { S.mod = cocuk() ? 'buyuk' : 'cocuk'; kaydet(); ciz(); toast(T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode')); }; }
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
@@ -262,7 +264,7 @@
     const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.now() / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
     app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, modDugme())}<main>
       <p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>
-      ${o ? `<section class="bilgi-kart"><small>${T(cocuk() ? 'Günün bilgisi' : 'Günün siyer bilgisi', cocuk() ? 'Fact of the day' : 'Seerah fact of the day')} · ${esc(gun.x.yil)}</small><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p><button class="btn acik dar" data-ders="${gun.x.id}">${T('Dersi aç', 'Open the lesson')} ${ik('ileri')}</button></section>` : ''}
+      ${o ? `<section class="bilgi-kart"><small>${T(cocuk() ? 'Günün bilgisi' : 'Günün siyer bilgisi', cocuk() ? 'Fact of the day' : 'Seerah fact of the day')} · ${esc(TRK(gun.x.yil))}</small><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p><button class="btn acik dar" data-ders="${gun.x.id}">${T('Dersi aç', 'Open the lesson')} ${ik('ileri')}</button></section>` : ''}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
       ${sira ? `<section class="kart"><h2>${T(cocuk() ? 'Kaldığımız yer' : 'Devam et', cocuk() ? 'Where we left off' : 'Continue')} <small class="soluk" style="font-weight:400;font-size:.8rem">· ${bitti}/${tum}</small></h2><div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}" style="margin:0 0 12px"><i style="width:${bitti / tum * 100}%"></i></div><p class="soluk" style="margin:0 0 12px">${T(bitti ? 'Sıradaki ders' : 'İlk ders', bitti ? 'Next lesson' : 'First lesson')}: <b>${esc(sira.x.baslik)}</b></p><button class="btn" data-ders="${sira.x.id}">${T(bitti ? 'Devam et' : 'Başla', bitti ? 'Continue' : 'Start')} ${ik('ileri')}</button></section>` : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
       <p class="soluk kucukyazi" style="text-align:center;margin-top:18px">${T(esc(SURUM_BILGI.SURUM) + ' sürümü', 'Version ' + esc(SURUM_BILGI.SURUM))}</p></main>`;
@@ -277,8 +279,8 @@
     app.innerHTML = `${ust(T('Siyer yolu', 'Seerah path'), false, modDugme())}<main>
       <section class="kart" style="margin-bottom:0"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}<div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}"><i style="width:${bitti / tum * 100}%"></i></div></section>
       ${DON.map((d, di) => { const [b, t] = donemOran(d), acik = sira ? sira.d.id === d.id : di === DON.length - 1, zl = SIN.filter(z => { const ids = DON.filter(q => z.donemler.includes(q.id)); return ids.length && ids[ids.length - 1].id === d.id; });
-        return `<details class="donem" style="--renk:${d.renk}" ${acik ? 'open' : ''}><summary><h2>${esc(d.ad)}<small>${esc(d.alt)} · ${T(b + '/' + t + ' ders', b + '/' + t + ' lessons')}</small></h2></summary><div class="yol">${d.dersler.map(x => { no++;
-          return `<div class="dugum ${gecti(x.id) ? 'bitti' : ''} ${sira && sira.x.id === x.id ? 'sirada' : ''}"><button data-ders="${x.id}" ${sira && sira.x.id === x.id ? 'aria-label="' + esc(x.baslik) + T(', sıradaki ders', ', next lesson') + '"' : ''}><span class="no">${gecti(x.id) ? IKON.tik.replace('width="24" height="24"', 'width="18" height="18"') : no}</span><span class="t">${esc(x.baslik)}<em>${esc(x.yil)}${x.bolum ? ' · ' + T('Bölüm ', 'Ch. ') + x.bolum : ''}</em></span></button></div>`; }).join('')}${zl.map(z => `<div class="dugum sinav-dugum"><button data-z="${z.id}"><span class="no">${ik('sinav')}</span><span class="t">${esc(z.ad)}<em>${S.sinav[z.id] != null ? T('en iyi ', 'best ') + S.sinav[z.id] + '/' + Math.min(10, havuz(z).length) : T('Dönem sınavı', 'Section quiz')}</em></span></button></div>`).join('')}</div></details>`; }).join('')}
+        return `<details class="donem" style="--renk:${d.renk}" ${acik ? 'open' : ''}><summary><h2>${esc(d.ad)}<small>${esc(TRK(d.alt))} · ${T(b + '/' + t + ' ders', b + '/' + t + (t === 1 ? ' lesson' : ' lessons'))}</small></h2></summary><div class="yol">${d.dersler.map(x => { no++;
+          return `<div class="dugum ${gecti(x.id) ? 'bitti' : ''} ${sira && sira.x.id === x.id ? 'sirada' : ''}"><button data-ders="${x.id}" ${sira && sira.x.id === x.id ? 'aria-label="' + esc(x.baslik) + T(', sıradaki ders', ', next lesson') + '"' : ''}><span class="no">${gecti(x.id) ? IKON.tik.replace('width="24" height="24"', 'width="18" height="18"') : no}</span><span class="t">${esc(x.baslik)}<em>${esc(TRK(x.yil))}${x.bolum ? ' · ' + T('Bölüm ', 'Ch. ') + x.bolum : ''}</em></span></button></div>`; }).join('')}${zl.map(z => `<div class="dugum sinav-dugum"><button data-z="${z.id}"><span class="no">${ik('sinav')}</span><span class="t">${esc(z.ad)}<em>${S.sinav[z.id] != null ? T('en iyi ', 'best ') + S.sinav[z.id] + '/' + Math.min(10, havuz(z).length) : T('Dönem sınavı', 'Section quiz')}</em></span></button></div>`).join('')}</div></details>`; }).join('')}
     </main>`;
     modBagla(); app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => git('sinav', b.dataset.z));
@@ -289,7 +291,7 @@
     const e = ders(id); if (!e) return geri();
     const { d, x } = e, v = x[S.mod] || x.buyuk, dt = (typeof DET !== 'undefined' && DET[id]) || {}, sn = sonraki(id);
     if (cocuk() && typeof HASSAS !== 'undefined' && HASSAS.includes(id) && !HASSAS_ONAY[id]) {
-      app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}"><span class="chip">${esc(x.yil)}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>
+      app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}"><span class="chip">${esc(TRK(x.yil))}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>
         <section class="kart nazik"><h2>${T('Bu ders biraz hüzünlü 🤍', 'This lesson is a little sad 🤍')}</h2><p class="soluk">${T('Bir büyüğünle birlikte okumak istersin belki. İstersen sonraki derse geçebilirsin.', 'You may want to read it together with a grown-up. You can also move on to the next lesson.')}</p></section>
         <button class="btn" id="birlikte">${T('Birlikte okuyalım', 'Let’s read together')}</button>
         <button class="btn ikincil" id="atla">${T('Sonraki derse geç', 'Skip to the next lesson')}</button></main>`;
@@ -299,7 +301,7 @@
     }
     const tarih = /~/.test(x.yil) ? ' · ' + T('tahmini', 'approximate') : (['fil', 'hatice'].includes(id) ? ' · ' + T('rivayetlere göre', 'according to reports') : '');
     app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}">
-      <span class="chip">${esc(x.yil)}${tarih}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}
+      <span class="chip">${esc(TRK(x.yil))}${tarih}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}
       <div class="ozet">${esc(v.ozet)}</div>${cizim(id)}${medya(id)}
       <div class="zaman">${v.olaylar.map(o => `<div class="olay"><b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
       ${ayetKarti(id)}${dusun(id)}
@@ -390,7 +392,7 @@
       <p class="baslik">Dil / Language</p>
       <div class="secim" style="grid-template-columns:repeat(2,1fr)"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
       <p class="baslik">${T('Kim okuyacak?', 'Who is reading?')}</p>
-      <div class="secim" style="grid-template-columns:repeat(2,1fr)"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Büyük', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
+      <div class="secim" style="grid-template-columns:repeat(2,1fr)"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Yetişkin', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
       <p class="soluk kucukyazi">${T('Daha sonra “Ben” ekranından değiştirebilirsin.', 'You can change this later in “Me”.')}</p>
       <button class="btn" id="basla">${T('Başla', 'Start')} ${ik('ileri')}</button></main>`;
     app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));
@@ -451,8 +453,8 @@
       <p class="baslik" style="margin-top:4px">${T('Dil', 'Language')}</p>
       <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Dil', 'Language')}"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
       <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
-      <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Mod', 'Mode')}"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Büyük', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
-      <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili, büyük modunda ayrıntılı ve kaynaklıdır.', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>
+      <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Mod', 'Mode')}"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Yetişkin', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
+      <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili; Yetişkin modunda ayrıntılı ve kaynaklıdır (yazıyı büyütmek için aşağıdaki “Yazı boyutu”nu kullan).', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>
       <p class="baslik">${T('Tema', 'Theme')}</p>
       <div class="secim" role="group" aria-label="${T('Tema', 'Theme')}"><button data-t="oto" class="${S.tema === 'oto' ? 'on' : ''}">${T('Otomatik', 'Auto')}</button><button data-t="acik" class="${S.tema === 'acik' ? 'on' : ''}">${T('Açık', 'Light')}</button><button data-t="koyu" class="${S.tema === 'koyu' ? 'on' : ''}">${T('Koyu', 'Dark')}</button></div>
       <p class="baslik">${T('Uygulama', 'App')}</p>
