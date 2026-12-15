@@ -8,7 +8,7 @@
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
-  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, hedef: 1, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, hedef: 1, favori: {}, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -18,7 +18,7 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'hedef', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
+  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -28,6 +28,7 @@
     Object.entries(u.tekrar || {}).forEach(([k, r]) => { const y = S.tekrar[k]; if (!y || r.due > y.due) S.tekrar[k] = r; });
     Object.entries(u.yildiz || {}).forEach(([k, v]) => { S.yildiz[k] = Math.max(S.yildiz[k] || 0, v); });
     S.enSeri = Math.max(S.enSeri || 0, u.enSeri || 0);
+    Object.assign(S.favori, u.favori || {}, S.favori);
     Object.entries(u.gecmis || {}).forEach(([k, v]) => { S.gecmis[k] = Math.max(S.gecmis[k] || 0, v); });
     if (u.gunluk && u.gunluk.tarih === gunBugun() && S.gunluk.tarih !== gunBugun()) S.gunluk = u.gunluk;
   }
@@ -298,11 +299,19 @@
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira = siradaki();
     let no = 0;
     app.innerHTML = `${ust(T('Siyer yolu', 'Seerah path'), false, modDugme())}<main>
+      <div class="ara"><input id="ara" type="search" autocomplete="off" placeholder="${T('Ders veya olay ara (ör. Bedir, Hicret)', 'Search a lesson or event (e.g. Badr, Hijra)')}" aria-label="${T('Ders ara', 'Search lessons')}"><div id="ara-sonuc" role="region" aria-live="polite"></div></div>
       <section class="kart" style="margin-bottom:0"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}<div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}"><i style="width:${bitti / tum * 100}%"></i></div></section>
       ${DON.map((d, di) => { const [b, t] = donemOran(d), acik = sira ? sira.d.id === d.id : di === DON.length - 1, zl = SIN.filter(z => { const ids = DON.filter(q => z.donemler.includes(q.id)); return ids.length && ids[ids.length - 1].id === d.id; });
         return `<details class="donem" style="--renk:${d.renk}" ${acik ? 'open' : ''}><summary><h2>${esc(d.ad)}<small>${esc(TRK(d.alt))} · ${T(b + '/' + t + ' ders', b + '/' + t + (t === 1 ? ' lesson' : ' lessons'))}</small></h2></summary><div class="yol">${d.dersler.map(x => { no++;
           return `<div class="dugum ${gecti(x.id) ? 'bitti' : ''} ${sira && sira.x.id === x.id ? 'sirada' : ''}"><button data-ders="${x.id}" ${sira && sira.x.id === x.id ? 'aria-label="' + esc(x.baslik) + T(', sıradaki ders', ', next lesson') + '"' : ''}><span class="no">${gecti(x.id) ? IKON.tik.replace('width="24" height="24"', 'width="18" height="18"') : no}</span><span class="t">${esc(x.baslik)}<em>${esc(TRK(x.yil))}${x.bolum ? ' · ' + T('Bölüm ', 'Ch. ') + x.bolum : ''}${gecti(x.id) ? ' · ' + yildizMetin(x.id) : ''}</em></span></button></div>`; }).join('')}${zl.map(z => `<div class="dugum sinav-dugum"><button data-z="${z.id}"><span class="no">${ik('sinav')}</span><span class="t">${esc(z.ad)}<em>${S.sinav[z.id] != null ? T('en iyi ', 'best ') + S.sinav[z.id] + '/' + Math.min(10, havuz(z).length) : T('Dönem sınavı', 'Section quiz')}</em></span></button></div>`).join('')}</div></details>`; }).join('')}
     </main>`;
+    const nrm = z => String(z).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+    $('#ara').oninput = e => {
+      const q = nrm(e.target.value.trim()), k = $('#ara-sonuc'); if (q.length < 2) { k.innerHTML = ''; return; }
+      const bul = TUM.filter(t => { const v = t.x[S.mod] || t.x.buyuk; return nrm(t.x.baslik + ' ' + (v.olaylar || []).map(o => o.b).join(' ')).includes(q); }).slice(0, 12);
+      k.innerHTML = bul.length ? `<div class="ara-liste">${bul.map(t => `<button class="ara-sonuc" data-ders="${t.x.id}">${esc(t.x.baslik)}<small>${esc(t.d.ad)}</small></button>`).join('')}</div>` : `<p class="soluk">${T('Sonuç bulunamadı.', 'No results.')}</p>`;
+      k.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
+    };
     modBagla(); app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => git('sinav', b.dataset.z));
     const s = $('.dugum.sirada'); if (s && !EKRAN.yol._kaydirildi) { EKRAN.yol._kaydirildi = 1; setTimeout(() => s.scrollIntoView({ block: 'center' }), 0); }
@@ -322,7 +331,7 @@
     }
     const tarih = /~/.test(x.yil) ? ' · ' + T('tahmini', 'approximate') : (['fil', 'hatice'].includes(id) ? ' · ' + T('rivayetlere göre', 'according to reports') : '');
     app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}">
-      <span class="chip">${esc(TRK(x.yil))}${tarih}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="ileri">${T('Sınav', 'Quiz')}</button></nav>`}
+      <span class="chip">${esc(TRK(x.yil))}${tarih}</span><button class="fav" id="fav" aria-pressed="${S.favori[id] ? 'true' : 'false'}" aria-label="${T('Kaydet', 'Save')}">${S.favori[id] ? '★' : '☆'} <span>${T(S.favori[id] ? 'Kaydedildi' : 'Kaydet', S.favori[id] ? 'Saved' : 'Save')}</span></button><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="ileri">${T('Sınav', 'Quiz')}</button></nav>`}
       <div class="ozet">${esc(v.ozet)}</div>${cizim(id)}${medya(id)}
       <div class="zaman" id="s-olay">${v.olaylar.map(o => `<div class="olay"><b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
       ${ayetKarti(id)}${dusun(id)}
@@ -336,6 +345,7 @@
     // İleri: soruları beklemeden bir sonraki derse geçer (ders okunmuş sayılır); sorular isteğe bağlı
     $('#ileri').onclick = () => { bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
     okumaIzle(id);
+    $('#fav').onclick = () => { if (S.favori[id]) delete S.favori[id]; else S.favori[id] = 1; kaydet(); ciz(); };
     const bo = $('#buyukoku'); if (bo) bo.onclick = () => git('kapi', () => { DET_ACIK[id] = 1; ciz(); });
     app.querySelectorAll('[data-git-s]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.gitS); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); } });
     $('#soru').onclick = () => { Q = { S: karistir(x.sorular), anahtar: id, ileri: sn, baslik: '', renk: d.renk, k: 0, puan: 0 }; git('soru'); };
@@ -474,6 +484,10 @@
     return `<section class="kart hedef"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${T('Bugünkü hedef: ' + n + ' / ' + h, 'Today’s goal: ' + n + ' / ' + h)}"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--cizgi)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ana)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C * o).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${n >= h ? '✓' : n + '/' + h}</text></svg>
       <div><b>${n >= h ? T('Bugünkü hedefi tamamladın!', 'Today’s goal is done!') : T('Bugünkü hedef', 'Today’s goal')}</b><p class="soluk" style="margin:2px 0 0">${n >= h ? T('Yarın da devam edelim.', 'Let’s continue tomorrow.') : T('Günde ' + h + ' ders', h + ' lesson' + (h > 1 ? 's' : '') + ' a day')}${S.seri.gun ? ' · 🔥 ' + S.seri.gun : ''}</p></div></section>`;
   }
+  function favoriKarti() {
+    const l = Object.keys(S.favori).map(ders).filter(Boolean); if (!l.length) return '';
+    return `<section class="kart"><h2>${T('Kaydettiklerim', 'Saved lessons')}</h2><div class="ara-liste">${l.map(e => `<button class="ara-sonuc" data-ders="${e.x.id}">${esc(e.x.baslik)}<small>${esc(e.d.ad)}</small></button>`).join('')}</div></section>`;
+  }
   function ozetKarti() {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length;
     return `<section class="kart"><h2>${S.seri.gun ? T(S.seri.gun + ' günlük seri', S.seri.gun + '-day streak') : T('İlerlemen', 'Your progress')}</h2><p class="soluk" style="margin:0 0 8px"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}</p><div class="ilerle" style="margin:0"><i style="width:${bitti / tum * 100}%"></i></div></section>`;
@@ -522,12 +536,14 @@
   EKRAN.ben = function () {
     const sifirlaOnay = EKRAN.ben._onay;
     if (cocuk() && !EBV) {
-      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}${rozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
+      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}${favoriKarti()}${rozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
       $('#ebv').onclick = () => git('kapi', () => { EBV = true; ciz(); });
+      app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
       return;
     }
     app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>
       ${ozetKarti()}
+      ${favoriKarti()}
       ${rozetKarti()}
       ${haftaKarti()}
       ${hesapKarti()}
@@ -549,6 +565,7 @@
       <p class="soluk kucukyazi" style="margin-top:18px">${T('İçerik taslaktır: tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesi ve kronolojisiyle karşılaştırılmıştır; yayın öncesi Diyanet yayınlarıyla da doğrulanmalıdır.', 'The content is a draft: dates were compared with the TDV Encyclopedia of Islam “Muhammed” article and its chronology, and should also be verified against Diyanet publications before release. The English text is a translation of the Turkish content.')}</p>
       <p class="soluk kucukyazi">${T('Siyer Yolum', 'Seerah Path')} ${esc(SURUM_BILGI.SURUM)}</p></main>`;
     hesapBagla();
+    app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tema = b.dataset.t; kaydet(); ciz(); });
