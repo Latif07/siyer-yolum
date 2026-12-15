@@ -8,7 +8,7 @@
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
-  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, gecmis: {}, yildiz: {}, enSeri: 0, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -91,6 +91,20 @@
   const ARALIK = [1, 3, 7, 21];
   const HASSAS_ONAY = {};
   let MOLA_SONRA = null;
+  // Kaldığın yeri hatırla: açık dersin kaydırma oranı yerelde saklanır
+  let OKUMA_T = 0;
+  function okumaIzle(id) {
+    window.onscroll = () => {
+      clearTimeout(OKUMA_T);
+      OKUMA_T = setTimeout(() => {
+        const top = yigin[yigin.length - 1]; if (!top || top[0] !== 'ders' || top[1][0] !== id) return;
+        const yuk = document.documentElement.scrollHeight - window.innerHeight; if (yuk < 400) return;
+        const p = Math.min(1, window.scrollY / yuk); S.okuma = p > .03 ? { id, p: +p.toFixed(2) } : null; kaydet();
+      }, 500);
+    };
+    const o = S.okuma && S.okuma.id === id ? S.okuma.p : 0;
+    if (o > .05 && o < .97 && !gecti(id)) setTimeout(() => window.scrollTo(0, o * (document.documentElement.scrollHeight - window.innerHeight)), 80);
+  }
   const DET_ACIK = {}; // çocuk modunda ebeveyn kapısı açılmış dersler
   let EBV = false; // ebeveyn bölümü açık mı (yalnız bu ekran açıkken)
 
@@ -266,13 +280,13 @@
 
   // ------------------------------------------------------------ ekranlar
   EKRAN.ana = function () {
-    const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira = siradaki();
+    const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira0 = siradaki(), yarim = S.okuma && ders(S.okuma.id) && !gecti(S.okuma.id) ? ders(S.okuma.id) : null, sira = yarim || sira0;
     const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.now() / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
     app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, modDugme())}<main>
       <p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>
       ${o ? `<section class="bilgi-kart"><small>${T(cocuk() ? 'Günün bilgisi' : 'Günün siyer bilgisi', cocuk() ? 'Fact of the day' : 'Seerah fact of the day')} · ${esc(TRK(gun.x.yil))}</small><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p><button class="btn acik dar" data-ders="${gun.x.id}">${T('Dersi aç', 'Open the lesson')} ${ik('ileri')}</button></section>` : ''}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
-      ${sira ? `<section class="kart"><h2>${T(cocuk() ? 'Kaldığımız yer' : 'Devam et', cocuk() ? 'Where we left off' : 'Continue')} <small class="soluk" style="font-weight:400;font-size:.8rem">· ${bitti}/${tum}</small></h2><div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}" style="margin:0 0 12px"><i style="width:${bitti / tum * 100}%"></i></div><p class="soluk" style="margin:0 0 12px">${T(bitti ? 'Sıradaki ders' : 'İlk ders', bitti ? 'Next lesson' : 'First lesson')}: <b>${esc(sira.x.baslik)}</b></p><button class="btn" data-ders="${sira.x.id}">${T(bitti ? 'Devam et' : 'Başla', bitti ? 'Continue' : 'Start')} ${ik('ileri')}</button></section>` : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
+      ${sira ? `<section class="kart"><h2>${T(cocuk() ? 'Kaldığımız yer' : 'Devam et', cocuk() ? 'Where we left off' : 'Continue')} <small class="soluk" style="font-weight:400;font-size:.8rem">· ${bitti}/${tum}</small></h2><div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}" style="margin:0 0 12px"><i style="width:${bitti / tum * 100}%"></i></div><p class="soluk" style="margin:0 0 12px">${yarim ? T('Yarım kalan ders', 'Lesson in progress') : T(bitti ? 'Sıradaki ders' : 'İlk ders', bitti ? 'Next lesson' : 'First lesson')}: <b>${esc(sira.x.baslik)}</b>${yarim ? ' <span class="soluk">(%' + Math.round(S.okuma.p * 100) + ')</span>' : ''}</p><button class="btn" data-ders="${sira.x.id}">${T(bitti ? 'Devam et' : 'Başla', bitti ? 'Continue' : 'Start')} ${ik('ileri')}</button></section>` : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
       <p class="soluk kucukyazi" style="text-align:center;margin-top:18px">${T(esc(SURUM_BILGI.SURUM) + ' sürümü', 'Version ' + esc(SURUM_BILGI.SURUM))}</p></main>`;
     const ta = $('#tekrar-ac'); if (ta) ta.onclick = () => git('tekrar');
     modBagla(); app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
@@ -320,6 +334,7 @@
       <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${kaynaklar(id)}</main>`;
     // İleri: soruları beklemeden bir sonraki derse geçer (ders okunmuş sayılır); sorular isteğe bağlı
     $('#ileri').onclick = () => { bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
+    okumaIzle(id);
     const bo = $('#buyukoku'); if (bo) bo.onclick = () => git('kapi', () => { DET_ACIK[id] = 1; ciz(); });
     app.querySelectorAll('[data-git-s]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.gitS); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); } });
     $('#soru').onclick = () => { Q = { S: karistir(x.sorular), anahtar: id, ileri: sn, baslik: '', renk: d.renk, k: 0, puan: 0 }; git('soru'); };
@@ -334,7 +349,7 @@
   function yildizYaz(id, puan, toplam) { const n = puan >= toplam ? 3 : puan > toplam / 2 ? 2 : 1; if (n > (S.yildiz[id] || 0)) S.yildiz[id] = n; }
   function bitir(id) {
     if (!S.biten[id]) { if (S.gunluk.tarih !== gunBugun()) S.gunluk = { tarih: gunBugun(), n: 0, devam: 0 }; S.gunluk.n++; S.gecmis[gunBugun()] = (S.gecmis[gunBugun()] || 0) + 1; }
-    S.biten[id] = 1; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet();
+    S.biten[id] = 1; if (S.okuma && S.okuma.id === id) S.okuma = null; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet();
   }
   // çocuk modunda günde 3 dersten sonra nazik mola
   const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= (S.limit || 3) && !S.gunluk.devam;
