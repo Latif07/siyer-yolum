@@ -8,7 +8,7 @@
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
-  const S = { mod: 'buyuk', tema: 'oto', biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -18,7 +18,7 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
+  const EŞ = ['mod', 'tema', 'yazi', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -54,7 +54,7 @@
   const cocuk = () => S.mod === 'cocuk';
   function temaUygula() {
     const k = document.documentElement; if (S.tema === 'oto') k.removeAttribute('data-tema'); else k.dataset.tema = S.tema;
-    document.body.dataset.mod = S.mod; k.lang = S.dil;
+    document.body.dataset.mod = S.mod; k.lang = S.dil; k.style.fontSize = (S.yazi || 100) + '%';
   }
 
   // ------------------------------------------------------------ veri yardımcıları
@@ -457,6 +457,8 @@
       <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili; Yetişkin modunda ayrıntılı ve kaynaklıdır (yazıyı büyütmek için aşağıdaki “Yazı boyutu”nu kullan).', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>
       <p class="baslik">${T('Tema', 'Theme')}</p>
       <div class="secim" role="group" aria-label="${T('Tema', 'Theme')}"><button data-t="oto" class="${S.tema === 'oto' ? 'on' : ''}">${T('Otomatik', 'Auto')}</button><button data-t="acik" class="${S.tema === 'acik' ? 'on' : ''}">${T('Açık', 'Light')}</button><button data-t="koyu" class="${S.tema === 'koyu' ? 'on' : ''}">${T('Koyu', 'Dark')}</button></div>
+      <p class="baslik">${T('Yazı boyutu', 'Text size')}</p>
+      <div class="secim" role="group" aria-label="${T('Yazı boyutu', 'Text size')}">${[[100, 'Normal', 'Normal'], [120, 'Büyük', 'Large'], [140, 'Çok büyük', 'Extra large']].map(([v, a, e]) => `<button data-y="${v}" class="${(S.yazi || 100) === v ? 'on' : ''}" style="font-size:${v / 100}rem">${T(a, e)}</button>`).join('')}</div>
       <p class="baslik">${T('Uygulama', 'App')}</p>
       <button class="bolum tehlike" id="sifirla"><span class="ikon" style="color:var(--kotu)">${IKON.sil}</span><span class="bad">${T(sifirlaOnay ? 'Emin misin? Tekrar dokun' : 'İlerlemeyi sıfırla', sifirlaOnay ? 'Are you sure? Tap again' : 'Reset progress')}<small>${T(sifirlaOnay ? 'Tüm dersler ve sınav sonuçları silinir' : 'Dersler ve sınav sonuçları silinir', sifirlaOnay ? 'All lessons and quiz results will be deleted' : 'Lessons and quiz results are deleted')}</small></span></button></div>
       <p class="soluk kucukyazi" style="margin-top:18px">${T('İçerik taslaktır: tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesi ve kronolojisiyle karşılaştırılmıştır; yayın öncesi Diyanet yayınlarıyla da doğrulanmalıdır.', 'The content is a draft: dates were compared with the TDV Encyclopedia of Islam “Muhammed” article and its chronology, and should also be verified against Diyanet publications before release. The English text is a translation of the Turkish content.')}</p>
@@ -465,6 +467,7 @@
     app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tema = b.dataset.t; kaydet(); ciz(); });
+    app.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { S.yazi = +b.dataset.y; kaydet(); ciz(); });
     $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; S.biten = {}; S.sinav = {}; S.seri = { gun: 0, son: '' }; kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
   };
 
