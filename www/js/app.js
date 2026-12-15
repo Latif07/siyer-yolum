@@ -348,16 +348,20 @@
     const ders_ = ders(Q.anahtar), sinavMi = Q.anahtar.startsWith('s-'), tekrarMi = Q.anahtar === 't-tekrar';
     const renk = Q.renk || '#0f5a47';
     if (Q.k >= Q.S.length) {
-      if (tekrarMi) { serisiYaz(); } else if (sinavMi) S.sinav[Q.anahtar] = Math.max(S.sinav[Q.anahtar] || 0, Q.puan); else bitir(Q.anahtar);
+      if (tekrarMi) { serisiYaz(); } else if (sinavMi) S.sinav[Q.anahtar] = Math.max(S.sinav[Q.anahtar] || 0, Q.puan); else if (Q.puan >= 1) bitir(Q.anahtar);
       kaydet();
       const iyi = Q.puan >= Q.S.length * 0.7;
       app.innerHTML = `${ust(Q.baslik || (ders_ && ders_.x.baslik) || T('Sınav', 'Quiz'), true)}<main style="--renk:${renk}"><div class="sonuc"><div class="buyuk" aria-hidden="true">${cocuk() ? (iyi ? '🏆' : '💪') : ''}</div><h2>${Q.puan} / ${Q.S.length} ${T('doğru', 'correct')}</h2>
-        <p class="soluk">${iyi ? T(cocuk() ? 'Aferin!' : 'Ders tamamlandı.', cocuk() ? 'Well done!' : 'Lesson completed.') : T('Konuyu bir daha okuyup tekrar deneyebilirsin.', 'You can read the topic again and retry.')}</p></div>
-        ${Q.ileri ? `<button class="btn" id="sonraki">${T('Sonraki ders', 'Next lesson')}: ${esc(Q.ileri.x.baslik)} ${ik('ileri')}</button>` : ''}
-        ${sinavMi && !tekrarMi ? `<button class="btn" id="tekrar">${T('Yeniden dene', 'Try again')}</button>` : ''}
+        <p class="soluk">${iyi ? T(cocuk() ? 'Aferin!' : 'Ders tamamlandı.', cocuk() ? 'Well done!' : 'Lesson completed.') : (Q.puan >= 1 || sinavMi || tekrarMi) ? T('Biraz daha çalışmak iyi olabilir; dersi tekrar okuyup yeniden deneyebilirsin.', 'A little more practice could help; you can reread the lesson and try again.') : T('Bu ders henüz tamamlanmadı. Konuyu bir daha okuyup tekrar deneyebilirsin.', 'This lesson is not completed yet. You can read the topic again and retry.')}</p></div>
+        ${Q.yanlis && Q.yanlis.length ? `<section class="kart"><h3 style="margin:0 0 8px">${T('Yanlışlar ve doğru cevaplar', 'Missed questions and the correct answers')}</h3>${Q.yanlis.map(q => `<p style="margin:0 0 10px"><b>${esc(q.s)}</b><br><span class="soluk">${T('Doğru cevap', 'Correct answer')}: ${esc(q.sec[q.d])}</span></p>`).join('')}</section>` : ''}
+        ${!sinavMi && !tekrarMi && Q.puan < 1 ? `<button class="btn" id="tekrar">${T('Yeniden dene', 'Try again')}</button><button class="btn ikincil" id="oku">${T('Dersi tekrar oku', 'Reread the lesson')}</button>` : ''}
+        ${Q.ileri && (sinavMi || tekrarMi || Q.puan >= 1) ? `<button class="btn" id="sonraki">${T('Sonraki ders', 'Next lesson')}: ${esc(Q.ileri.x.baslik)} ${ik('ileri')}</button>` : ''}
+        ${Q.ileri && !sinavMi && !tekrarMi && Q.puan < 1 ? `<button class="btn ikincil" id="sonraki">${T('Şimdilik geç: sonraki ders', 'Skip for now: next lesson')}</button>` : ''}
+        ${(sinavMi || Q.puan >= 1) && !tekrarMi ? `<button class="btn ikincil" id="tekrar">${T('Yeniden dene', 'Try again')}</button>` : ''}
         <button class="btn ikincil" id="yola">${tekrarMi ? T('Ana ekrana dön', 'Back to home') : T('Yola dön', 'Back to the path')}</button></main>`;
       const sn = $('#sonraki'); if (sn) sn.onclick = () => sonrakineGit(Q.ileri, 2);
-      const tk = $('#tekrar'); if (tk) tk.onclick = () => { Q = Object.assign({}, Q, { S: karistir(Q.S), k: 0, puan: 0 }); ciz(); window.scrollTo(0, 0); };
+      const tk = $('#tekrar'); if (tk) tk.onclick = () => { Q = Object.assign({}, Q, { S: karistir(Q.S), k: 0, puan: 0, yanlis: [] }); ciz(); window.scrollTo(0, 0); };
+      const ok = $('#oku'); if (ok) ok.onclick = () => { geri(); };
       $('#yola').onclick = () => sekme(tekrarMi ? 'ana' : 'yol');
       return;
     }
@@ -370,7 +374,7 @@
     sira.forEach(i => { const b = document.createElement('button'); b.className = 'sik'; b.textContent = q.sec[i];
       b.onclick = () => {
         app.querySelectorAll('.sik').forEach(e => { e.disabled = true; if (e.dataset.i == q.d) { e.classList.add('dogru'); e.dataset.ek = '✓ ' + T('Doğru cevap', 'Correct answer'); } });
-        if (i !== q.d) { b.classList.add('yanlis'); b.dataset.ek = T('Bu değil', 'Not this one'); } else Q.puan++;
+        if (i !== q.d) { b.classList.add('yanlis'); b.dataset.ek = T('Bu değil', 'Not this one'); (Q.yanlis = Q.yanlis || []).push(q); } else Q.puan++;
         tekrarYaz(q, i === q.d); kaydet();
         $('#ac').textContent = (i === q.d ? T('Doğru. ', 'Correct. ') : T('Olsun, doğru cevaba birlikte bakalım. ', 'That’s okay, let’s look at the answer together. ')) + q.a;
         const n = document.createElement('button'); n.className = 'btn'; n.innerHTML = `${T(Q.k + 1 >= Q.S.length ? 'Bitir' : 'Devam', Q.k + 1 >= Q.S.length ? 'Finish' : 'Continue')} ${ik('ileri')}`;
