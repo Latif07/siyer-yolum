@@ -8,7 +8,7 @@ Kur'an Yolum mantığında, Peygamberimizin hayatını (çocukluktan vefata, son
 Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fotoğrafları; insan figürü ve Peygamberimizi gösteren görsel yok; Siyer Atlası görselleri yalnız yazılı izinle.
 
 ## 02 · Son durum
-- **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Artifact önizleme https://claude.ai/artifact/GNZJ4FvR5zT4YhTzfB42gs (Version 24) · Repo https://github.com/Latif07/siyer-yolum
+- **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Artifact önizleme https://claude.ai/artifact/GNZJ4FvR5zT4YhTzfB42gs (Version 26) · Repo https://github.com/Latif07/siyer-yolum
 - **Sürüm 0.2.0:** 52 ders, 9 bölüm sınavı; her derste âyet kartı (32 derste) ve "Bugün bize ne diyor?" kutusu; tekrar kutusu (1-3-7-21 gün); nazik geri bildirim; çocuk modunda hüzünlü derslerde uyarı kapısı (17 ders) ve günde 3 dersten sonra mola; seri bir dinlenme gününü tolere eder; Kaynaklar bölümü + tahmini/kesin tarih etiketi.
 - **Hesap girişi:** Kur'an Yolum ile aynı Firebase projesi (`tecvid-ogren`). İlerleme `users/{uid}/profiller/siyer-yolum` belgesine yazılır; girişte yerel+bulut birleştirilir. **Gerçek hesapla uçtan uca denenmedi** (bu ortamdan Firebase'e erişilemedi).
 - **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 268 ekran, 52/52 ders, 0 hata.
@@ -44,6 +44,8 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 11. Büyük mod: çizimler yalnız çocuk modunda; büyükte gerçek fotoğraf/belge/harita. Commons'tan 20 yeni fotoğraf (toplam ≈42 dosya `www/img/foto`; GORSEL ekleri `data-ek2.js` sonunda). 37 dersin 'Daha fazla bilgi' metni DİA'dan genişletildi (`detay-ek.js`, artık 52/52 ders; TR=EN paragraf sayısı). Pages son çalıştırmaları başarılı.
 
+12. Tasarım toplantısı (UI, UX, çocuk+anne, yetişkin/erişilebilirlik) önerileri uygulandı: 'Sonraki ders' ilk bitmemiş ders, günün bilgisi sırayı bozmaz; sınav sonucunda yanlışlar/yeniden dene, ders ≥1 doğruda tamamlanır; ders başına 1-3 yıldız ve 18 rozet; ebeveyn kapısı (toplama sorusu) arkasında çocuk modundan çıkış, mola atlama, Ben ayarları, 'Büyüklerle oku'; günlük ders sınırı (S.limit), günlük hedef halkası (S.hedef), 'Bu hafta' özeti (S.gecmis); yazı boyutu (S.yazi); arama + Kaydet (S.favori); kaldığın yerden devam (S.okuma, yerel); Dinle (konuşma sentezi); çocuk 'Olayları sırala'; Terimler (`sozluk.js`); fotoğraf şeridi; Yol patikası; kontrast/dokunma hedefi/aria-pressed düzeltmeleri; 'Büyük' → 'Yetişkin'; fotoğrafları çevrimdışı indir. Çocuk için 10 yeni SVG çizim.
+
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
 |---|---|
@@ -60,18 +62,19 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 | Foto dosya adı çakışması (`ali-1.jpg` ezildi) | Ajan çıktısını kopyalamadan önce mevcut adlara bakılmadı; geri alındı, yenisi `ali-2.jpg`. Kopyalamadan önce `git log -- dosya` / `ls` ile çakışma kontrol et. |
 | Commons 429 / cirrussearch-too-busy saatlerce | Aynı IP'den çok ajan + hızlı istek. Tek ajan, 20-30 sn aralık; kategori (`categorymembers`) araması arama API'sinden dayanıklı. |
 | Ajan komutuna yer tutucu metinle başlatma (iptal edildi) | Uzun istemi göndermeden önce metni kontrol et. |
+| Test seçicisi `[data-mod]` | `<body>` da `data-mod` taşır; testlerde `#app [data-mod]` kullan. |
 | Âyet metinleri | Kur'an Yolum verisinden alındı; **Diyanet'e karşı elle doğrulanmadı**. |
 
 ## 06 · Sıradaki adım
 **A. Ekran sadeleştirme: yapıldı (bkz. 04-10).** Kalan: gerçek telefonda kullanıcı testi (çocuk + yetişkin), geri bildirime göre ince ayar.
 
-**B. Doğrulamalar:** gerçek hesapla giriş + eşitleme dene; Firestore kuralı; Firebase Authorized domains'e `latif07.github.io`; âyet metinlerini Diyanet'le karşılaştır; son Pages çalıştırması başarılı mı bak.
+**B. Doğrulamalar:** gerçek hesapla giriş + eşitleme dene; Firestore kuralı; Firebase Authorized domains'e `latif07.github.io`. Âyetlerin Arapça metni ve sure/âyet numaraları Kur'an Yolum verisiyle karşılaştırıldı (32/32 aynı); Türkçe meâl Diyanet sitesiyle **karşılaştırılamadı** (kuran.diyanet.gov.tr ortama eklendi ama bağlantı kapanıyor).
 
 **C0. 'Daha fazla bilgi' genişletme: YAPILDI (52/52).** Metinler uzun (çoğu 1500-2300 kr); çok uzun bulunursa her dersin son paragrafı çıkarılabilir. Zayıf kaynak: akabe/isra/nadir/iliskiler dia.txt'ten derlendi.
 
 **C. Görsel açıkları:** fotoğrafı olmayan 15 ders: suffe, ifk, nadir, kurayza, reci, siyer-ilmi, amine, omer-islam, boykot, huneyn, hastalik, iliskiler, ebubekir, ridde, osman. Commons sakinleşince kategori adlarıyla dene (Al-Masjid an-Nabawi alt kategorileri, Views of Mecca, Buildings in Mecca, Great Mosque of Kufa, Amr ibn al-As Mosque). Bedir'in ikinci fotoğrafı (`General view of the battlefield … Badr … (1).jpg`, Richard Mortel) lisansı doğrulanamadığı için eklenmedi. Erken çocukluk dersleri ve Hudeybiye/Fetih/Tebük/Mûte/Hayber için çocuk çizimi eksik; Siyer Atlası izin talebi kullanıcıda bekliyor.
 
-**D. Ertelenenler:** kıraat/ses; ebeveyn süre sınırı; boşluk doldurma tipi soru.
+**D. Ertelenenler:** yerel bildirim/hatırlatma (Capacitor local-notifications eklentisi + APK gerekir); kayıtlı kıraat sesi; boşluk doldurma tipi soru; çocuk için 'Daha çok öğren' sade metinleri (şimdilik ebeveyn kapısı arkasında); Siyer Vakfı başlıklarının İngilizcesi; ders başına fotoğraf (15 ders hâlâ fotoğrafsız, Commons denemesi 2/3 planlı).
 
 ## Haftalık güncelleme
 Her hafta bu dosyada: tarih + son commit satırını, 02/04/05/06 bölümlerini güncelle; bitenleri 06'dan 04'e taşı, yeni hata/ders çıkar. Commit mesajı: `handoff: haftalık güncelleme`.
