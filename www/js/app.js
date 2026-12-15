@@ -8,7 +8,7 @@
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
-  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, hedef: 1, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -18,7 +18,7 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
+  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'hedef', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -286,6 +286,7 @@
       <p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>
       ${o ? `<section class="bilgi-kart"><small>${T(cocuk() ? 'Günün bilgisi' : 'Günün siyer bilgisi', cocuk() ? 'Fact of the day' : 'Seerah fact of the day')} · ${esc(TRK(gun.x.yil))}</small><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p><button class="btn acik dar" data-ders="${gun.x.id}">${T('Dersi aç', 'Open the lesson')} ${ik('ileri')}</button></section>` : ''}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
+      ${hedefKarti()}
       ${sira ? `<section class="kart"><h2>${T(cocuk() ? 'Kaldığımız yer' : 'Devam et', cocuk() ? 'Where we left off' : 'Continue')} <small class="soluk" style="font-weight:400;font-size:.8rem">· ${bitti}/${tum}</small></h2><div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}" style="margin:0 0 12px"><i style="width:${bitti / tum * 100}%"></i></div><p class="soluk" style="margin:0 0 12px">${yarim ? T('Yarım kalan ders', 'Lesson in progress') : T(bitti ? 'Sıradaki ders' : 'İlk ders', bitti ? 'Next lesson' : 'First lesson')}: <b>${esc(sira.x.baslik)}</b>${yarim ? ' <span class="soluk">(%' + Math.round(S.okuma.p * 100) + ')</span>' : ''}</p><button class="btn" data-ders="${sira.x.id}">${T(bitti ? 'Devam et' : 'Başla', bitti ? 'Continue' : 'Start')} ${ik('ileri')}</button></section>` : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
       <p class="soluk kucukyazi" style="text-align:center;margin-top:18px">${T(esc(SURUM_BILGI.SURUM) + ' sürümü', 'Version ' + esc(SURUM_BILGI.SURUM))}</p></main>`;
     const ta = $('#tekrar-ac'); if (ta) ta.onclick = () => git('tekrar');
@@ -400,7 +401,7 @@
       <h2 class="ders-baslik" style="font-size:1.25rem">${esc(q.s)}</h2><div id="sec"></div><p class="soluk" id="ac" role="status" aria-live="polite"></p><div id="dev"></div></main>`;
     // seçenek sırası her seferinde karışır; doğru cevap sırası ezberlenmesin
     const sira = karistir(q.sec.map((s, i) => i));
-    sira.forEach(i => { const b = document.createElement('button'); b.className = 'sik'; b.textContent = q.sec[i];
+    sira.forEach((i, pos) => { const b = document.createElement('button'); b.className = 'sik'; b.dataset.harf = 'ABCD'[pos]; b.textContent = q.sec[i];
       b.onclick = () => {
         app.querySelectorAll('.sik').forEach(e => { e.disabled = true; if (e.dataset.i == q.d) { e.classList.add('dogru'); e.dataset.ek = '✓ ' + T('Doğru cevap', 'Correct answer'); } });
         if (i !== q.d) { b.classList.add('yanlis'); b.dataset.ek = T('Bu değil', 'Not this one'); (Q.yanlis = Q.yanlis || []).push(q); } else Q.puan++;
@@ -467,6 +468,12 @@
     const R = rozetler(), k = R.filter(r => r.ok).length;
     return `<section class="kart"><h2>${T('Rozetlerim', 'My badges')} <small class="soluk" style="font-weight:400;font-size:.8rem">· ${k}/${R.length}</small></h2><div class="rozetler">${R.map(r => `<div class="rozet ${r.ok ? 'kazanildi' : ''}" title="${esc(r.ip)}" role="img" aria-label="${esc(r.ad)}: ${r.ok ? T('kazanıldı', 'earned') : esc(r.ip)}"><span class="re" aria-hidden="true">${r.ok ? r.e : '🔒'}</span><small>${esc(r.ad)}</small></div>`).join('')}</div></section>`;
   }
+  // Günlük hedef halkası (ana ekran)
+  function hedefKarti() {
+    const h = S.hedef || 1, n = S.gecmis[gunBugun()] || 0, o = Math.min(1, n / h), C = 2 * Math.PI * 26;
+    return `<section class="kart hedef"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${T('Bugünkü hedef: ' + n + ' / ' + h, 'Today’s goal: ' + n + ' / ' + h)}"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--cizgi)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ana)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C * o).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${n >= h ? '✓' : n + '/' + h}</text></svg>
+      <div><b>${n >= h ? T('Bugünkü hedefi tamamladın!', 'Today’s goal is done!') : T('Bugünkü hedef', 'Today’s goal')}</b><p class="soluk" style="margin:2px 0 0">${n >= h ? T('Yarın da devam edelim.', 'Let’s continue tomorrow.') : T('Günde ' + h + ' ders', h + ' lesson' + (h > 1 ? 's' : '') + ' a day')}${S.seri.gun ? ' · 🔥 ' + S.seri.gun : ''}</p></div></section>`;
+  }
   function ozetKarti() {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length;
     return `<section class="kart"><h2>${S.seri.gun ? T(S.seri.gun + ' günlük seri', S.seri.gun + '-day streak') : T('İlerlemen', 'Your progress')}</h2><p class="soluk" style="margin:0 0 8px"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}</p><div class="ilerle" style="margin:0"><i style="width:${bitti / tum * 100}%"></i></div></section>`;
@@ -474,13 +481,13 @@
   function hesapKarti() {
     const u = HESAP.u, hata = EKRAN.ben._hata ? `<p class="soluk" role="alert" style="color:var(--kotu)">${esc(EKRAN.ben._hata)}</p>` : '';
     if (u) return `<section class="kart"><h2>${T('Hesabın', 'Your account')}</h2><p class="soluk" style="margin:0 0 10px">${esc(u.email || '')}<br><small>${HESAP.durum === 'hata' ? T('Eşitlenemedi; internet gelince tekrar denenir.', 'Could not sync; will retry when online.') : T('İlerlemen hesabına kaydediliyor ✓', 'Your progress is saved to your account ✓')}</small></p><button class="btn ikincil" id="cikis">${T('Çıkış yap', 'Sign out')}</button></section>`;
-    return `<section class="kart"><h2>${T('Giriş yap', 'Sign in')}</h2><p class="soluk" style="margin:0 0 10px">${T('İlerlemen kaybolmasın; Kur’an Yolum hesabınla giriş yap.', 'Keep your progress safe; sign in with your Kur’an Yolum account.')}</p>
+    return `<details class="kart" ${hata ? 'open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b>${T('Hesabını bağla', 'Connect your account')}</b>&nbsp;<span class="soluk">· ${T('ilerlemen kaybolmasın', 'keep your progress safe')}</span></summary><p class="soluk" style="margin:8px 0 10px">${T('İlerlemen kaybolmasın; Kur’an Yolum hesabınla giriş yap.', 'Keep your progress safe; sign in with your Kur’an Yolum account.')}</p>
       <form id="hesap-form"><input id="eposta" type="email" autocomplete="email" placeholder="${T('E-posta', 'Email')}" required style="width:100%;padding:12px;margin:0 0 8px;border:2px solid var(--cizgi);border-radius:var(--r);font:inherit;background:var(--kart);color:inherit;box-sizing:border-box">
       <input id="sifre" type="password" autocomplete="current-password" placeholder="${T('Şifre', 'Password')}" required minlength="6" style="width:100%;padding:12px;margin:0 0 8px;border:2px solid var(--cizgi);border-radius:var(--r);font:inherit;background:var(--kart);color:inherit;box-sizing:border-box">${hata}
       <button class="btn" type="submit" id="giris">${T('Giriş yap', 'Sign in')}</button></form>
       <button class="btn ikincil" id="kayit">${T('Hesap oluştur', 'Create account')}</button>
       <button class="btn ikincil" id="google">${T('Google ile devam et', 'Continue with Google')}</button>
-      <p style="text-align:center;margin:8px 0 0"><a href="#" id="unuttum" class="lnk">${T('Şifremi unuttum', 'Forgot password')}</a></p></section>`;
+      <p style="text-align:center;margin:8px 0 0"><a href="#" id="unuttum" class="lnk">${T('Şifremi unuttum', 'Forgot password')}</a></p></details>`;
   }
   function hesapBagla() {
     const c = $('#cikis'); if (c) c.onclick = () => window.Bulut.cikis().then(() => { HESAP.u = null; try { localStorage.setItem(ANAHTAR + '.bulut', '0'); } catch (e) { } ciz(); });
@@ -524,6 +531,8 @@
       ${rozetKarti()}
       ${haftaKarti()}
       ${hesapKarti()}
+      <p class="baslik">${T('Günlük hedefin', 'Your daily goal')}</p>
+      <div class="secim" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="${T('Günlük hedef', 'Daily goal')}">${[1, 2, 3].map(v => `<button data-hed="${v}" class="${(S.hedef || 1) === v ? 'on' : ''}">${v} ${T('ders', v > 1 ? 'lessons' : 'lesson')}</button>`).join('')}</div>
       <p class="baslik">${T('Çocuk modunda günde kaç ders?', 'Lessons per day in kids mode')}</p>
       <div class="secim" style="grid-template-columns:repeat(4,1fr)" role="group" aria-label="${T('Günlük ders sınırı', 'Daily lesson limit')}">${[1, 2, 3, 5].map(v => `<button data-lim="${v}" class="${(S.limit || 3) === v ? 'on' : ''}">${v}</button>`).join('')}</div>
       <p class="baslik" style="margin-top:4px">${T('Dil', 'Language')}</p>
@@ -544,6 +553,7 @@
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tema = b.dataset.t; kaydet(); ciz(); });
     app.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { S.yazi = +b.dataset.y; kaydet(); ciz(); });
+    app.querySelectorAll('[data-hed]').forEach(b => b.onclick = () => { S.hedef = +b.dataset.hed; kaydet(); ciz(); });
     app.querySelectorAll('[data-lim]').forEach(b => b.onclick = () => { S.limit = +b.dataset.lim; kaydet(); ciz(); });
     $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; S.biten = {}; S.sinav = {}; S.seri = { gun: 0, son: '' }; kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
   };

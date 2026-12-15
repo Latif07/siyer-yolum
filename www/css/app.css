@@ -168,3 +168,9 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 /* ---- Ders içi mini içindekiler ---- */
 .ickin { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 14px; padding-bottom: 4px; }
 .ickin button { flex: 0 0 auto; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--cizgi); border-radius: 99px; background: var(--kart); color: var(--metin); font: inherit; font-size: .875rem; font-weight: 600; }
+
+/* ---- Günlük hedef halkası, şık harfleri, sınav ilerleme çubuğu ---- */
+.kart.hedef { display: flex; align-items: center; gap: 14px; }
+.sik::before { content: attr(data-harf); flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--cizgi); font-weight: 700; font-size: .85rem; }
+.sik.dogru::before { border-color: var(--iyi); } .sik { min-height: 58px; }
+.ilerle { height: 8px; }
