@@ -150,3 +150,10 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .donem > summary h2 { position: relative; padding-right: 42px; } .donem > summary h2::after { content: '▾'; position: absolute; right: 16px; top: 12px; opacity: .85; } .donem:not([open]) > summary h2::after { content: '▸'; }
 .sinav-dugum button { border-style: dashed; }
 .ayet > summary, .kaynaklar > summary { cursor: pointer; }
+
+/* ---- Erişilebilirlik (toplantı bulguları): kontrast, dokunma hedefi, okunaklı küçük yazı ---- */
+.ayet h3, .dusun h3 { color: color-mix(in srgb, var(--renk, var(--soluk)) 55%, var(--metin)); }
+.secim button.on { background: color-mix(in srgb, var(--ana) 18%, var(--kart)); color: var(--metin); }
+.kaynaklar a, .hcap a, .ayet small a, .harita figcaption a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.kucukyazi { font-size: .875rem; } .hcap, .harita figcaption { font-size: .85rem; } .kaynaklar { font-size: .875rem; }
+.altmenu button { font-size: .8rem; }

@@ -119,6 +119,7 @@
     temaUygula();
     const [ad, a] = yigin[yigin.length - 1];
     EKRAN[ad](...a);
+    app.querySelectorAll('.secim button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false'));
     app.querySelectorAll('[data-geri]').forEach(b => b.onclick = geri);
     app.querySelectorAll('[data-git]').forEach(b => { if (!b.onclick) b.onclick = () => git(b.dataset.git); });
     altMenu(yigin[yigin.length - 1][0]);
