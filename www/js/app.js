@@ -239,6 +239,11 @@
     return `<div class="atlas">${G.map(g => `<figure><img src="${esc(g.dosya)}" alt="${esc(T(g.baslik[0], g.baslik[1]))}" loading="lazy" onerror="this.closest('figure').remove()"></figure>`).join('')}</div>`;
   }
   // Sayfa sonundaki "Kaynaklar": çizim, harita ve fotoğraf bilgileri resimlerin altında değil burada
+  // Çocuk modunda Yol'un üstünde: ilerleyen küçük deve ve dönem durakları
+  function patika(bitti, tum) {
+    let say = 0; const dur = DON.map(d => { say += d.dersler.length; return { x: say / tum * 100, c: d.renk, ad: d.ad }; });
+    return `<section class="kart patika" aria-label="${T('Yolculuk haritası', 'Journey map')}"><div class="iz"><i style="width:${bitti / tum * 100}%"></i>${dur.map(z => `<b class="durak ${z.x <= bitti / tum * 100 + .01 ? 'gecti' : ''}" style="left:${z.x}%;--c:${z.c}" title="${esc(z.ad)}"></b>`).join('')}<span class="deve" style="left:${Math.min(96, bitti / tum * 100)}%" aria-hidden="true">🐪</span></div><p class="soluk" style="margin:30px 0 0;text-align:center">${T('Yolun ' + Math.round(bitti / tum * 100) + '%’indesin', 'You are ' + Math.round(bitti / tum * 100) + '% along the path')}</p></section>`;
+  }
   // Terimler: ders metninde geçen kavramların kısa açıklaması
   function terimler(id, x, v, dt) {
     if (typeof TERIM === 'undefined') return '';
@@ -309,6 +314,7 @@
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira = siradaki();
     let no = 0;
     app.innerHTML = `${ust(T('Siyer yolu', 'Seerah path'), false, modDugme())}<main>
+      ${cocuk() ? patika(bitti, tum) : ''}
       <div class="ara"><input id="ara" type="search" autocomplete="off" placeholder="${T('Ders veya olay ara (ör. Bedir, Hicret)', 'Search a lesson or event (e.g. Badr, Hijra)')}" aria-label="${T('Ders ara', 'Search lessons')}"><div id="ara-sonuc" role="region" aria-live="polite"></div></div>
       <section class="kart" style="margin-bottom:0"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}<div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}"><i style="width:${bitti / tum * 100}%"></i></div></section>
       ${DON.map((d, di) => { const [b, t] = donemOran(d), acik = sira ? sira.d.id === d.id : di === DON.length - 1, zl = SIN.filter(z => { const ids = DON.filter(q => z.donemler.includes(q.id)); return ids.length && ids[ids.length - 1].id === d.id; });

@@ -190,3 +190,14 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 
 /* ---- Terimler ---- */
 .terimler { margin: 8px 0 0; } .terimler dt { font-weight: 700; margin-top: 10px; } .terimler dd { margin: 2px 0 0; color: var(--soluk); line-height: 1.5; }
+
+/* ---- Fotoğraflar: yan yana kaydırmalı şerit ---- */
+.atlas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+.atlas figure { flex: 0 0 88%; scroll-snap-align: start; } .atlas figure:only-child { flex-basis: 100%; }
+.atlas img { aspect-ratio: 16 / 10; object-fit: contain; background: var(--kart); }
+
+/* ---- Çocuk Yol patikası ---- */
+.patika .iz { position: relative; height: 10px; margin: 26px 8px 0; border-radius: 99px; background: var(--cizgi); }
+.patika .iz > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--ana); }
+.patika .durak { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--kart); border: 3px solid var(--c); } .patika .durak.gecti { background: var(--c); }
+.patika .deve { position: absolute; top: -26px; margin-left: -14px; font-size: 1.6rem; transform: scaleX(-1); }
