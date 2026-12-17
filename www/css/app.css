@@ -201,3 +201,21 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .patika .iz > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--ana); }
 .patika .durak { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--kart); border: 3px solid var(--c); } .patika .durak.gecti { background: var(--c); }
 .patika .deve { position: absolute; top: -26px; margin-left: -14px; font-size: 1.6rem; transform: scaleX(-1); }
+
+/* Ana ekran: Bugünkü adım */
+.bugun { border-radius: calc(var(--r) + 6px); overflow: hidden; margin: 0 0 14px; background: linear-gradient(180deg, #14213d, #1d2f57); color: #f5ecd7; box-shadow: var(--golge); }
+.bugun .sahne svg { display: block; width: 100%; height: auto; }
+.bugun .metin { padding: 4px 18px 18px; }
+.bugun .kicker { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #e8c978; font-weight: 700; }
+.bugun h2 { font-size: 1.7rem; line-height: 1.15; margin: 4px 0; color: inherit; }
+.bugun p { margin: 0 0 12px; color: #d9d2bf; font-size: .92rem; }
+.bugun .ilerle { background: rgba(255,255,255,.18); margin: 0 0 14px; }
+.bugun .ilerle i { background: #e8c978; }
+.bugun .btn { background: #e8c978; color: #14213d; font-size: 1.05rem; min-height: 54px; }
+.bugun .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+body[data-mod="cocuk"] .bugun { background: linear-gradient(180deg, #ffd98e, #f7b96a); color: #3a2410; }
+body[data-mod="cocuk"] .bugun .kicker { color: #7a4a10; }
+body[data-mod="cocuk"] .bugun p { color: #5a3a18; }
+body[data-mod="cocuk"] .bugun .ilerle { background: rgba(58,36,16,.18); }
+body[data-mod="cocuk"] .bugun .ilerle i { background: #2f6b4f; }
+body[data-mod="cocuk"] .bugun .btn { background: #2f6b4f; color: #fff; min-height: 60px; font-size: 1.2rem; }
