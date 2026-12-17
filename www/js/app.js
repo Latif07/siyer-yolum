@@ -294,6 +294,11 @@
     return `<div class="atlas">${A.map(g => `<figure><img src="${esc(g.dosya)}" alt="${esc(g.baslik)}" loading="lazy" onerror="this.closest('figure').remove()"></figure>`).join('')}</div>`;
   }
 
+  // Çocuk ana ekranı: yıldız, seri ve rozet sayaçları
+  function cocukSayac() {
+    const y = Object.values(S.yildiz).reduce((a, b) => a + b, 0), g = S.seri.gun || 0, R = rozetler(), r = R.filter(z => z.ok).length;
+    return `<div class="sayac" role="list"><div class="kutu" role="listitem"><b>⭐ ${y}</b><span>${T('yıldız', 'stars')}</span></div><div class="kutu" role="listitem"><b>🔥 ${g}</b><span>${T('gün üst üste', 'days in a row')}</span></div><div class="kutu" role="listitem"><b>🏅 ${r}</b><span>${T('rozet', 'badges')} (${r}/${R.length})</span></div></div>`;
+  }
   // Ana ekran: tek büyük "Bugünkü adım" kartı (kendi SVG sahnemiz; insan figürü yok)
   function bugunSahne() {
     if (cocuk()) return '<svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#ffd98e"/><circle cx="262" cy="38" r="20" fill="#fff3c4"/><path d="M0 118C70 98 130 112 190 104S290 96 320 108V150H0Z" fill="#f2a95a"/><path d="M0 132C90 118 170 132 240 124S300 122 320 128V150H0Z" fill="#e8934a"/><path d="M28 138C90 128 120 120 160 112S240 98 290 80" fill="none" stroke="#fff3c4" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><circle cx="34" cy="137" r="11" fill="#2f6b4f"/><circle cx="162" cy="111" r="13" fill="#2f6b4f"/><circle cx="290" cy="80" r="11" fill="#fff" stroke="#2f6b4f" stroke-width="3"/><g fill="#2f6b4f"><rect x="226" y="52" width="5" height="44" rx="2"/><path d="M228 56q-24-2-32 14q18-8 32-6Z"/><path d="M228 56q24-2 32 14q-18-8-32-6Z"/><path d="M228 52q-6-20-22-22q10 8 22 22Z"/><path d="M228 52q6-20 22-22q-10 8-22 22Z"/></g></svg>';
@@ -314,6 +319,7 @@
       ${sira ? bugunHero(sira, yarim, bitti, tum) : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
       ${hedefKarti()}
+      ${cocuk() ? cocukSayac() : ''}
       ${o ? `<section class="bilgi-kart"><small>${T(cocuk() ? 'Günün bilgisi' : 'Günün siyer bilgisi', cocuk() ? 'Fact of the day' : 'Seerah fact of the day')} · ${esc(TRK(gun.x.yil))}</small><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p><button class="btn acik dar" data-ders="${gun.x.id}">${T('Dersi aç', 'Open the lesson')} ${ik('ileri')}</button></section>` : ''}
       <p class="soluk kucukyazi" style="text-align:center;margin-top:18px">${T(esc(SURUM_BILGI.SURUM) + ' sürümü', 'Version ' + esc(SURUM_BILGI.SURUM))}</p></main>`;
     const ta = $('#tekrar-ac'); if (ta) ta.onclick = () => git('tekrar');

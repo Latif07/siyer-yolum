@@ -219,3 +219,9 @@ body[data-mod="cocuk"] .bugun p { color: #5a3a18; }
 body[data-mod="cocuk"] .bugun .ilerle { background: rgba(58,36,16,.18); }
 body[data-mod="cocuk"] .bugun .ilerle i { background: #2f6b4f; }
 body[data-mod="cocuk"] .bugun .btn { background: #2f6b4f; color: #fff; min-height: 60px; font-size: 1.2rem; }
+
+/* Çocuk ana ekranı: sayaçlar */
+.sayac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }
+.sayac .kutu { background: var(--kart); border: 2px solid var(--cizgi); border-radius: 20px; padding: 10px 6px; text-align: center; min-width: 0; }
+.sayac .kutu b { display: block; font-size: 1.35rem; line-height: 1.2; }
+.sayac .kutu span { display: block; font-size: .75rem; color: var(--soluk); overflow-wrap: anywhere; }
