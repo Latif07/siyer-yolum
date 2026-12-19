@@ -15,7 +15,7 @@ const L=(id,baslik,yil,co,ce,bo,be,q)=>({id,baslik,yil,
   sorular:q.map(([s,sec,d,a])=>({s,sec,d,a}))});
 
 const DONEMLER=[
-{id:'cocukluk',ad:'Çocukluk',alt:'571 – 595',renk:'#e08a2e',dersler:[
+{id:'cocukluk',ad:'Çocukluk',alt:'571 – 594',renk:'#e08a2e',dersler:[
  L('fil','Fil Olayı ve Doğum','571',
   'Çok sevilen bir bebek dünyaya geldi: Hz. Muhammed (s.a.v.)!',
   [['🐘','Fil geldi','Ebrehe, koca fillerle Kâbe’yi yıkmaya geldi.'],['🐦','Kuşlar yetişti','Allah küçük kuşlar gönderdi, ordu dağıldı.'],['👶','Bebek doğdu','Aynı yıl Mekke’de Peygamberimiz doğdu.']],
@@ -34,25 +34,25 @@ const DONEMLER=[
    ['Dönüş','Yaklaşık beş yaşında sütannesi tarafından Mekke’ye getirilip annesine teslim edildi.','DİA, “Muhammed” md. (kronoloji)']],
   [['Peygamberimizin süt annesi kimdir?',['Halime','Ümmü Eymen','Hatice'],0,'Süt annesi Halime’dir.'],
    ['Çocuklar neden çöle gönderilirdi?',['Ticaret öğrensinler diye','Sağlıklı büyüsünler ve güzel Arapça öğrensinler diye','Savaşa hazırlansınlar diye'],1,'Çöl havası ve fasih dil için.']]),
- L('amine','Annesi ve Dedesinin Vefatı','576–578',
+ L('amine','Annesi ve Dedesinin Vefatı','575–577',
   'Küçük Muhammed önce annesini, sonra dedesini kaybetti. Amcası Ebû Tâlib ona baktı.',
   [['💔','Annesi vefat etti','Âmine, Medine dönüşünde Ebvâ’da vefat etti.'],['👴','Dedesi','Dedesi Abdülmuttalib ona çok iyi baktı.'],['🤝','Amcası','Dedesinden sonra amcası Ebû Tâlib onu evine aldı.']],
   'Altı yaşında annesini, sekiz yaşında dedesini kaybetti; Ebû Tâlib’in himayesine girdi.',
   [['Âmine’nin vefatı','Âmine, oğluyla Yesrib’deki akrabalarını ziyaret etti; orada bir ay kadar kaldıktan sonra dönüşte Medine’ye yaklaşık 190 km uzaklıktaki Ebvâ’da hastalanıp vefat etti. Dadısı Ümmü Eymen onu Mekke’ye götürüp Abdülmuttalib’e teslim etti.','İbn Hişâm, es-Sîre'],
-   ['Abdülmuttalib','Abdülmuttalib ona çok ihtimam gösterdi, Dârünnedve toplantılarına yanında götürdü. Yaklaşık iki yıl sonra o da vefat edince Muhammed amcası Ebû Tâlib’e emanet edildi.','İbn Sa‘d, Tabakât'],
+   ['Abdülmuttalib','Abdülmuttalib ona çok ihtimam gösterdi, Dârünnedve toplantılarına yanında götürdü. Yaklaşık iki yıl sonra o da vefat edince Muhammed amcası Ebû Tâlib’e emanet edildi. Bu yıllar DİA kronolojisindendir; tablo doğumu 569 alır, doğum 571 kabul edilirse olaylar iki yıl sonraya kayar.','İbn Sa‘d, Tabakât'],
    ['Ebû Tâlib','Vasiyet üzerine amcası Ebû Tâlib onu yanına aldı ve ömrü boyunca korudu.','DİA, “Ebû Tâlib” md.']],
   [['Âmine nerede vefat etti?',['Mekke’de','Ebvâ’da','Şam’da'],1,'Medine dönüşünde Ebvâ’da vefat etti.'],
    ['Dedesinden sonra Peygamberimize kim baktı?',['Ebû Leheb','Hz. Hamza','Ebû Tâlib'],2,'Amcası Ebû Tâlib baktı.']]),
- L('sam','Suriye Yolculuğu','~582',
-  'On iki yaşında amcasıyla kervana katıldı, yolda Bahîra adlı rahiple tanıştı.',
+ L('sam','Suriye Yolculuğu','578',
+  'Çocukken amcasıyla kervana katıldı; yolda Bahîra adlı rahiple karşılaştığı rivayet edilir.',
   [['🐪','Kervan','Ebû Tâlib ticaret için Şam’a gitti, Muhammed’i de götürdü.'],['🌍','Yeni yerler','Yolda yeni şehirler ve insanlar gördü.'],['🐑','Çobanlık','Daha küçükken amcasına yardım için koyun da gütmüştü.']],
   'Amcası Ebû Tâlib’le Suriye’ye ticaret seferine çıktı. Bu yolculukta rahip Bahîra ile karşılaştığına dair rivayet vardır; değerlendirmeleri DİA’da ayrı maddelerde (Bahîrâ, Busrâ) tartışılır.',
   [['Ticaret yolları','Mekkelilerin ticaret yolları Suriye ve Yemen’e uzanırdı; sonraki yıllarda Peygamber Şam, Yemen ve Habeşistan’a da gitmiştir.','DİA, “Muhammed” md.'],
    ['Çobanlık','Kalabalık bir ailesi olan Ebû Tâlib’e yardım için on yaşlarında koyun güttüğü bilinir; sonra “her peygamber koyun gütmüştür” demiştir.','DİA, “Muhammed” md.'],
-   ['Tarih','Yolculuğun yaşı ve yılı kaynaklara göre değişir; DİA kronolojisi Ebû Tâlib ile Suriye seyahatini çocukluk yıllarına koyar.','DİA, “Muhammed” md. (kronoloji)']],
+   ['Tarih','Yolculuğun yaşı ve yılı kaynaklara göre değişir: yaş dokuz veya on iki olarak anılır; DİA kronolojisi Ebû Tâlib ile Suriye seyahatini 578’e koyar.','DİA, “Muhammed” md. (kronoloji)']],
   [['Peygamberimiz Suriye’ye çocukken kimle gitti?',['Dedesiyle','Amcası Ebû Tâlib’le','Hz. Hatice’yle'],1,'Amcası Ebû Tâlib’le gitti.'],
    ['Peygamberimiz çocukken hangi işi yaptı?',['Koyun güttü','Demircilik','Denizcilik'],0,'On yaşlarında koyun güttüğü bilinir.']]),
- L('fudul','Hılfü’l-Fudûl ve “el-Emîn”','~590–595',
+ L('fudul','Hılfü’l-Fudûl ve “el-Emîn”','~589',
   'Herkes ona güvendi ve ona “el-Emîn” dedi.',
   [['🌟','El-Emîn','Dürüstlüğü yüzünden ona “güvenilir” anlamında el-Emîn dendi.'],['🤲','Mazlumun yanında','Haksızlığa uğrayanı koruyan bir ittifaka katıldı.'],['🐑','Çobanlık ve ticaret','Gençken koyun güttü, sonra ticaret yaptı.']],
   'Gençlik yıllarında Ficâr’a amcalarıyla katıldı (savaşmadan), ardından Hılfü’l-Fudûl’e iştirak etti; dürüstlüğüyle “el-Emîn” diye tanındı.',
@@ -62,8 +62,8 @@ const DONEMLER=[
   [['“El-Emîn” ne demektir?',['Cesur','Güvenilir','Zengin'],1,'El-Emîn, güvenilir demektir.'],
    ['Hılfü’l-Fudûl’ün amacı nedir?',['Mazlumu korumak','Kervan yağmalamak','Savaş ilan etmek'],0,'Haksızlığa uğrayanı korumak.']])
 ]},
-{id:'genclik',ad:'Gençlik',alt:'595 – 610',renk:'#2f8f83',dersler:[
- L('hatice','Hz. Hatice ile Evlilik','595',
+{id:'genclik',ad:'Gençlik',alt:'594 – 610',renk:'#2f8f83',dersler:[
+ L('hatice','Hz. Hatice ile Evlilik','594',
   'Muhammed (s.a.v.) Hatice ile evlendi ve mutlu bir yuva kurdu.',
   [['💼','Ticaret','Hatice, güvenilir Muhammed’e ticaret malı verdi.'],['💍','Evlilik','İkisi evlendi; Hatice onun en büyük destekçisi oldu.'],['👨‍👩‍👧','Çocuklar','Kızları Zeyneb, Rukıyye, Ümmü Külsûm ve Fâtıma’dır.']],
   'Yirmi beş yaşında, Hz. Hatice ile evlendi; Hatice sonraki yıllarda en büyük destekçisi oldu.',
