@@ -8,7 +8,7 @@ Bu dosya hocaların, hafızların ve siyer uzmanlarının uygulamayı gözden ge
 
 | Denetim | Kapsam | Sonuç |
 |---|---|---|
-| Türkçe imlâ (Hunspell tr_TR) | 6.500 farklı kelime | Gerçek yazım hatası bulunmadı; bulunanlar özel isim, Arapça terim ve kısaltmaydı. |
+| Türkçe imlâ (Hunspell tr_TR) | 6.500 farklı kelime | Sözlük denetiminde yazım hatası çıkmadı; işaretlenenler özel isim, Arapça terim ve kısaltmaydı. Sözlük denetimi yanlış ama geçerli kelimeleri (ör. yanlış isim) yakalamaz. |
 | İmlâ birliği (aynı kelimenin farklı yazımı) | Bütün Türkçe metin | Karışık yazımlar bulundu ve DİA imlâsına çekildi (İslâm, Ebû, Kubâ, Hâlid, Halîme, Ca‘fer, Cebrâil, Bahîrâ, Abbâs, muhâcir, ensâr, sahâbî, milâdî, mi‘râc vb.). |
 | İngilizce imlâ | Bütün İngilizce metin | Metin İngiliz imlâsında; dört Amerikan yazımı düzeltildi (honor, criticizing, favor, recognized). |
 | Sayılar | 52 dersin bütün sayıları | Her sayı, dersin DİA kaynağında aranır. Üç yıl kaynakta bulunmadı (582, 590, 595); bunlar düzeltildi (bkz. aşağı). |
@@ -36,7 +36,7 @@ DİA kronoloji tablosu doğumu 569 alır, ama 571'i de verir ve «milâdî tarih
 2. **Arapça metnin kaynağı.** Âyet metinleri Kur'an Yolum veri dosyasından geliyor. Hafız, harekeleri ve vakf işaretlerini elinde bulunan mushafla karşılaştırmalı.
 3. **Doğum yılı.** 569 mu 571 mi? Şu an 571 başlık, 569 «bir rivayete göre» olarak yazılı.
 4. **Salavat ifadesi.** Metinde «Hz. Peygamber» 165, «Peygamberimiz» 53 kez geçerken «(s.a.v.)» yalnızca 3 yerde var. Hepsine mi eklensin, hiçbirine mi? Karar hocalarındır; bu konuda otomatik değişiklik yapılmadı.
-5. **Ihtilaflı konular.** Ficâr'da yaş (14, 15, 17, 20), Âişe'nin evlilik yaşı, vefat günü (12 veya 13 Rebîülevvel), Hatice'nin yaşı gibi yerlerde iki rivayet yazılıyor. Sıralama ve ifade uygun mu?
+5. **Ihtilaflı konular.** Ficâr'da yaş (14, 15, 17, 20), Suriye yolculuğunda yaş (9 veya 12), vefat günü (12 veya 13 Rebîülevvel), Hatice'nin yaşı gibi yerlerde iki rivayet yazılıyor. Sıralama ve ifade uygun mu?
 6. **Hassas dersler.** Hassas diye işaretli 17 dersin çocuk metni (Hüzün Yılı, Uhud, Recî‘, Nadîr, İfk, Kurayza, Mûte, Hz. Ali dönemi vb.) pedagojik olarak uygun mu?
 7. **Kaynakların kapsamı.** Habeşistan'a Hicret ve Son Hastalık dersleri için ayrı DİA maddeleri bu denetimde okunamadı; sayılar yalnızca «Muhammed» maddesine karşı denendi.
 8. **Ders içi kaynak künyeleri** («İbn Hişâm, es-Sîre» gibi) DİA bibliyografyasına dayanır; bunların ilgili cümleyi gerçekten içerdiği tek tek doğrulanmadı.
@@ -46,7 +46,7 @@ DİA kronoloji tablosu doğumu 569 alır, ama 571'i de verir ve «milâdî tarih
 Bunlar uzman görüşü değil; denetimden ve uygulamanın yapısından çıkan öneriler.
 
 **Hafızlar için**
-- Âyet kartında sesli okuma düğmesi (mevcut karî sesleriyle).
+- Âyet kartında sesli okuma düğmesi (Kur'an Yolum'daki karî sesleri kullanılabilir; telif ve lisansı ayrıca doğrulanmalı).
 - Âyetin Arapçasını yazı boyutundan bağımsız büyütme.
 - Âyet kartında sûre adının yanında mushaftaki sayfa numarası.
 
