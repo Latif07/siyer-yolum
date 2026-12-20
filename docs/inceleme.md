@@ -35,7 +35,7 @@ DİA kronoloji tablosu doğumu 569 alır, ama 571'i de verir ve «milâdî tarih
 1. **Türkçe meal.** Bütün âyet meallerinin Diyanet İşleri Başkanlığı meâliyle karşılaştırılması.
 2. **Arapça metnin kaynağı.** Âyet metinleri Kur'an Yolum veri dosyasından geliyor. Hafız, harekeleri ve vakf işaretlerini elinde bulunan mushafla karşılaştırmalı.
 3. **Doğum yılı.** 569 mu 571 mi? Şu an 571 başlık, 569 «bir rivayete göre» olarak yazılı.
-4. **Salavat ifadesi.** Metinde «Hz. Peygamber» 165, «Peygamberimiz» 53 kez geçerken «(s.a.v.)» yalnızca 3 yerde var. Hepsine mi eklensin, hiçbirine mi? Karar hocalarındır; bu konuda otomatik değişiklik yapılmadı.
+4. **Salavat ifadesi.** «Hz. Peygamber», «Peygamberimiz», «Resûlullah», «Resûl-i Ekrem» ve «Hz. Muhammed» ifadelerinin her geçtiği cümlede ardından «(s.a.v.)» yazılıyor (305 yer). Başlıklar, şıklar ve âyet mealleri hariç. Çıplak «Muhammed» adı ve İngilizce metin değişmedi. Biçim ve yer hocalarca uygun mu?
 5. **Ihtilaflı konular.** Ficâr'da yaş (14, 15, 17, 20), Suriye yolculuğunda yaş (9 veya 12), vefat günü (12 veya 13 Rebîülevvel), Hatice'nin yaşı gibi yerlerde iki rivayet yazılıyor. Sıralama ve ifade uygun mu?
 6. **Hassas dersler.** Hassas diye işaretli 17 dersin çocuk metni (Hüzün Yılı, Uhud, Recî‘, Nadîr, İfk, Kurayza, Mûte, Hz. Ali dönemi vb.) pedagojik olarak uygun mu?
 7. **Kaynakların kapsamı.** Habeşistan'a Hicret ve Son Hastalık dersleri için ayrı DİA maddeleri bu denetimde okunamadı; sayılar yalnızca «Muhammed» maddesine karşı denendi.

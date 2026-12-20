@@ -18,12 +18,12 @@ const DONEMLER=[
 {id:'cocukluk',ad:'Çocukluk',alt:'571 – 594',renk:'#e08a2e',dersler:[
  L('fil','Fil Olayı ve Doğum','571',
   'Çok sevilen bir bebek dünyaya geldi: Hz. Muhammed (s.a.v.)!',
-  [['🐘','Fil geldi','Ebrehe, koca fillerle Kâbe’yi yıkmaya geldi.'],['🐦','Kuşlar yetişti','Allah küçük kuşlar gönderdi, ordu dağıldı.'],['👶','Bebek doğdu','Aynı yıl Mekke’de Peygamberimiz doğdu.']],
+  [['🐘','Fil geldi','Ebrehe, koca fillerle Kâbe’yi yıkmaya geldi.'],['🐦','Kuşlar yetişti','Allah küçük kuşlar gönderdi, ordu dağıldı.'],['👶','Bebek doğdu','Aynı yıl Mekke’de Peygamberimiz (s.a.v.) doğdu.']],
   'Fil Vakası’ndan elli (veya elli beş) gün sonra, Rebîülevvel’in 12’sinde Pazartesi günü Mekke’de doğdu. Miladi tarih DİA’ya göre 20 Nisan 571’dir (bir rivayete göre 569).',
   [['Fil Vakası','Yemen valisi Ebrehe, Kâbe’yi yıkmak için Mekke üzerine yürüdü; ordusu helâk oldu. Araplar bu yılı “Fil Yılı” saydı.','Fîl sûresi'],
    ['Doğum','Rebîülevvel’in 12’si Pazartesi, Mekke. Miladi karşılığı için iki rivayet var: 20 Nisan 571 (Felekî hesabı, DİA metni) ve 17 Haziran 569 (DİA kronoloji tablosu).','DİA, “Muhammed” md.'],
    ['Aile','Annesi Âmine bint Vehb, babası Abdullah b. Abdülmuttalib’dir. Soyu Hz. İsmail’e dayanır.','DİA, “Muhammed” md.']],
-  [['Peygamberimiz hangi olayın yaşandığı yıl doğdu?',['Hicret','Fil Olayı','Bedir Savaşı'],1,'Doğum, Fil Olayı yılına denk gelir.'],
+  [['Peygamberimiz (s.a.v.) hangi olayın yaşandığı yıl doğdu?',['Hicret','Fil Olayı','Bedir Savaşı'],1,'Doğum, Fil Olayı yılına denk gelir.'],
    ['Ebrehe neyi yıkmak istedi?',['Mescid-i Nebevî’yi','Kâbe’yi','Mescid-i Aksâ’yı'],1,'Hedef Kâbe’ydi.']]),
  L('sut','Süt Annesi Halime','571–576',
   'Küçük Muhammed bir süre çölde, süt annesi Halîme’nin yanında büyüdü.',
@@ -32,7 +32,7 @@ const DONEMLER=[
   [['Süt annelik geleneği','Mekkeliler çocuklarını sağlıklı iklim ve fasih Arapça için bedevilere verirdi.','İbn Hişâm, es-Sîre'],
    ['Halîme','İlk iki yıl sütannesi Halîme, sütbabası Hâris ve sütkardeşleri Abdullah, Üneyse ve Şeymâ ile geçti. İki yıl sonunda Mekke’ye getirildi; Âmine, çöl havası oğluna yaradığı için (bir rivayete göre Mekke’de veba çıktığı için) onu bir süre daha Halîme’ye verdi.','DİA, “Muhammed” md.'],
    ['Dönüş','Yaklaşık beş yaşında sütannesi tarafından Mekke’ye getirilip annesine teslim edildi.','DİA, “Muhammed” md. (kronoloji)']],
-  [['Peygamberimizin süt annesi kimdir?',['Halime','Ümmü Eymen','Hatice'],0,'Süt annesi Halime’dir.'],
+  [['Peygamberimizin (s.a.v.) süt annesi kimdir?',['Halime','Ümmü Eymen','Hatice'],0,'Süt annesi Halime’dir.'],
    ['Çocuklar neden çöle gönderilirdi?',['Ticaret öğrensinler diye','Sağlıklı büyüsünler ve güzel Arapça öğrensinler diye','Savaşa hazırlansınlar diye'],1,'Çöl havası ve fasih dil için.']]),
  L('amine','Annesi ve Dedesinin Vefatı','575–577',
   'Küçük Muhammed önce annesini, sonra dedesini kaybetti. Amcası Ebû Tâlib ona baktı.',
@@ -42,7 +42,7 @@ const DONEMLER=[
    ['Abdülmuttalib','Abdülmuttalib ona çok ihtimam gösterdi, Dârünnedve toplantılarına yanında götürdü. Yaklaşık iki yıl sonra o da vefat edince Muhammed amcası Ebû Tâlib’e emanet edildi. Bu yıllar DİA kronolojisindendir; tablo doğumu 569 alır, doğum 571 kabul edilirse olaylar iki yıl sonraya kayar.','İbn Sa‘d, Tabakât'],
    ['Ebû Tâlib','Vasiyet üzerine amcası Ebû Tâlib onu yanına aldı ve ömrü boyunca korudu.','DİA, “Ebû Tâlib” md.']],
   [['Âmine nerede vefat etti?',['Mekke’de','Ebvâ’da','Şam’da'],1,'Medine dönüşünde Ebvâ’da vefat etti.'],
-   ['Dedesinden sonra Peygamberimize kim baktı?',['Ebû Leheb','Hz. Hamza','Ebû Tâlib'],2,'Amcası Ebû Tâlib baktı.']]),
+   ['Dedesinden sonra Peygamberimize (s.a.v.) kim baktı?',['Ebû Leheb','Hz. Hamza','Ebû Tâlib'],2,'Amcası Ebû Tâlib baktı.']]),
  L('sam','Suriye Yolculuğu','578',
   'Çocukken amcasıyla kervana katıldı; yolda Bahîrâ adlı rahiple karşılaştığı rivayet edilir.',
   [['🐪','Kervan','Ebû Tâlib ticaret için Şam’a gitti, Muhammed’i de götürdü.'],['🌍','Yeni yerler','Yolda yeni şehirler ve insanlar gördü.'],['🐑','Çobanlık','Daha küçükken amcasına yardım için koyun da gütmüştü.']],
@@ -50,8 +50,8 @@ const DONEMLER=[
   [['Ticaret yolları','Mekkelilerin ticaret yolları Suriye ve Yemen’e uzanırdı; sonraki yıllarda Peygamber Şam, Yemen ve Habeşistan’a da gitmiştir.','DİA, “Muhammed” md.'],
    ['Çobanlık','Kalabalık bir ailesi olan Ebû Tâlib’e yardım için on yaşlarında koyun güttüğü bilinir; sonra “her peygamber koyun gütmüştür” demiştir.','DİA, “Muhammed” md.'],
    ['Tarih','Yolculuğun yaşı ve yılı kaynaklara göre değişir: yaş dokuz veya on iki olarak anılır; DİA kronolojisi Ebû Tâlib ile Suriye seyahatini 578’e koyar.','DİA, “Muhammed” md. (kronoloji)']],
-  [['Peygamberimiz Suriye’ye çocukken kimle gitti?',['Dedesiyle','Amcası Ebû Tâlib’le','Hz. Hatice’yle'],1,'Amcası Ebû Tâlib’le gitti.'],
-   ['Peygamberimiz çocukken hangi işi yaptı?',['Koyun güttü','Demircilik','Denizcilik'],0,'On yaşlarında koyun güttüğü bilinir.']]),
+  [['Peygamberimiz (s.a.v.) Suriye’ye çocukken kimle gitti?',['Dedesiyle','Amcası Ebû Tâlib’le','Hz. Hatice’yle'],1,'Amcası Ebû Tâlib’le gitti.'],
+   ['Peygamberimiz (s.a.v.) çocukken hangi işi yaptı?',['Koyun güttü','Demircilik','Denizcilik'],0,'On yaşlarında koyun güttüğü bilinir.']]),
  L('fudul','Hılfü’l-Fudûl ve “el-Emîn”','~589',
   'Herkes ona güvendi ve ona “el-Emîn” dedi.',
   [['🌟','El-Emîn','Dürüstlüğü yüzünden ona “güvenilir” anlamında el-Emîn dendi.'],['🤲','Mazlumun yanında','Haksızlığa uğrayanı koruyan bir ittifaka katıldı.'],['🐑','Çobanlık ve ticaret','Gençken koyun güttü, sonra ticaret yaptı.']],
@@ -70,17 +70,17 @@ const DONEMLER=[
   [['Ticaret ortaklığı','Hatice b. Huveylid’in malıyla Şam’a gitti; kervanda hizmetçisi Meysere de vardı. Dürüstlüğü ve kazancı Hatice’yi etkiledi.','İbn Hişâm, es-Sîre'],
    ['Evlilik','Amcaları Hatice’yi onun amcası Amr b. Esed’den istedi; Muhammed evlenince Ebû Tâlib’in evinden Hatice’nin evine taşındı. Evlilikte kendisinin yirmi beş, Hatice’nin kırk yaşında olduğu söylenir; ancak yedi (veya altı) çocuk doğduğu için DİA, İbn Abbâs’tan nakledilen yirmi sekiz yaşı daha isabetli görür.','DİA, “Hatice” md.'],
    ['Çocukları','Kızları Zeyneb, Rukıyye, Ümmü Külsûm ve Fâtıma’dır. Oğlu İbrâhim ise Mâriye’dendir.','DİA, “Muhammed” md.']],
-  [['Peygamberimizin ilk evliliği kimledir?',['Hz. Âişe','Hz. Hatice','Hz. Hafsa'],1,'İlk eşi Hz. Hatice’dir.'],
-   ['Aşağıdakilerden hangisi Peygamberimizin kızıdır?',['Şeymâ','Fâtıma','Sümeyye'],1,'Hz. Fâtıma onun kızıdır.']]),
+  [['Peygamberimizin (s.a.v.) ilk evliliği kimledir?',['Hz. Âişe','Hz. Hatice','Hz. Hafsa'],1,'İlk eşi Hz. Hatice’dir.'],
+   ['Aşağıdakilerden hangisi Peygamberimizin (s.a.v.) kızıdır?',['Şeymâ','Fâtıma','Sümeyye'],1,'Hz. Fâtıma onun kızıdır.']]),
  L('hacer','Hacerülesved Hakemliği','605',
   'Kâbe tamir edilirken büyük kavgayı önledi.',
   [['🧱','Kâbe tamiri','Mekkeliler Kâbe’yi yeniden yaptı.'],['⚫','Kara Taş','Hacerülesved’i kim yerine koyacak diye tartıştılar.'],['🧣','Akıllı çözüm','Taşı bir örtüye koydu, her kabile bir ucundan tuttu.']],
   'Kâbe’nin yenilenmesinde Hacerülesved’in yerine konması anlaşmazlığını adil bir yöntemle çözdü.',
   [['Kâbe’nin yenilenmesi','Kureyş, Kâbe’yi milâdî 605’te yeniden inşa etti.','DİA, “Muhammed” md.'],
    ['Anlaşmazlık','Hacerülesved’i yerine koyma şerefi için kabileler savaşa hazırlandı.','DİA, “Hacerülesved” md.'],
-   ['Hakemlik','Ebû Ümeyye b. Mugīre’nin teklifiyle, Benî Şeybe Kapısı’ndan Kâbe’ye ilk girecek kişinin kararına uyulacaktı. Giren Hz. Muhammed, taşı bir örtüye koydu, kabile reisleriyle birlikte kaldırdı ve kendi eliyle yerine yerleştirdi.','DİA, “Muhammed” md.']],
+   ['Hakemlik','Ebû Ümeyye b. Mugīre’nin teklifiyle, Benî Şeybe Kapısı’ndan Kâbe’ye ilk girecek kişinin kararına uyulacaktı. Giren Hz. Muhammed (s.a.v.), taşı bir örtüye koydu, kabile reisleriyle birlikte kaldırdı ve kendi eliyle yerine yerleştirdi.','DİA, “Muhammed” md.']],
   [['Kâbe tamirinde anlaşmazlık neydi?',['Kapı yeri','Hacerülesved’i kimin yerleştireceği','İnşaat parası'],1,'Taşı kimin yerleştireceği tartışıldı.'],
-   ['Peygamberimiz taşı nasıl taşıttı?',['Tek başına taşıdı','Bir örtüye koyup kabilelere tutturdu','Fil kullandı'],1,'Örtünün ucundan herkes tuttu.']]),
+   ['Peygamberimiz (s.a.v.) taşı nasıl taşıttı?',['Tek başına taşıdı','Bir örtüye koyup kabilelere tutturdu','Fil kullandı'],1,'Örtünün ucundan herkes tuttu.']]),
  L('hira','Hira’da Tefekkür','~605–610',
   'Muhammed (s.a.v.) Hira Mağarası’nda yalnız kalıp düşünmeyi severdi.',
   [['⛰️','Nûr Dağı','Mekke yakınındaki Hira Mağarası’na çıkardı.'],['🌙','Tefekkür','Yaratılış üzerine düşünür, Allah’a ibadet ederdi.'],['💭','Güzel rüyalar','Gördüğü rüyalar aynen çıkıyordu.']],
@@ -88,13 +88,13 @@ const DONEMLER=[
   [['İnziva','Ramazan ayında günlerce Hira’da kalır, yiyecek bitince Hatice’nin yanına dönerdi.','Buhârî, Bed’ü’l-vahy 3'],
    ['Sadık rüyalar','Vahiyin ilk işareti, sabah aydınlığı gibi çıkan sadık rüyalardı.','Buhârî, Bed’ü’l-vahy 3'],
    ['Toplumdan uzaklık','Putperest Mekke’nin ahlaksızlığından rahatsızdı; putlara hiç tapmadı.','DİA, “Muhammed” md.']],
-  [['Peygamberimiz inzivaya nerede çekilirdi?',['Sevr Mağarası','Hira Mağarası','Uhud Dağı'],1,'Hira Mağarası’nda.'],
+  [['Peygamberimiz (s.a.v.) inzivaya nerede çekilirdi?',['Sevr Mağarası','Hira Mağarası','Uhud Dağı'],1,'Hira Mağarası’nda.'],
    ['Vahyin ilk işareti neydi?',['Sadık rüyalar','Ateş görmek','Sesler duymak'],0,'Gerçek çıkan rüyalardı.']])
 ]},
 {id:'mekke',ad:'Mekke Dönemi',alt:'610 – 622',renk:'#3d6fb6',dersler:[
  L('vahiy','İlk Vahiy','610',
   'Cebrâil geldi ve “Oku!” dedi. Peygamberlik başladı.',
-  [['📖','Oku!','Cebrail Hira’da “İkra” dedi, ilk âyetler indi.'],['😰','Korku','Peygamberimiz titreyerek eve gitti, Hatice onu sakinleştirdi.'],['⭐','İlk müslümanlar','Hatice, Ebû Bekir, Ali ve Zeyd ilk iman edenlerdendir.']],
+  [['📖','Oku!','Cebrail Hira’da “İkra” dedi, ilk âyetler indi.'],['😰','Korku','Peygamberimiz (s.a.v.) titreyerek eve gitti, Hatice onu sakinleştirdi.'],['⭐','İlk müslümanlar','Hatice, Ebû Bekir, Ali ve Zeyd ilk iman edenlerdendir.']],
   'Ramazan ayında (DİA kronolojisinde 27. gece, soru işaretli) Hira Mağarası’nda Alak sûresinin ilk beş âyetiyle peygamberlik başladı (610).',
   [['İlk âyetler','Cebrâil “Oku!” dedi. “Yaratan Rabbinin adıyla oku…” âyetleri indi.','Alak sûresi 1-5; Buhârî, Bed’ü’l-vahy 3'],
    ['Hatice’nin desteği','Heyecanla eve dönen Peygamberi Hatice teselli etti ve amcaoğlu Varaka b. Nevfel’e götürdü.','Buhârî, Bed’ü’l-vahy 3'],
@@ -111,7 +111,7 @@ const DONEMLER=[
   [['Gizli davet yaklaşık kaç yıl sürdü?',['1','3','10'],1,'Yaklaşık üç yıl sürdü.'],
    ['Müslümanların toplandığı ev kimindi?',['Ebû Bekir’in','Erkam’ın','Ebû Tâlib’in'],1,'Erkam’ın evinde.']]),
  L('acik','Açık Davet ve Eziyetler','613–',
-  'Peygamberimiz Safâ Tepesi’nde herkesi İslâm’a çağırdı. Müşrikler müslümanlara eziyet etti.',
+  'Peygamberimiz (s.a.v.) Safâ Tepesi’nde herkesi İslâm’a çağırdı. Müşrikler müslümanlara eziyet etti.',
   [['📣','Safâ Tepesi','Herkese yüksek sesle Allah’ın birliğini anlattı.'],['😠','Ebû Leheb','Amcası Ebû Leheb ona karşı çıktı.'],['💪','Sabır','Bilâl ve Sümeyye gibi sahâbîler işkencelere dayandı.']],
   'Nübüvvetin 4. yılından (613) itibaren davet açıktan yapılmaya başlandı; Kureyş müşrikleri müslümanlara baskı ve işkence uyguladı.',
   [['Açık davet','“En yakın akrabanı uyar” (Şuarâ 26/214) emri üzerine önce yakın akrabasını bir ziyafete davet etti; Hâşimoğulları ve Muttaliboğulları’ndan yaklaşık kırk beş kişi katıldı. Amcası Ebû Leheb karşı çıktı.','Şuarâ sûresi 214; DİA, “Muhammed” md.'],
@@ -153,7 +153,7 @@ const DONEMLER=[
   [['Tâif’e gidiş','Amr b. Umeyr’in üç oğlunu ve kabilenin diğer önemli kişilerini İslâm’a davet etti; kimse kabul etmedi.','DİA, “Muhammed” md.'],
    ['Taşlama','Sakîf, serseri ve çocukları onlara saldırttı; Zeyd ve Peygamber yaralandı.','İbn Sa‘d, Tabakât'],
    ['Mut‘im b. Adî','Mekke’ye girebilmesi için bir Kureyşlinin himayesi gerekiyordu; başvurduğu pek çok kişi kabul etmedi, sonunda Nevfeloğulları’nın reisi Mut‘im b. Adî himayesine aldı.','DİA, “Muhammed” md.']],
-  [['Peygamberimiz Tâif’e kiminle gitti?',['Zeyd b. Hârise','Ebû Bekir','Hz. Ali'],0,'Zeyd b. Hârise ile.'],
+  [['Peygamberimiz (s.a.v.) Tâif’e kiminle gitti?',['Zeyd b. Hârise','Ebû Bekir','Hz. Ali'],0,'Zeyd b. Hârise ile.'],
    ['Taşlanınca nasıl davrandı?',['Beddua etti','Dua etti','Öfkelendi'],1,'Beddua etmedi, hidayet duası yaptı.']]),
  L('isra','İsrâ ve Mi‘râc','~621',
   'Bir gece Mescid-i Haram’dan Mescid-i Aksâ’ya, oradan göğe yükseldi. Namaz farz oldu.',
@@ -165,8 +165,8 @@ const DONEMLER=[
   [['İsrâ yolculuğu hangi iki mescit arasındadır?',['Mescid-i Haram – Mescid-i Aksâ','Mescid-i Nebevî – Kuba','Kuba – Mescid-i Aksâ'],0,'Mescid-i Haram ile Mescid-i Aksâ.'],
    ['Hangi ibadet bu gece farz kılındı?',['Oruç','Zekât','Namaz'],2,'Beş vakit namaz farz kılındı.']]),
  L('akabe','Akabe Biatları','621–622',
-  'Medineli müslümanlar Peygamberimize söz verdi ve onu Medine’ye davet etti.',
-  [['🤝','Birinci Akabe','Medineliler Akabe’de İslâm’a ve Peygamberimize söz verdi.'],['👨‍🏫','Mus‘ab','Medine’ye öğretmen olarak Mus‘ab b. Umeyr gönderildi.'],['🌙','İkinci Akabe','Bir yıl sonra daha çok kişi geldi, onu Medine’ye davet etti.']],
+  'Medineli müslümanlar Peygamberimize (s.a.v.) söz verdi ve onu Medine’ye davet etti.',
+  [['🤝','Birinci Akabe','Medineliler Akabe’de İslâm’a ve Peygamberimize (s.a.v.) söz verdi.'],['👨‍🏫','Mus‘ab','Medine’ye öğretmen olarak Mus‘ab b. Umeyr gönderildi.'],['🌙','İkinci Akabe','Bir yıl sonra daha çok kişi geldi, onu Medine’ye davet etti.']],
   'Hac mevsiminde Medineli Evs ve Hazrec’ten gruplarla yapılan iki Akabe Biatı, Hicret’in zeminini hazırladı.',
   [['Birinci Akabe (621)','620 hac mevsiminde altı Hazrecli müslüman oldu. Ertesi yıl on ikisi (on Hazrecli, iki Evsli) Akabe’de gizlice görüştü; şirk koşmama, hırsızlık ve zina yapmama gibi şartlara biat ettiler.','DİA, “Muhammed” md.'],
    ['Mus‘ab b. Umeyr','Medine’ye Kur’an ve İslâm öğretmek için Mus‘ab gönderildi; Medine’de İslâm hızla yayıldı.','DİA, “Mus‘ab b. Umeyr” md.'],
@@ -176,14 +176,14 @@ const DONEMLER=[
 ]},
 {id:'medine',ad:'Medine Dönemi',alt:'622 – 632',renk:'#8a54b5',dersler:[
  L('hicret','Hicret','622',
-  'Peygamberimiz ve Ebû Bekir Mekke’den Medine’ye gitti. Yolda mağarada saklandılar.',
+  'Peygamberimiz (s.a.v.) ve Ebû Bekir Mekke’den Medine’ye gitti. Yolda mağarada saklandılar.',
   [['🌃','Gece yola çıktı','Hz. Ali onun yatağında yattı, müşrikleri oyaladı.'],['🕳️','Sevr Mağarası','Ebû Bekir’le üç gün mağarada saklandı.'],['🎉','Medine’de karşılama','Medineliler “Tala‘al-bedru” diye karşıladı.']],
   'Müşriklerin suikast planı üzerine Peygamber, Ebû Bekir’le Mekke’den Medine’ye hicret etti (622).',
   [['Suikast planı','Kureyş, Peygamberi öldürmek için her kabileden genç seçti; Hz. Ali yatağına yattı.','İbn Hişâm, es-Sîre'],
    ['Sevr Mağarası','Peygamber ve Ebû Bekir üç gün Sevr’de kaldı; Allah onları müşriklerden korudu.','Tevbe sûresi 40'],
    ['Medine’ye varış','13 Eylül 622’de Sevr’den yola çıktı; 8 Rebîülevvel / 20 Eylül’de Kubâ’ya vardı ve Kubâ Mescidi’ni kurdu. 12 Rebîülevvel / 24 Eylül’de Rânûnâ vadisinde ilk cuma namazını kıldırıp Medine’ye ulaştı, Ebû Eyyûb el-Ensârî’nin evine yerleşti.','DİA, “Muhammed” md. (kronoloji)']],
-  [['Hicrette Peygamberimizin yatağında kim yattı?',['Ebû Bekir','Hz. Ali','Hz. Ömer'],1,'Hz. Ali yattı.'],
-   ['Hicrette Peygamberimiz hangi mağaraya sığındı?',['Hira','Sevr','Erkam'],1,'Sevr Mağarası’na.']]),
+  [['Hicrette Peygamberimizin (s.a.v.) yatağında kim yattı?',['Ebû Bekir','Hz. Ali','Hz. Ömer'],1,'Hz. Ali yattı.'],
+   ['Hicrette Peygamberimiz (s.a.v.) hangi mağaraya sığındı?',['Hira','Sevr','Erkam'],1,'Sevr Mağarası’na.']]),
  L('medine-ilk','Medine’de İlk Adımlar','622–623',
   'Mescid yapıldı, muhâcirler ve ensâr kardeş oldu.',
   [['🕌','Mescid-i Nebevî','İlk iş olarak mescit inşa edildi.'],['🤝','Kardeşlik','Muhâcirlerle Ensâr kardeş yapıldı.'],['📜','Medine Vesikası','Medine’de herkesin haklarını koruyan bir sözleşme yazıldı.']],
@@ -195,22 +195,22 @@ const DONEMLER=[
    ['Medine’de kurulan ilk toplumsal sözleşme hangisidir?',['Medine Vesikası','Hudeybiye','Veda Hutbesi'],0,'Medine Vesikası.']]),
  L('bedir','Bedir Savaşı','624',
   'Az sayıdaki müslümanlar, çok sayıdaki müşriklere karşı Allah’ın yardımıyla kazandı.',
-  [['⚔️','Bedir’de karşılaştılar','Müslümanlar yaklaşık 300, müşrikler yaklaşık 1000 kişiydi.'],['🙏','Dua','Peygamberimiz gece boyunca Allah’a dua etti.'],['🏆','Zafer','Müslümanlar kazandı.']],
+  [['⚔️','Bedir’de karşılaştılar','Müslümanlar yaklaşık 300, müşrikler yaklaşık 1000 kişiydi.'],['🙏','Dua','Peygamberimiz (s.a.v.) gece boyunca Allah’a dua etti.'],['🏆','Zafer','Müslümanlar kazandı.']],
   '17 Ramazan 2 / 13 Mart 624’te Bedir’de Müslümanlar, Ebû Cehil komutasındaki bin kişilik Kureyş ordusuyla savaşıp kazandı.',
-  [['Sebep','Resûl-i Ekrem, Ebû Süfyân’ın Suriye’den dönen ticaret kervanına Bedir’de baskın için yola çıktı; kervan kurtulunca Kureyş yine de bin kişiyle yürüdü.','DİA, “Muhammed” md.'],
+  [['Sebep','Resûl-i Ekrem (s.a.v.), Ebû Süfyân’ın Suriye’den dönen ticaret kervanına Bedir’de baskın için yola çıktı; kervan kurtulunca Kureyş yine de bin kişiyle yürüdü.','DİA, “Muhammed” md.'],
    ['Savaş','Sayıca az Müslümanlar kuvvetli düşmana karşı zafer kazandı.','İbn Hişâm, es-Sîre'],
    ['Esirler','Okuma yazma bilen esirler Müslüman çocuklara yazı öğretince serbest bırakıldı.','İbn Sa‘d, Tabakât']],
   [['Bedir Savaşı ne zaman yapıldı?',['Hicretin 2. yılında','Hicretin 6. yılında','Hicretten önce'],0,'Hicretin 2. yılında (624).'],
    ['Bedir’de hangi taraf kazandı?',['Müslümanlar','Müşrikler','Beraber kaldı'],0,'Müslümanlar kazandı.']]),
  L('uhud','Uhud Savaşı','625',
   'Okçular emre uymayınca savaşın sonucu değişti.',
-  [['🏹','Okçular','Peygamberimiz okçulara tepeden ayrılmamalarını söyledi.'],['💥','Dönüş','Bazı okçular tepeyi bıraktı, düşman arkadan vurdu.'],['😔','Ders','Hz. Hamza şehit oldu; emre uymanın önemi anlaşıldı.']],
+  [['🏹','Okçular','Peygamberimiz (s.a.v.) okçulara tepeden ayrılmamalarını söyledi.'],['💥','Dönüş','Bazı okçular tepeyi bıraktı, düşman arkadan vurdu.'],['😔','Ders','Hz. Hamza şehit oldu; emre uymanın önemi anlaşıldı.']],
   '7 veya 11 Şevval 3 (Mart 625) günü Uhud’da yaklaşık 700 sahâbî düşmanla karşılaştı; Abdullah b. Übey 300 kadar adamıyla yoldan dönmüştü. Okçuların yerlerini terk etmesiyle müslümanlar zor durumda kaldı.',
   [['Savaşın başı','Müslümanlar üstünlük sağladı.','İbn Hişâm, es-Sîre'],
    ['Okçuların yeri','Peygamberin emrine rağmen birçok okçu ganimet için tepeyi bıraktı; Hâlid b. Velîd arkadan saldırdı.','Âl-i İmrân sûresi 152-153'],
    ['Kayıplar','Hz. Hamza dahil yetmiş civarı sahâbe şehit oldu; Peygamber de yaralandı.','DİA, “Uhud Gazvesi” md.']],
   [['Uhud’da okçular hangi tepeye yerleştirilmişti?',['Aynâyn','Hira','Safâ'],0,'Aynâyn tepesine.'],
-   ['Uhud’da şehit olan Peygamberimizin amcası kimdir?',['Hz. Hamza','Ebû Tâlib','Abbâs'],0,'Hz. Hamza.']]),
+   ['Uhud’da şehit olan Peygamberimizin (s.a.v.) amcası kimdir?',['Hz. Hamza','Ebû Tâlib','Abbâs'],0,'Hz. Hamza.']]),
  L('hendek','Hendek Savaşı','627',
   'Müslümanlar şehri hendek kazarak korudu.',
   [['🛡️','Kuşatma','Düşman orduları Medine’yi kuşatmaya geldi.'],['⛏️','Hendek','Selmân-ı Fârisî’nin fikriyle şehrin etrafı kazıldı.'],['🌪️','Fırtına','Soğuk ve fırtına düşmanı geri çekilmeye zorladı.']],
@@ -230,16 +230,16 @@ const DONEMLER=[
   [['Hudeybiye Antlaşması kaç yıllık barış öngördü?',['2','10','30'],1,'On yıl.'],
    ['Hudeybiye’den sonra inen sûre hangisi?',['Fetih','Maun','İhlâs'],0,'Fetih sûresi.']]),
  L('fetih','Mekke’nin Fethi','630',
-  'Müslümanlar Mekke’ye girdi. Peygamberimiz herkesi affetti.',
+  'Müslümanlar Mekke’ye girdi. Peygamberimiz (s.a.v.) herkesi affetti.',
   [['🌄','Büyük ordu','On bin kişilik ordu Mekke’ye ilerledi.'],['🕋','Putlar kırıldı','Kâbe putlardan temizlendi.'],['💖','Af','“Bugün size kınama yok, gidin hepiniz serbestsiniz” dedi.']],
   'Kureyş Hudeybiye Antlaşması’nı bozunca Peygamber 13 Ramazan 8 / 4 Ocak 630’da yola çıktı; 20 Ramazan / 11 Ocak 630’da Mekke fethedildi.',
   [['Sebep','Kureyş’in müttefiki Hudeybiye’deki ahdi bozunca Müslümanlar Mekke’ye yürüdü.','İbn Hişâm, es-Sîre'],
    ['Fetih','Savaşsız denecek kadar az çatışmayla şehre girildi; Kâbe putlardan arındırıldı.','Nasr sûresi'],
    ['Genel af','Kureyşlilere “Bugün size kınama yoktur, gidin hepiniz serbestsiniz.” denildi.','İbn Hişâm, es-Sîre']],
   [['Mekke ne zaman fethedildi?',['Hicretin 8. yılında','Hicretin 2. yılında','Hicretten önce'],0,'Hicretin 8. yılında (630).'],
-   ['Peygamberimiz Mekkelilere ne yaptı?',['Cezalandırdı','Affetti','Sürgün etti'],1,'Genel af ilan etti.']]),
+   ['Peygamberimiz (s.a.v.) Mekkelilere ne yaptı?',['Cezalandırdı','Affetti','Sürgün etti'],1,'Genel af ilan etti.']]),
  L('veda','Veda Haccı','632',
-  'Peygamberimiz son haccında insanlara büyük bir hutbe okudu.',
+  'Peygamberimiz (s.a.v.) son haccında insanlara büyük bir hutbe okudu.',
   [['🏔️','Arafat','Binlerce müslüman Arafat’ta toplandı.'],['🗣️','Veda Hutbesi','İnsan haklarını ve kardeşliği anlattı.'],['✅','Din tamamlandı','“Bugün dininizi tamamladım” âyeti indi.']],
   'Hicretin 10. yılında (632) 26 Zilkade’de Medine’den çıkan Peygamber, 9 Zilhicce / 7 Mart’ta Arafat’ta, sayıları 120.000’i aşan sahâbeye Veda Hutbesi’ni okudu.',
   [['Hac','Peygamber hac menâsikini öğretti: “Menâsikinizi benden alın.”','Müslim, Hac'],
@@ -250,13 +250,13 @@ const DONEMLER=[
 ]},
 {id:'vefat',ad:'Vefat',alt:'632',renk:'#5a6472',dersler:[
  L('hastalik','Son Hastalık ve Vefat','632',
-  'Peygamberimiz hastalandı, Ebû Bekir’i imam yaptı ve vefat etti.',
+  'Peygamberimiz (s.a.v.) hastalandı, Ebû Bekir’i imam yaptı ve vefat etti.',
   [['🤒','Hastalık','Safer ayında hastalandı.'],['🕌','Ebû Bekir imam','Namazı Ebû Bekir kıldırdı.'],['🌙','Vefat','Rebîülevvel ayında, Pazartesi günü vefat etti.']],
   '27 Safer 11’de (24 Mayıs 632) şiddetli baş ağrısı ve ateşle hastalandı; DİA kronolojisine göre 13 Rebîülevvel / 8 Haziran 632 Pazartesi günü vefat etti, ertesi gün defnedildi (bazı rivayetlerde 12 Rebîülevvel).',
   [['Hastalık','Hz. Âişe’nin odasında bakıldı; bazı vasiyetlerde bulundu.','Buhârî, Meğâzî'],
    ['İmamlık','Hastalığı sırasında Ebû Bekir’e imamlık görevi verdi.','Buhârî, Ezân'],
    ['Vefat','Naaşı vefat ettiği yerde kazılan mezara Hz. Ali, Fazl, Kusem ve Üsâme tarafından indirildi.','DİA, “Muhammed” md.']],
-  [['Peygamberimiz hangi gün vefat etti?',['Pazartesi','Cuma','Pazar'],0,'DİA kronolojisine göre Pazartesi günü.'],
+  [['Peygamberimiz (s.a.v.) hangi gün vefat etti?',['Pazartesi','Cuma','Pazar'],0,'DİA kronolojisine göre Pazartesi günü.'],
    ['Hastalığında namazı kim kıldırdı?',['Hz. Ömer','Ebû Bekir','Hz. Ali'],1,'Ebû Bekir.']])
 ]},
 {id:'halifeler',ad:'Dört Halife Dönemi',alt:'632 – 661',renk:'#b5483f',dersler:[
@@ -369,67 +369,67 @@ const SV=(slug,yt,baslik,kisi,pdf)=>({baslik,kisi,sayfa:'https://siyervakfi.org/
 const KM='https://siyervakfi.org/dokuman/kuran-cografyasi-mekke/', IM='https://siyervakfi.org/dokuman/iman-sehri-medine/';
 const SV_APAYDIN=SV('dr-mehmet-apaydin-kutlu-dogumdan-hicrete-mekke-doneminin-kronolojisi','fQROakFQ7ko','Kutlu Doğumdan Hicrete Mekke Dönemi’nin Kronolojisi','Dr. Mehmet Apaydın',KM+'ders2-dr-mehmet-apaydin.pdf');
 const SV_MEDINE_KRON=SV('medine-donemi-kronolojisi-mehmet-apaydin','iu61yP37Wl8','Medine Dönemi Kronolojisi','Mehmet Apaydın',IM+'ders-3-mehmet-apaydin.pdf');
-const SV_SAVAS=SV('amac-ve-hedefleri-acisindan-hz-peygamberin-savaslari-prof-dr-kasim-sulul','ZvTYSonZsZ8','Amaç ve Hedefleri Açısından Hz. Peygamber’in Savaşları','Prof. Dr. Kâsım Şulul',IM+'ders-8-prof-dr-kasim-sulul.pdf');
+const SV_SAVAS=SV('amac-ve-hedefleri-acisindan-hz-peygamberin-savaslari-prof-dr-kasim-sulul','ZvTYSonZsZ8','Amaç ve Hedefleri Açısından Hz. Peygamber’in (s.a.v.) Savaşları','Prof. Dr. Kâsım Şulul',IM+'ders-8-prof-dr-kasim-sulul.pdf');
 const SV_APAK=SV('prof-dr-adem-apak-yeni-arayislar-huzun-yilindan-taife-taiften-akabe-gorusmelerine','Dh8ljyajrU0','Yeni Arayışlar (Hüzün Yılından Tâif’e, Tâif’ten Akabe Görüşmelerine)','Prof. Dr. Adem Apak');
 const DETAY={
  fil:{metin:[
   'Fil Vak‘ası’nın sebebi, tarihi ve sonucu hakkında kaynaklarda değişik rivayetler vardır. Olayın kahramanı Ebrehe, Habeş Krallığı’nın Yemen valisi ve mutaassıp bir hıristiyandı. Araplar’ın Kâbe’yi ziyaret için Mekke’ye gittiğini görünce San‘a’da büyük bir katedral yaptırdı; bunun amacı insanları oraya çekmekti.',
   'Kur’an’ın 105. sûresinde ordu mensuplarından “ashâbü’l-fîl” diye söz edilir. Askerin önünde bir fil bulunduğu için hem sûreye hem olaya “Fil” denmiştir.',
-  'Genel kabul gören kanaate göre Hz. Muhammed, bu olaydan elli (veya elli beş) gün sonra Rebîülevvel’in 12’sinde Pazartesi günü Mekke’de doğdu. Miladi tarih için DİA iki hesabı birlikte verir: 20 Nisan 571 ve 17 Haziran 569.']
+  'Genel kabul gören kanaate göre Hz. Muhammed (s.a.v.), bu olaydan elli (veya elli beş) gün sonra Rebîülevvel’in 12’sinde Pazartesi günü Mekke’de doğdu. Miladi tarih için DİA iki hesabı birlikte verir: 20 Nisan 571 ve 17 Haziran 569.']
   ,dia:[DIA('fil-vakasi','Fil Vak‘ası'),DIA('ebrehe','Ebrehe')],
-  sv:[SV('prof-dr-huseyin-algul-hz-peygamberin-sas-dogumu-ve-dogumunda-meydana-geldigi-rivayet-edilen-hadiseler','p4fqNOt9wQ8','Hz. Peygamber’in (sas) Doğumu ve Doğumunda Meydana Geldiği Rivayet Edilen Hadiseler','Prof. Dr. Hüseyin Algül',KM+'ders4-prof-dr-huseyin-algul.pdf'),SV_APAYDIN]},
+  sv:[SV('prof-dr-huseyin-algul-hz-peygamberin-sas-dogumu-ve-dogumunda-meydana-geldigi-rivayet-edilen-hadiseler','p4fqNOt9wQ8','Hz. Peygamber’in (s.a.v.) (sas) Doğumu ve Doğumunda Meydana Geldiği Rivayet Edilen Hadiseler','Prof. Dr. Hüseyin Algül',KM+'ders4-prof-dr-huseyin-algul.pdf'),SV_APAYDIN]},
  sut:{metin:[
   'Mekkeli aileler çocuklarını, çölün sağlıklı havasında büyüsünler ve fasih Arapça öğrensinler diye bedevî kabilelerden bir sütanneye verirdi. Sütanneliği gelir kaynağı olan kadınlar zengin ailelerin çocuklarını tercih ederdi.',
   'Halîme, Hevâzin kabilesinin Sa‘d b. Bekir koluna mensuptu. Kıtlık yılında Mekke’ye geldiğinde zengin bir aile çocuğu bulamadı; yetim olduğu için Muhammed’i almakta tereddüt etti, ama boş dönmemek için kabul etti.',
-  'İki yıl sonra Halîme çocuğu sütten kesip ailesine getirdi. Âmine, çöl havasının çocuğa yaradığını görünce (bir rivayete göre Mekke’de veba çıktığı için) onu bir süre daha geri gönderdi. Hz. Muhammed beş yaşına gelince Halîme onu ailesine teslim etti.']
+  'İki yıl sonra Halîme çocuğu sütten kesip ailesine getirdi. Âmine, çöl havasının çocuğa yaradığını görünce (bir rivayete göre Mekke’de veba çıktığı için) onu bir süre daha geri gönderdi. Hz. Muhammed (s.a.v.) beş yaşına gelince Halîme onu ailesine teslim etti.']
   ,dia:[DIA('halime','Halîme')],
-  sv:[SV('prof-dr-kasim-sulul-hz-peygamberin-cocuklugu-sutanneye-verilisi-ve-serhus-sadr-hadisesi','MB_-fqyC22k','Hz. Peygamber’in Çocukluğu, Sütanneye Verilişi ve Şerhu’s-Sadr Hadisesi','Prof. Dr. Kâsım Şulul',KM+'ders5-prof-dr-kasim-sulul.pdf')]},
+  sv:[SV('prof-dr-kasim-sulul-hz-peygamberin-cocuklugu-sutanneye-verilisi-ve-serhus-sadr-hadisesi','MB_-fqyC22k','Hz. Peygamber’in (s.a.v.) Çocukluğu, Sütanneye Verilişi ve Şerhu’s-Sadr Hadisesi','Prof. Dr. Kâsım Şulul',KM+'ders5-prof-dr-kasim-sulul.pdf')]},
  amine:{metin:[
   'Âmine, Kureyş’in Benî Zühre koluna mensup Vehb b. Abdümenâf’ın kızıdır. Oğluyla birlikte Yesrib’deki akrabalarını ziyaret etti; orada bir ay kadar kaldıktan sonra dönüşte, Medine’ye yaklaşık 190 km uzaklıktaki Ebvâ’da hastalanıp vefat etti. Dadısı Ümmü Eymen çocuğu Mekke’ye götürüp dedesi Abdülmuttalib’e teslim etti.',
   'Abdülmuttalib’in asıl adı Şeybe’dir; Yesrib’de doğdu. Mekke’ye amcası Muttalib’le gelince onu köle sanan Mekkeliler “Abdülmuttalib” dedi ve ad ona kaldı. Zemzem Kuyusu’nu yeniden buldu, hacılara su dağıtma görevini üstlendi. Torununa çok ihtimam gösterdi, Dârünnedve toplantılarına yanında götürdü.',
   'Abdülmuttalib vefat etmeden önce sekiz yaşındaki torununun bakımını Ebû Tâlib’e vasiyet etti. Ebû Tâlib, Abdullah’ın öz kardeşiydi ve Hâşimoğulları’nın reisliği ölümüne kadar onda kaldı.']
   ,dia:[DIA('amine','Âmine'),DIA('abdulmuttalib','Abdülmuttalib'),DIA('ebu-talib','Ebû Tâlib'),DIA('ebva','Ebvâ')],sv:[SV_APAYDIN]},
  sam:{metin:[
-  'Mekkelilerin ticaret yolları Suriye ve Yemen’e uzanırdı. Hz. Muhammed’in sonraki yıllarda Hubâşe panayırına, bir veya iki defa Yemen’e, Doğu Arabistan’daki panayırlara ve Habeşistan’a gittiği bilinir; bu seferler ona insanları, dilleri ve adetleri tanıma imkânı verdi.',
+  'Mekkelilerin ticaret yolları Suriye ve Yemen’e uzanırdı. Hz. Muhammed’in (s.a.v.) sonraki yıllarda Hubâşe panayırına, bir veya iki defa Yemen’e, Doğu Arabistan’daki panayırlara ve Habeşistan’a gittiği bilinir; bu seferler ona insanları, dilleri ve adetleri tanıma imkânı verdi.',
   'Busrâ, Suriye’nin güneyinde, Yermük nehrinin kaynağına yakın, Şam’ın yaklaşık 141 km güneyinde eski bir şehirdir; Mekke kervanlarının uğrak yeriydi. Çocukken amcası Ebû Tâlib’le Suriye’ye yaptığı yolculukta rahip Bahîrâ ile karşılaştığı rivayeti, kaynaklarda farklı ayrıntılarla anlatılır ve ilim çevrelerinde ayrıca tartışılır.']
   ,dia:[DIA('busra','Busrâ'),DIA('bahira','Bahîrâ')],
-  sv:[SV('prof-dr-mustafa-fayda-rahib-bahira-hadisesi','OtJq7myIWrs','Rahib Bahira Hadisesi','Prof. Dr. Mustafa Fayda',KM+'ders7-prof-dr-mustafa-fayda.pdf'),SV('mehmet-kaya-hz-peygamberin-nubuvvet-oncesi-ticari-seferleri','PQq0VaaAW2Y','Hz. Peygamber’in Nübüvvet Öncesi Ticari Seferleri','Mehmet Kaya',KM+'ders6-prof-dr-ahmet-turan-yuksel.pdf')]},
+  sv:[SV('prof-dr-mustafa-fayda-rahib-bahira-hadisesi','OtJq7myIWrs','Rahib Bahira Hadisesi','Prof. Dr. Mustafa Fayda',KM+'ders7-prof-dr-mustafa-fayda.pdf'),SV('mehmet-kaya-hz-peygamberin-nubuvvet-oncesi-ticari-seferleri','PQq0VaaAW2Y','Hz. Peygamber’in (s.a.v.) Nübüvvet Öncesi Ticari Seferleri','Mehmet Kaya',KM+'ders6-prof-dr-ahmet-turan-yuksel.pdf')]},
  fudul:{metin:[
-  'Ficâr, sözlükte “haktan ayrılmak, günaha dalmak” demektir. Haram aylarda (zilkade, zilhicce, muharrem, receb) yapıldığı için bu adı alan dört savaş vardı. Hz. Muhammed, ilk grubun dördüncüsüne amcalarıyla birlikte katıldı, fakat fiilen savaşmadı. O sıradaki yaşı için 14, 15, 17 ve 20 rivayetleri vardır.',
-  'Bu savaşın hemen ardından Hılfü’l-Fudûl toplantısına katıldı: katılanlar haksızlığa uğrayanları koruyacaklarına yemin etmişti. Hz. Peygamber, peygamber olduktan sonra da bu ittifaktan övgüyle bahsetmiş; böyle bir fazilet antlaşmasına yeniden çağrılsa tereddüt etmeyeceğini söylemiştir.']
+  'Ficâr, sözlükte “haktan ayrılmak, günaha dalmak” demektir. Haram aylarda (zilkade, zilhicce, muharrem, receb) yapıldığı için bu adı alan dört savaş vardı. Hz. Muhammed (s.a.v.), ilk grubun dördüncüsüne amcalarıyla birlikte katıldı, fakat fiilen savaşmadı. O sıradaki yaşı için 14, 15, 17 ve 20 rivayetleri vardır.',
+  'Bu savaşın hemen ardından Hılfü’l-Fudûl toplantısına katıldı: katılanlar haksızlığa uğrayanları koruyacaklarına yemin etmişti. Hz. Peygamber (s.a.v.), peygamber olduktan sonra da bu ittifaktan övgüyle bahsetmiş; böyle bir fazilet antlaşmasına yeniden çağrılsa tereddüt etmeyeceğini söylemiştir.']
   ,dia:[DIA('ficar','Ficâr')],
   sv:[SV('doc-dr-mithat-eser-hilful-fudul-cemiyeti','iX1dg9SX2Po','Hılfü’l-Fudûl Cemiyeti','Doç. Dr. Mithat Eser',KM+'ders9-doc-dr-mithat-eser.pdf')]},
  hatice:{metin:[
-  'Hatice, Mekke’de doğdu; soyu Kusay’da Hz. Peygamber’in soyuyla birleşir. Üstün iffeti sebebiyle İslâm’dan önce “Tâhire” lakabıyla anılırdı. Hz. Muhammed’le evlenmeden önce iki evlilik yapmıştı.',
-  'Kaynaklarda evlilik sırasında kendisinin 25, Hatice’nin 40 yaşında olduğu söylenir; DİA, çocuk sayısını göz önüne alarak İbn Abbâs’tan nakledilen 28 yaşı daha isabetli bulur. Hz. Peygamber, hicretten sonra da Hatice’yi vefayla anmıştır.']
+  'Hatice, Mekke’de doğdu; soyu Kusay’da Hz. Peygamber’in (s.a.v.) soyuyla birleşir. Üstün iffeti sebebiyle İslâm’dan önce “Tâhire” lakabıyla anılırdı. Hz. Muhammed’le (s.a.v.) evlenmeden önce iki evlilik yapmıştı.',
+  'Kaynaklarda evlilik sırasında kendisinin 25, Hatice’nin 40 yaşında olduğu söylenir; DİA, çocuk sayısını göz önüne alarak İbn Abbâs’tan nakledilen 28 yaşı daha isabetli bulur. Hz. Peygamber (s.a.v.), hicretten sonra da Hatice’yi vefayla anmıştır.']
   ,dia:[DIA('hatice','Hatice')],
-  sv:[SV('doc-dr-casim-avci-hz-peygamberin-gencliginden-nubuvvete-kadar-olan-hayati','mFPZNUE6xKg','Hz. Peygamber’in Gençliğinden Nübüvvete Kadar Olan Hayatı','Doç. Dr. Casim Avcı',KM+'ders8-prof-dr-casim-avci.pdf')]},
+  sv:[SV('doc-dr-casim-avci-hz-peygamberin-gencliginden-nubuvvete-kadar-olan-hayati','mFPZNUE6xKg','Hz. Peygamber’in (s.a.v.) Gençliğinden Nübüvvete Kadar Olan Hayatı','Doç. Dr. Casim Avcı',KM+'ders8-prof-dr-casim-avci.pdf')]},
  hacer:{metin:[
   'Hacerülesved, “siyah taş” demektir: yerden yaklaşık 1,5 m yükseklikte, yaklaşık 30 cm çapında, yumurta biçiminde, siyaha yakın koyu kırmızı bir taştır. Kaynaklar, Hz. İbrâhim’in Kâbe’yi inşa ederken tavafın başlangıç noktasını belirlemek için onu yerleştirdiği konusunda görüş birliği içindedir.',
-  'Kureyş Kâbe’yi milâdî 605’te yeniden inşa ederken taşı kimin yerine koyacağı konusunda savaşı göze alacak kadar anlaşmazlığa düştü. Ebû Ümeyye b. Mugīre’nin teklifiyle Benî Şeybe Kapısı’ndan ilk girecek kişinin kararına uyulacaktı; giren Hz. Muhammed oldu. Taşı bir örtüye koydu, kabile reisleriyle birlikte kaldırdı ve kendi eliyle yerine yerleştirdi.']
+  'Kureyş Kâbe’yi milâdî 605’te yeniden inşa ederken taşı kimin yerine koyacağı konusunda savaşı göze alacak kadar anlaşmazlığa düştü. Ebû Ümeyye b. Mugīre’nin teklifiyle Benî Şeybe Kapısı’ndan ilk girecek kişinin kararına uyulacaktı; giren Hz. Muhammed (s.a.v.) oldu. Taşı bir örtüye koydu, kabile reisleriyle birlikte kaldırdı ve kendi eliyle yerine yerleştirdi.']
   ,dia:[DIA('hacerulesved','Hacerülesved')],
-  sv:[SV('doc-dr-casim-avci-hz-peygamberin-gencliginden-nubuvvete-kadar-olan-hayati','mFPZNUE6xKg','Hz. Peygamber’in Gençliğinden Nübüvvete Kadar Olan Hayatı','Doç. Dr. Casim Avcı',KM+'ders8-prof-dr-casim-avci.pdf')]},
+  sv:[SV('doc-dr-casim-avci-hz-peygamberin-gencliginden-nubuvvete-kadar-olan-hayati','mFPZNUE6xKg','Hz. Peygamber’in (s.a.v.) Gençliğinden Nübüvvete Kadar Olan Hayatı','Doç. Dr. Casim Avcı',KM+'ders8-prof-dr-casim-avci.pdf')]},
  hira:{metin:[
   'Hira, Mekke’nin kuzeydoğusunda, Kâbe’ye yaklaşık 5 km uzaklıktadır; Cebelinur (Nur dağı) adıyla da bilinir. Dağ çevresindekilerden daha dik ve yüksektir; ünlü mağara zirvenin yaklaşık 20 m aşağısındadır.',
-  'Peygamberlikten önceki yıllarda Hz. Muhammed Ramazan’da burada inzivaya çekilir, tefekkür ederdi. Vahiy de bu mağarada başladı.']
+  'Peygamberlikten önceki yıllarda Hz. Muhammed (s.a.v.) Ramazan’da burada inzivaya çekilir, tefekkür ederdi. Vahiy de bu mağarada başladı.']
   ,dia:[DIA('hira','Hira'),DIA('vahiy','Vahiy')],
   sv:[SV('prof-dr-omer-celik-peygamberligin-gelisi-nubuvvet-kurumu-ve-vahiy','YxQJgFKjxlY','Peygamberliğin Gelişi, Nübüvvet Kurumu ve Vahiy','Prof. Dr. Ömer Çelik',KM+'ders10-prof-dr-omer-celik.pdf')]},
  vahiy:{metin:[
   'Vahiy, sözlükte “hızlıca ve gizlice söylemek, işaret etmek, ilham etmek” demektir; terim olarak Allah’ın bir emri veya bilgiyi peygamberine gizli olarak bildirmesidir. Kur’an’da yetmişi aşkın yerde fiil kalıplarıyla geçer.',
-  'Siyer âlimleri, Cebrâil’in ilk vahyi getirirken Resûlullah’a abdesti ve namazı öğrettiği konusunda görüş birliği içindedir. İlk vahyin heyecanından sonra bir süre vahiy gelmedi; Hz. Peygamber sık sık Hira’ya gidip Cebrâil’in yeniden görünmesini bekledi, bu arada rabbinin kendisini terk ettiği endişesine kapıldı.']
+  'Siyer âlimleri, Cebrâil’in ilk vahyi getirirken Resûlullah’a (s.a.v.) abdesti ve namazı öğrettiği konusunda görüş birliği içindedir. İlk vahyin heyecanından sonra bir süre vahiy gelmedi; Hz. Peygamber (s.a.v.) sık sık Hira’ya gidip Cebrâil’in yeniden görünmesini bekledi, bu arada rabbinin kendisini terk ettiği endişesine kapıldı.']
   ,dia:[DIA('vahiy','Vahiy'),DIA('hira','Hira')],
   sv:[SV('prof-dr-omer-celik-peygamberligin-gelisi-nubuvvet-kurumu-ve-vahiy','YxQJgFKjxlY','Peygamberliğin Gelişi, Nübüvvet Kurumu ve Vahiy','Prof. Dr. Ömer Çelik',KM+'ders10-prof-dr-omer-celik.pdf')]},
  gizli:{metin:[
-  'Davet yaklaşık üç yıl gizli sürdü. Hz. Peygamber, Mescid-i Harâm içinde Safâ tepesinin eteklerindeki Erkam b. Ebü’l-Erkam’ın evini kendine merkez seçti. Burada ashâba dinî bilgiler öğretiyor, ilâhî gerçeği arayanları İslâm’a davet ediyor, onlara Kur’an okuyor ve onlarla namaz kılıyordu.',
+  'Davet yaklaşık üç yıl gizli sürdü. Hz. Peygamber (s.a.v.), Mescid-i Harâm içinde Safâ tepesinin eteklerindeki Erkam b. Ebü’l-Erkam’ın evini kendine merkez seçti. Burada ashâba dinî bilgiler öğretiyor, ilâhî gerçeği arayanları İslâm’a davet ediyor, onlara Kur’an okuyor ve onlarla namaz kılıyordu.',
   'Evin seçilmesinin sebepleri arasında Harem’e dahil oluşu ve hac-umre sebebiyle Mekkelilerle ve dışarıdan gelenlerle dikkat çekmeden temas kolaylığı sayılır. Hz. Ömer de İslâm’ı bu evde kabul etti. Ev, kaynaklarda sahâbîlerin müslüman oluş zamanını tarihlendirmek için kullanılır.']
   ,dia:[DIA('darulerkam','Dârülerkam')],sv:[SV_APAYDIN]},
  acik:{metin:[
-  'Açık davetle emrolununca Hz. Peygamber önce yakın akrabasını bir ziyafete çağırdı; Hâşimoğulları ve Muttaliboğulları’ndan yaklaşık kırk beş kişi katıldı. Amcası Ebû Leheb karşı çıktı.',
-  'Ebû Leheb, peygamberlikten önce Hz. Muhammed’in dostuydu; iki oğlunu onun kızları Rukıyye ve Ümmü Külsûm’la evlendirmişti. Peygamber olduktan sonra ise ona şiddetle karşı çıktı. Bu dönemde zayıf müslümanlara, Bilâl-i Habeşî gibi, eziyet edilmeye başlandı.']
+  'Açık davetle emrolununca Hz. Peygamber (s.a.v.) önce yakın akrabasını bir ziyafete çağırdı; Hâşimoğulları ve Muttaliboğulları’ndan yaklaşık kırk beş kişi katıldı. Amcası Ebû Leheb karşı çıktı.',
+  'Ebû Leheb, peygamberlikten önce Hz. Muhammed’in (s.a.v.) dostuydu; iki oğlunu onun kızları Rukıyye ve Ümmü Külsûm’la evlendirmişti. Peygamber olduktan sonra ise ona şiddetle karşı çıktı. Bu dönemde zayıf müslümanlara, Bilâl-i Habeşî gibi, eziyet edilmeye başlandı.']
   ,dia:[DIA('ebu-leheb','Ebû Leheb'),DIA('bilal-i-habesi','Bilâl-i Habeşî')],
-  sv:[SV('hz-peygamberin-sas-akrabalari-ve-bu-baglarin-islami-davete-etkisi','TB7nHf2a2CE','Hz. Peygamber’in (sas) Akrabaları ve Bu Bağların İslamî Davete Etkisi','Siyer Vakfı')]},
+  sv:[SV('hz-peygamberin-sas-akrabalari-ve-bu-baglarin-islami-davete-etkisi','TB7nHf2a2CE','Hz. Peygamber’in (s.a.v.) (sas) Akrabaları ve Bu Bağların İslamî Davete Etkisi','Siyer Vakfı')]},
  habese:{metin:[
-  'Zulmü engelleyemeyen Hz. Peygamber, bazı müslümanlara hıristiyan Necâşî Ashame’nin ülkesi Habeşistan’a hicret etme izni verdi. Aralarında Hz. Osman ve eşi Rukıyye’nin de bulunduğu on bir erkek ve dört kadından oluşan kafile 615’te gitti. Bu, İslâm’da ilk hicrettir.',
+  'Zulmü engelleyemeyen Hz. Peygamber (s.a.v.), bazı müslümanlara hıristiyan Necâşî Ashame’nin ülkesi Habeşistan’a hicret etme izni verdi. Aralarında Hz. Osman ve eşi Rukıyye’nin de bulunduğu on bir erkek ve dört kadından oluşan kafile 615’te gitti. Bu, İslâm’da ilk hicrettir.',
   'Kureyş heyet gönderip müslümanları geri istedi, Necâşî kabul etmedi; Bedir’den sonra gelen ikinci heyeti de reddetti. Habeş muhâcirlerinden otuz üç kişi, Şi‘b-i Ebû Tâlib boykotunun bitmesinin ardından Mekke’ye döndü (620). Kalanların bir kısmı hicretten sonra, diğerleri 7 (628) yılında Medine’ye geldi.']
   ,dia:[DIA('cafer-b-ebu-talib','Ca‘fer b. Ebû Tâlib')],
   sv:[SV('prof-dr-levent-ozturk-habesistan-hicretleri-ve-garanik-hadisesi','4sgEvMUE6PU','Habeşistan Hicretleri ve Garanik Hadisesi','Prof. Dr. Levent Öztürk',KM+'ders13-prof-dr-levent-ozturk.pdf')]},
@@ -443,30 +443,30 @@ const DETAY={
   'Ebû Tâlib’in himayesi sona erince Peygamber’in Mekke’de eskisi gibi korunması zorlaştı ve yeni yollar aramaya yöneldi: önce Tâif, sonra hac mevsiminde Medineli gruplarla görüşmeler.']
   ,dia:[DIA('hatice','Hatice'),DIA('ebu-talib','Ebû Tâlib')],sv:[SV_APAK]},
  taif:{metin:[
-  'Tâif, Mekke’nin 88 km doğusunda, denizden yaklaşık 1700 m yükseklikteki Vec vadisindedir; Hicaz’ın kışın en soğuk şehridir, yazın ise Mekke eşrafının sayfiyesiydi. Hz. Peygamber, Zeyd b. Hârise’yle Sakīf kabilesinin yaşadığı bu şehre gitti.',
+  'Tâif, Mekke’nin 88 km doğusunda, denizden yaklaşık 1700 m yükseklikteki Vec vadisindedir; Hicaz’ın kışın en soğuk şehridir, yazın ise Mekke eşrafının sayfiyesiydi. Hz. Peygamber (s.a.v.), Zeyd b. Hârise’yle Sakīf kabilesinin yaşadığı bu şehre gitti.',
   'Amr b. Umeyr’in üç oğlunu (Abdüyâlîl, Mes‘ûd ve Habîb) ve kabilenin diğer önemli kişilerini İslâm’a davet etti; Kureyş’le akrabalık ve ticaret bağları olan Sakīfliler kabul etmedi. Mekke’ye girebilmek için bir Kureyşlinin himayesi gerekiyordu; başvurduğu pek çok kişi reddetti, sonunda Nevfeloğulları’nın reisi Mut‘im b. Adî himayesine aldı.',
-  'Hz. Âişe sonradan “Uhud’dan daha zor bir gün yaşadınız mı?” diye sorunca Resûlullah, Tâif dönüşünü anlattı.']
+  'Hz. Âişe sonradan “Uhud’dan daha zor bir gün yaşadınız mı?” diye sorunca Resûlullah (s.a.v.), Tâif dönüşünü anlattı.']
   ,dia:[DIA('taif','Tâif')],
   sv:[SV('prof-dr-riza-savas-hz-peygamberin-sas-geldigi-donemde-taif','Z3ZzUGXAK9o','Hz. Peygamber’in (sas) Geldiği Dönemde Tâif','Prof. Dr. Rıza Savaş'),SV_APAK]},
  isra:{metin:[
-  'İsrâ, Hz. Peygamber’in mi‘râc sırasında Mescid-i Harâm’dan Mescid-i Aksâ’ya yolculuğunu ifade eder; Kur’an’da İsrâ sûresinin ilk âyetinde anılır. DİA kronolojisi İsrâ ve mi‘râcı 27 Receb 621’e koyar ve beş vakit namazın bu olayla farz kılındığını belirtir.',
+  'İsrâ, Hz. Peygamber’in (s.a.v.) mi‘râc sırasında Mescid-i Harâm’dan Mescid-i Aksâ’ya yolculuğunu ifade eder; Kur’an’da İsrâ sûresinin ilk âyetinde anılır. DİA kronolojisi İsrâ ve mi‘râcı 27 Receb 621’e koyar ve beş vakit namazın bu olayla farz kılındığını belirtir.',
   'Siyer Vakfı’nın Mekke dersleri serisinde bu hadise ve Tâif’ten Akabe görüşmelerine uzanan süreç birlikte ele alınır.']
   ,dia:[DIA('isra','İsrâ'),DIA('mirac','Mi‘râc')],
   sv:[SV('prof-dr-cagfer-karadas-isra-ve-mirac-hadiseleri','dFqjS1A__E4','İsra ve Mirac Hadiseleri','Prof. Dr. Cağfer Karadaş',KM+'ders18-prof-dr-cagfer-karadas.pdf'),SV_APAK]},
  akabe:{metin:[
-  'Akabe, sözlükte “sarp yol, dağdaki aşılması zor dik geçit” demektir. 620 hac mevsiminde Hazrecli bir grup Akabe’de Hz. Peygamber’le görüşüp müslüman oldu; Es‘ad b. Zürâre Yesrib’e dönüp yeni dini anlattı.',
+  'Akabe, sözlükte “sarp yol, dağdaki aşılması zor dik geçit” demektir. 620 hac mevsiminde Hazrecli bir grup Akabe’de Hz. Peygamber’le (s.a.v.) görüşüp müslüman oldu; Es‘ad b. Zürâre Yesrib’e dönüp yeni dini anlattı.',
   'Ertesi yıl on iki kişi (on Hazrecli, iki Evsli) gizlice Akabe’de buluştu; Allah’a ortak koşmamak, hırsızlık ve zina yapmamak gibi şartlara biat ettiler (Birinci Akabe). Öğretmen olarak Mus‘ab b. Umeyr gönderildi.',
   'Bir sonraki hac mevsiminde ikisi kadın yetmiş beş Yesribli geldi; Peygamber’i ve Mekkeli müslümanları kendi canlarını korudukları gibi koruyacaklarına söz verdiler (İkinci Akabe). Bundan sonra hicret izni verildi; ilk giden Âmir b. Rebîa ile eşi Leylâ oldu.']
   ,dia:[DIA('akabe','Akabe'),DIA('musab-b-umeyr','Mus‘ab b. Umeyr')],
   sv:[SV('prof-dr-adnan-demircan-akabe-biatlari-ve-bu-gorusmelerin-islam-toplumunun-olusumuna-etkileri','_mwHm3vpsS0','Akabe Biatları ve Bu Görüşmelerin İslâm Toplumunun Oluşumuna Etkileri','Prof. Dr. Adnan Demircan',KM+'ders17-prof-dr-adnan-demircan.pdf'),SV_APAK]},
  hicret:{metin:[
-  'Hicret terim olarak özellikle Hz. Peygamber’in ve Mekkeli müslümanların Medine’ye göçünü ifade eder. Medine’ye göç edenlere muhâcir, onlara yardım eden Medinelilere ensâr denildi. Kur’an’da “hicret” kelimesi geçmez ama aynı kökten türeyen kelimeler yirmi yedi âyette otuz bir kez yer alır.',
-  'Müşrikler Dârünnedve’de toplanıp Hz. Peygamber’i öldürmeye karar verdi (26 Safer / 9 Eylül 622). O gece Peygamber, Ebû Bekir’le Mekke’den ayrılıp Sevr dağındaki mağaraya saklandı; Kureyş onu yakalayana 100 deve vaat etti. Üç gün sonra, kılavuzun getirdiği develerle Yesrib’e doğru yola çıktılar (1 Rebîülevvel / 13 Eylül).',
+  'Hicret terim olarak özellikle Hz. Peygamber’in (s.a.v.) ve Mekkeli müslümanların Medine’ye göçünü ifade eder. Medine’ye göç edenlere muhâcir, onlara yardım eden Medinelilere ensâr denildi. Kur’an’da “hicret” kelimesi geçmez ama aynı kökten türeyen kelimeler yirmi yedi âyette otuz bir kez yer alır.',
+  'Müşrikler Dârünnedve’de toplanıp Hz. Peygamber’i (s.a.v.) öldürmeye karar verdi (26 Safer / 9 Eylül 622). O gece Peygamber, Ebû Bekir’le Mekke’den ayrılıp Sevr dağındaki mağaraya saklandı; Kureyş onu yakalayana 100 deve vaat etti. Üç gün sonra, kılavuzun getirdiği develerle Yesrib’e doğru yola çıktılar (1 Rebîülevvel / 13 Eylül).',
   '8 Rebîülevvel / 20 Eylül’de Kubâ’ya vardılar ve Kubâ Mescidi’ni kurdular. 12 Rebîülevvel / 24 Eylül’de Rânûnâ vadisinde ilk cuma namazı kılındı; aynı gün Medine’ye ulaşıp Ebû Eyyûb el-Ensârî’nin evine yerleştiler.']
   ,dia:[DIA('hicret','Hicret'),DIA('sevr-magarasi','Sevr Mağarası'),DIA('kuba-mescidi','Kubâ Mescidi')],
   sv:[SV('prof-dr-mustafa-agirman-mukaddes-yolculuk-hicret','pBKYtIAY1kI','Mukaddes Yolculuk Hicret','Prof. Dr. Mustafa Ağırman',KM+'ders19-prof-dr-mustafa-agirman.pdf'),SV('hicret-yurdu-yesribten-medineye-yrd-doc-dr-mahmut-kelpetin','MekYKiatPjg','Hicret Yurdu: Yesrib’ten Medine’ye','Yrd. Doç. Dr. Mahmut Kelpetin',IM+'ders-2-yrd-doc-mahmut-kelpetin.pdf')]},
  'medine-ilk':{metin:[
-  'Mescid-i Nebevî, hicretten sonraki ilk faaliyetlerden biri olarak bizzat Hz. Peygamber tarafından yaptırıldı (bizzat yaptırdığı iki mescitten biri; diğeri Kubâ’dır). Medine’deki bütün faaliyetlerinin merkezinde yer aldı ve sonraki camilere örnek oldu.',
+  'Mescid-i Nebevî, hicretten sonraki ilk faaliyetlerden biri olarak bizzat Hz. Peygamber (s.a.v.) tarafından yaptırıldı (bizzat yaptırdığı iki mescitten biri; diğeri Kubâ’dır). Medine’deki bütün faaliyetlerinin merkezinde yer aldı ve sonraki camilere örnek oldu.',
   'Muâhât, “kardeş edinme”dir: selâmın yayılması, açların doyurulması ve mescit yapılması gibi sosyal emirlerin yanında Mekkeli sahâbîler önce kendi aralarında, sonra ensârdan bazılarıyla kardeş ilân edildi. Ebû Bekir–Ömer, Osman–Abdurrahman b. Avf, Talha–Zübeyr, Sa‘d b. Ebû Vakkās–Mus‘ab b. Umeyr bu çiftlerdendir.',
   'Medine vesikası, hicretten kısa bir süre sonra Medine’deki müslümanlar, yahudiler ve müşrik Araplar arasında hazırlandı. Tam metni İbn Hişâm’ın es-Sîre’sinde günümüze ulaşmıştır; literatürde “Medine Sözleşmesi” ya da “Medine anayasası” da denir.']
   ,dia:[DIA('mescid-i-nebevi','Mescid-i Nebevî'),DIA('muahat','Muâhât'),DIA('medine-vesikasi','Medine Vesikası')],
@@ -477,7 +477,7 @@ const DETAY={
   'Bedir, Kur’an’da adı geçen iki gazveden biridir (diğeri Huneyn).']
   ,dia:[DIA('bedir-gazvesi','Bedir Gazvesi')],sv:[SV_SAVAS]},
  uhud:{metin:[
-  'Uhud dağı Medine’nin kuzeyinde, Mescid-i Nebevî’ye yaklaşık 5 km uzaktadır; 8 km uzunluğunda, 720 m yüksekliğinde, koyu kırmızı görünümlü, tek başına bir dağdır. Hz. Peygamber “Uhud bizi sever, biz de Uhud’u severiz” demiştir.',
+  'Uhud dağı Medine’nin kuzeyinde, Mescid-i Nebevî’ye yaklaşık 5 km uzaktadır; 8 km uzunluğunda, 720 m yüksekliğinde, koyu kırmızı görünümlü, tek başına bir dağdır. Hz. Peygamber (s.a.v.) “Uhud bizi sever, biz de Uhud’u severiz” demiştir.',
   'Peygamber önce Medine dışında savaşmak istemiyordu; bazı sahâbîlerin ısrarı üzerine Uhud’a çıkıldı. Yolda Abdullah b. Übey 300 kadar adamıyla geri dönünce 700 sahâbî Uhud’un eteklerine geldi ve 7 veya 11 Şevval 3 (23 veya 27 Mart 625) günü düşmanla karşılaştı.']
   ,dia:[DIA('uhud-gazvesi','Uhud Gazvesi')],sv:[SV_SAVAS]},
  hendek:{metin:[
@@ -486,25 +486,25 @@ const DETAY={
   ,dia:[DIA('hendek-gazvesi','Hendek Gazvesi'),DIA('selman-i-farisi','Selmân-ı Fârisî')],sv:[SV_SAVAS]},
  hudeybiye:{metin:[
   'Hudeybiye, Mekke’nin 17 km batısında, eski Cidde yolu üzerindedir. Adını, altında Bey‘atürrıdvân’ın yapıldığı ağaçtan (veya yanındaki kuyudan) alır.',
-  'Hz. Peygamber Zilkade 6’da (Mart 628) 1400–1500 kişiyle umre için Medine’den çıktı. Kureyş, Hâlid b. Velîd komutasında 200 kişilik bir süvari birliği gönderdi. Hz. Osman elçi olarak Mekke’ye gönderilince alıkonuldu; bunun üzerine Bey‘atürrıdvân yapıldı, ardından antlaşma imzalandı ve Feth sûresi indi.',
+  'Hz. Peygamber (s.a.v.) Zilkade 6’da (Mart 628) 1400–1500 kişiyle umre için Medine’den çıktı. Kureyş, Hâlid b. Velîd komutasında 200 kişilik bir süvari birliği gönderdi. Hz. Osman elçi olarak Mekke’ye gönderilince alıkonuldu; bunun üzerine Bey‘atürrıdvân yapıldı, ardından antlaşma imzalandı ve Feth sûresi indi.',
   'Antlaşma “feth-i mübîn” (apaçık fetih) diye anılır: Mekke’nin fethine kadar geçen iki yılda müslüman olanların sayısı, o güne kadarki on sekiz yılda olanları aştı.']
   ,dia:[DIA('hudeybiye-antlasmasi','Hudeybiye Antlaşması')],
   sv:[SV('hikmet-ve-mesajlari-ile-hudeybiye-antlasmasi-prof-dr-casim-avci','5-9CREZCJKA','Hikmet ve Mesajları İle Hudeybiye Antlaşması','Prof. Dr. Casim Avcı',IM+'ders-17-prof-dr-casim-avci.pdf')]},
  fetih:{metin:[
-  'Kureyşli müşrikler Hudeybiye Antlaşması’nı ihlâl edince Ebû Süfyân barışın devamı için girişimde bulundu. Hz. Peygamber 13 Ramazan 8 / 4 Ocak 630’da Mekke fethi için yola çıktı; Mekke 20 Ramazan / 11 Ocak 630’da fethedildi. Benî Süleym ve Benî Gıfâr kabileleri de Hâlid b. Velîd’in kumandasında fetihe katıldı.',
+  'Kureyşli müşrikler Hudeybiye Antlaşması’nı ihlâl edince Ebû Süfyân barışın devamı için girişimde bulundu. Hz. Peygamber (s.a.v.) 13 Ramazan 8 / 4 Ocak 630’da Mekke fethi için yola çıktı; Mekke 20 Ramazan / 11 Ocak 630’da fethedildi. Benî Süleym ve Benî Gıfâr kabileleri de Hâlid b. Velîd’in kumandasında fetihe katıldı.',
   'Fetihten kısa süre önce (Safer 8) Hâlid b. Velîd, Amr b. Âs ve Osman b. Talha müslüman olmuştu. Mekke’den sonra Huneyn Gazvesi (11 Şevval / 1 Şubat) ve Tâif Gazvesi yapıldı.']
   ,dia:[DIA('mekke','Mekke'),DIA('huneyn-gazvesi','Huneyn Gazvesi')],
   sv:[SV('farkli-yonleri-ile-mekkenin-fethi-prof-dr-unal-kilic','48yuJOdl44A','Farklı Yönleri İle Mekke’nin Fethi','Prof. Dr. Ünal Kılıç',IM+'ders-21-prof-dr-unal-kilic.pdf')]},
  veda:{metin:[
-  'Hz. Peygamber Veda Haccı için 26 Zilkade / 23 Şubat’ta Medine’den ayrıldı. 9 Zilhicce / 7 Mart 632’de Arafat vadisinde, sayıları 120.000’i aşan ashâbına Veda Hutbesi’ni okudu; 14 Zilhicce / 12 Mart’ta veda tavafını yaptı.',
+  'Hz. Peygamber (s.a.v.) Veda Haccı için 26 Zilkade / 23 Şubat’ta Medine’den ayrıldı. 9 Zilhicce / 7 Mart 632’de Arafat vadisinde, sayıları 120.000’i aşan ashâbına Veda Hutbesi’ni okudu; 14 Zilhicce / 12 Mart’ta veda tavafını yaptı.',
   'Hutbeye “aynı anne ve babadan türeyen bütün insanlar eşittir” sözüyle başlandı ve genellikle insan hakları üzerinde duruldu. Hutbenin ardından, dinin kemale erdiğini bildiren Mâide 5/3. âyeti indi. Haccı tamamlayan Peygamber Medine’ye döndü.']
   ,dia:[DIA('veda-hacci','Vedâ Haccı'),DIA('veda-hutbesi','Vedâ Hutbesi')],sv:[SV_MEDINE_KRON]},
  hastalik:{metin:[
-  'Veda Haccı’ndan sonra Safer’de Üsâme b. Zeyd, Suriye’ye gidecek orduya kumandan tayin edildi. Hz. Peygamber 27 Safer / 24 Mayıs 632 Pazar günü şiddetli baş ağrısı ve hummaya yakalandı. Hastalığında namazı Ebû Bekir’in kıldırmasını istedi.',
+  'Veda Haccı’ndan sonra Safer’de Üsâme b. Zeyd, Suriye’ye gidecek orduya kumandan tayin edildi. Hz. Peygamber (s.a.v.) 27 Safer / 24 Mayıs 632 Pazar günü şiddetli baş ağrısı ve hummaya yakalandı. Hastalığında namazı Ebû Bekir’in kıldırmasını istedi.',
   'DİA kronolojisine göre 13 Rebîülevvel / 8 Haziran 632 Pazartesi günü vefat etti, ertesi gün defnedildi. Naaşı, Ebû Bekir’in naklettiği bir hadise dayanılarak vefat ettiği yerde kazılan mezara Hz. Ali, Fazl, Kusem ve Üsâme tarafından indirildi.']
   ,dia:[DIA('muhammed','Muhammed (kronoloji)')],sv:[SV_MEDINE_KRON]},
  ebubekir:{metin:[
-  'Ebû Bekir, Fil Vak‘ası’ndan üç yıl kadar sonra Mekke’de doğdu. Hz. Peygamber’in vefatı üzerine, ensârın Sakīfetü Benî Sâide’de halife seçimini görüştüğünü öğrenince Hz. Ömer’le oraya gitti; ensâr ve muhâcirlerden birer emîr seçilmesi görüşüne karşı, birliğin korunması gerektiğini savundu ve halife seçildi.',
+  'Ebû Bekir, Fil Vak‘ası’ndan üç yıl kadar sonra Mekke’de doğdu. Hz. Peygamber’in (s.a.v.) vefatı üzerine, ensârın Sakīfetü Benî Sâide’de halife seçimini görüştüğünü öğrenince Hz. Ömer’le oraya gitti; ensâr ve muhâcirlerden birer emîr seçilmesi görüşüne karşı, birliğin korunması gerektiğini savundu ve halife seçildi.',
   'Hilâfeti sırasında Kur’ân-ı Kerîm’i mushaf haline getirmesi, DİA’nın ifadesiyle İslâmiyet’e en büyük hizmetlerinden biridir; bu konuda Hz. Ömer onu ikna etmişti.']
   ,dia:[DIA('ebu-bekir','Ebû Bekir'),DIA('sakifetu-beni-saide','Sakīfetü Benî Sâide'),DIA('ridde','Ridde'),DIA('mushaf','Mushaf')],
   sv:[SV('hz-ebu-bekir-ra-ve-donemi-prof-dr-mustafa-fayda','UTplGZaJe7E','Hz. Ebû Bekir (ra) ve Dönemi','Prof. Dr. Mustafa Fayda')]},
@@ -520,7 +520,7 @@ const DETAY={
   ,dia:[DIA('osman','Osman'),DIA('mushaf','Mushaf')],
   sv:[SV('hz-osman-ra-ve-donemi-prof-dr-unal-kilic','TE0hcmceAQ8','Hz. Osman (ra) ve Dönemi','Prof. Dr. Ünal Kılıç')]},
  ali:{metin:[
-  'Ali, Ebû Tâlib’in en küçük oğludur. Mekke’de kıtlık olunca Hz. Peygamber, amcasının yükünü hafifletmek için onu himayesine aldı; Ali beş yaşından hicrete kadar onun yanında büyüdü.',
+  'Ali, Ebû Tâlib’in en küçük oğludur. Mekke’de kıtlık olunca Hz. Peygamber (s.a.v.), amcasının yükünü hafifletmek için onu himayesine aldı; Ali beş yaşından hicrete kadar onun yanında büyüdü.',
   'Cemel Vak‘ası, 15 Cemâziyelâhir 36 / 9 Aralık 656’da Basra önlerinde Hureybe mevkiinde yapıldı; Hz. Ali galip geldi, Talha ve Zübeyr de dahil pek çok müslüman öldü. Sıffîn’de (Zilhicce 36 / Haziran 657) Muâviye ile karşılaştılar; mushafların mızrak uçlarına bağlanması üzerine hakem olayı gündeme geldi, buna karşı çıkanlar Haricîler olarak ayrıldı.']
   ,dia:[DIA('ali','Ali'),DIA('cemel-vakasi','Cemel Vak‘ası'),DIA('siffin-savasi','Sıffîn Savaşı'),DIA('kufe','Kûfe')],
   sv:[SV('hz-ali-ra-ve-donemi-prof-dr-unal-kilic','OzzMvpB6LYk','Hz. Ali (ra) ve Dönemi','Prof. Dr. Ünal Kılıç')]}
