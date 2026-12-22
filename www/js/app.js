@@ -187,7 +187,7 @@
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
-  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben' };
+  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben' };
   const TAM_EKRAN = ['ders', 'soru', 'ilk'];
   function altMenu(ad) {
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
@@ -288,7 +288,7 @@
     const L = [], C = (typeof CIZIM !== 'undefined' && CIZIM[id]), G = (typeof GORSEL !== 'undefined' && GORSEL[id]) || [], A = (typeof ATLAS !== 'undefined' && ATLAS[id]) || [];
     if (C && cocuk()) L.push(`<b>${T('Çizim', 'Illustration')}:</b> ${esc(T(C.ad[0], C.ad[1]))}. ${T('Siyer Yolum’un kendi çizimi; sembolik, insan figürü yok.', 'Drawn for Seerah Path; symbolic, no human figures.')}`);
     if (HARITA[id]) L.push(`<b>${T('Harita', 'Map')}:</b> ${T('şematik; kıyı çizgisi Natural Earth verisi (kamu malı), yerler ve yollar yaklaşıktır.', 'schematic; coastline from Natural Earth data (public domain), places and routes are approximate.')}`);
-    G.forEach(g => L.push(`<b>${T('Fotoğraf', 'Photo')}:</b> ${esc(T(g.baslik[0], g.baslik[1]))} · ${esc(g.yazar)}, ${esc(g.lisans)} · <a href="${esc(g.kaynak)}" target="_blank" rel="noopener">Wikimedia Commons</a>`));
+    G.forEach(g => L.push(`<b>${T('Fotoğraf', 'Photo')}:</b> ${esc(T(g.baslik[0], g.baslik[1]))} · ${esc(g.yazar)}, ${esc(g.lisans)} · <a href="${esc(g.kaynak)}" target="_blank" rel="noopener">${/metmuseum\.org/.test(g.kaynak) ? 'The Metropolitan Museum of Art' : 'Wikimedia Commons'}</a>`));
     A.forEach(g => L.push(`<b>${T('Görsel', 'Image')}:</b> ${esc(g.baslik)} · Siyer Atlası, Siyer Vakfı`));
     const e = ders(id), ks = e ? [...new Set(e.x.buyuk.olaylar.map(o => o.k).filter(Boolean))] : [];
     if (ks.length) L.push(`<b>${T('Kaynaklar', 'Sources cited')}:</b> ${esc(ks.join('; '))}`);
@@ -644,6 +644,12 @@
       ${zl.length ? `<p class="soluk" style="margin:0 0 6px">${T('Tekrar edilmesi iyi olabilecek konular: ', 'Topics that may need a review: ')}${esc(zl.join(', '))}</p>` : ''}
       ${hz.length ? `<p class="soluk" style="margin:0">${T('Birlikte okumak isteyebileceğin hüzünlü dersler: ', 'Sad lessons you may want to read together: ')}${esc(hz.join(', '))}</p>` : ''}</section>`;
   }
+  // Gizlilik: tek kaynak gizlilik.html (mağaza ve web için ayrı sayfa olarak da açılır)
+  EKRAN.gizlilik = function () {
+    app.innerHTML = `${ust(T('Gizlilik', 'Privacy'), true)}<main><section class="kart gizlilik" id="giz"><p class="soluk">${T('Yükleniyor…', 'Loading…')}</p></section></main>`;
+    const dil = S.dil;
+    fetch('gizlilik.html').then(r => r.text()).then(h => { const a = new DOMParser().parseFromString(h, 'text/html').querySelector('article[lang="' + dil + '"]'), k = $('#giz'); if (a && k) k.innerHTML = a.innerHTML; }, () => { const k = $('#giz'); if (k) k.textContent = T('Açılamadı; internet gelince tekrar dene.', 'Could not open; try again when online.'); });
+  };
   EKRAN.ben = function () {
     const sifirlaOnay = EKRAN.ben._onay;
     if (cocuk() && !EBV) {
@@ -673,6 +679,7 @@
       <div class="secim" role="group" aria-label="${T('Yazı boyutu', 'Text size')}">${[[100, 'Normal', 'Normal'], [120, 'Büyük', 'Large'], [140, 'Çok büyük', 'Extra large']].map(([v, a, e]) => `<button data-y="${v}" class="${(S.yazi || 100) === v ? 'on' : ''}" style="font-size:${v / 100}rem">${T(a, e)}</button>`).join('')}</div>
       <p class="baslik">${T('Uygulama', 'App')}</p>
       <button class="bolum" id="cevrimdisi"><span class="ikon">${IKON.harita}</span><span class="bad">${T('Fotoğrafları çevrimdışı için indir', 'Download photos for offline use')}<small class="soluk" style="display:block;font-weight:400">${T('Uygulama bir kez açıldıktan sonra yazılar çevrimdışı da çalışır; fotoğraflar açıldıkça saklanır.', 'After the first open the text works offline; photos are stored as you view them.')}</small></span></button>
+      <button class="bolum" data-git="gizlilik"><span class="ikon">${IKON.kitap}</span><span class="bad">${T('Gizlilik', 'Privacy')}<small>${T('Hangi bilgiler nerede saklanır, nasıl silinir', 'What is stored, where, and how to delete it')}</small></span></button>
       <button class="bolum tehlike" id="sifirla"><span class="ikon" style="color:var(--kotu)">${IKON.sil}</span><span class="bad">${T(sifirlaOnay ? 'Emin misin? Tekrar dokun' : 'İlerlemeyi sıfırla', sifirlaOnay ? 'Are you sure? Tap again' : 'Reset progress')}<small>${T(sifirlaOnay ? 'Dersler, yıldızlar, seri ve sınav sonuçları silinir; kaydettiklerin kalır' : 'Dersler, yıldızlar, seri ve sınav sonuçları silinir', sifirlaOnay ? 'Lessons, stars, streak and quiz results will be deleted; saved lessons stay' : 'Lessons, stars, streak and quiz results are deleted')}</small></span></button></div>
       <p class="soluk kucukyazi" style="margin-top:18px">${T('İçerik taslaktır: tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesi ve kronolojisiyle karşılaştırılmıştır; yayın öncesi Diyanet yayınlarıyla da doğrulanmalıdır.', 'The content is a draft: dates were compared with the TDV Encyclopedia of Islam “Muhammed” article and its chronology, and should also be verified against Diyanet publications before release. The English text is a translation of the Turkish content.')}</p>
       <p class="soluk kucukyazi">${T('Siyer Yolum', 'Seerah Path')} ${esc(SURUM_BILGI.SURUM)}</p></main>`;

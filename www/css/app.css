@@ -232,3 +232,7 @@ body[data-mod="cocuk"] .btn.acik { color: #b4530f; }
 #dinle { margin: 12px 0; }
 #hesap-form + .btn { margin-top: 10px; }
 #buyukoku { margin: 0 0 14px; }
+.gizlilik h2 { font-size: 1.05rem; margin: 18px 0 4px; }
+.gizlilik h2:first-child { margin-top: 0; }
+.gizlilik p { margin: 0 0 8px; } .gizlilik a { color: var(--ana); overflow-wrap: anywhere; }
+.bolum + .bolum { margin-top: 10px; }
