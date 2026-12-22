@@ -1,7 +1,15 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.3.3';
+  const SURUM = '0.4.0';
   const LISTE = [
+    { s: '0.4.0', t: '2026-12-22', l: [
+      'Üç yeni ders: Hz. Hamza’nın Müslüman oluşu, Peygamberimizin ahlâkı, Hz. Hasan ve birlik yılı',
+      'Çocuk profilleri: her çocuğun ilerlemesi ayrı',
+      'Günlük hatırlatma bildirimi (Android uygulamasında, "Ben" ekranında)',
+      'Âyetleri dinleme (internet gerekir)',
+      'Kişiler sözlüğü ve zaman çizgisi',
+      'Her derse boyama sayfası; sitede yazdırılabilir özet ve soru kâğıdı',
+    ] },
     { s: '0.3.3', t: '2026-12-22', l: [
       'Beş yeni renk teması: Firuze, Gece mavisi, Lavanta, Gül ve Toprak ("Ben" ekranında)',
       'Çocuk modunda turuncu düğmelerin yazısı daha okunaklı',
