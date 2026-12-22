@@ -1,7 +1,15 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.2.0';
+  const SURUM = '0.3.0';
   const LISTE = [
+    { s: '0.3.0', t: '2026-12-22', l: [
+      'Telefonun geri tuşu artık önceki ekrana döner',
+      'Yeni ana ekran, çocuklar için yıldız, seri ve rozet kutuları',
+      'Çocuk modunda 22 dersin olay kartları düzeltildi',
+      'Tarihler, bazı bilgiler ve salavatlar gözden geçirildi; yeni fotoğraflar',
+      'Gün artık telefonun saatine göre değişir; sıfırlama yıldız ve seriyi de siler',
+      'Koyu temada ve düğmelerde okunurluk düzeltmeleri; giriş kolayca bulunur',
+    ] },
     { s: '0.2.0', t: '2026-11-24', l: [
       'Her derste konuyla ilgili âyet ve “Bugün bize ne diyor?” kutusu',
       '5 yeni ders: Hz. Ömer’in müslüman oluşu, kıble, Suffe ve ezan, Zeyd b. Hârise, Ridde',
