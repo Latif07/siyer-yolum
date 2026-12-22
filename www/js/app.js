@@ -459,7 +459,7 @@
   function yildizYaz(id, puan, toplam) { const n = puan >= toplam ? 3 : puan > toplam / 2 ? 2 : 1; if (n > (S.yildiz[id] || 0)) S.yildiz[id] = n; }
   function bitir(id) {
     if (!S.biten[id]) { if (S.gunluk.tarih !== gunBugun()) S.gunluk = { tarih: gunBugun(), n: 0, devam: 0 }; S.gunluk.n++; S.gecmis[gunBugun()] = (S.gecmis[gunBugun()] || 0) + 1; }
-    S.biten[id] = 1; if (S.okuma && S.okuma.id === id) S.okuma = null; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet();
+    S.biten[id] = 1; if (S.okuma && S.okuma.id === id) S.okuma = null; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet(); if (HATIR.acik) hatirKur(false);
   }
   // çocuk modunda günde 3 dersten sonra nazik mola
   const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= (S.limit || 3) && !S.gunluk.devam;
@@ -593,6 +593,41 @@
   }
   // Android uygulamasında Google, WebView içinden girişe izin vermez; e-posta ile giriş kullanılır
   const yerliMi = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  // ------------------------------------------------------------ günlük hatırlatma (yalnız Android uygulaması)
+  // Önümüzdeki 14 gün için seçilen saatte birer bildirim kurulur; bugün ders bitirildiyse bugünkü atlanır. Ayar telefona aittir, hesaba yazılmaz.
+  const HATIR_K = 'siyer-yolum.hatir', HATIR_ID = Array.from({ length: 14 }, (_, i) => 5200 + i);
+  let HATIR = { acik: false, saat: '20:00' };
+  try { Object.assign(HATIR, JSON.parse(localStorage.getItem(HATIR_K) || '{}')); } catch (e) { }
+  const bildirimE = () => (yerliMi() && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) || null;
+  async function hatirKur(izinIste) {
+    const ln = bildirimE(); if (!ln) return false;
+    try {
+      await ln.cancel({ notifications: HATIR_ID.map(id => ({ id })) });
+      if (!HATIR.acik) return true;
+      let izin = await ln.checkPermissions();
+      if (izin.display !== 'granted' && izinIste) izin = await ln.requestPermissions();
+      if (izin.display !== 'granted') return false;
+      const [sa, dk] = HATIR.saat.split(':').map(Number), sn = siradaki(), l = [];
+      const metin = [T('Bugün siyerden kısa bir ders oku.', 'Read a short seerah lesson today.'), sn ? T('Sıradaki ders: ', 'Next lesson: ') + sn.x.baslik : T('Bir dersi yeniden okumaya ne dersin?', 'How about rereading a lesson?'), T('Birkaç dakikada bir ders: yolculuğa devam edelim.', 'One lesson in a few minutes: let’s continue the journey.')];
+      for (let g = 0; g < 14; g++) {
+        const at = new Date(); at.setDate(at.getDate() + g); at.setHours(sa, dk, 0, 0);
+        if (at.getTime() <= Date.now() + 60000 || (g === 0 && S.gecmis[gunBugun()])) continue;
+        l.push({ id: HATIR_ID[g], title: T('Siyer Yolum', 'Seerah Path'), body: metin[g % metin.length], schedule: { at, allowWhileIdle: true }, isExactNotification: false });
+      }
+      if (l.length) await ln.schedule({ notifications: l });
+      return true;
+    } catch (e) { return false; }
+  }
+  function hatirGrubu() {
+    if (!bildirimE()) return '';
+    return grup('hatir', T('Günlük hatırlatma', 'Daily reminder'), HATIR.acik ? T('Her gün ' + HATIR.saat, 'Every day at ' + HATIR.saat) : T('Kapalı', 'Off'), `<div class="secim" style="grid-template-columns:repeat(2,1fr);margin-top:8px" role="group" aria-label="${T('Hatırlatma', 'Reminder')}"><button data-hat="1" class="${HATIR.acik ? 'on' : ''}">${T('Açık', 'On')}</button><button data-hat="0" class="${HATIR.acik ? '' : 'on'}">${T('Kapalı', 'Off')}</button></div>
+      <label class="baslik" for="hat-saat" style="display:block">${T('Saat', 'Time')}</label><input id="hat-saat" class="alan" type="time" value="${esc(HATIR.saat)}"><p class="soluk kucukyazi">${T('O gün ders bitirdiysen bildirim gelmez. Uygulama 14 gün hiç açılmazsa hatırlatma durur.', 'No notification on days you finish a lesson. Reminders stop if the app is not opened for 14 days.')}</p>`);
+  }
+  function hatirBagla() {
+    const yaz = async izin => { try { localStorage.setItem(HATIR_K, JSON.stringify(HATIR)); } catch (e) { } const ok = await hatirKur(izin); if (!ok && HATIR.acik) { HATIR.acik = false; try { localStorage.setItem(HATIR_K, JSON.stringify(HATIR)); } catch (e) { } toast(T('Bildirim izni verilmedi. Telefonun ayarlarından açabilirsin.', 'Notifications are not allowed. You can enable them in your phone’s settings.')); } ciz(); };
+    app.querySelectorAll('[data-hat]').forEach(b => b.onclick = () => { HATIR.acik = b.dataset.hat === '1'; yaz(true); });
+    const s = $('#hat-saat'); if (s) s.onchange = () => { if (/^\d\d:\d\d$/.test(s.value)) { HATIR.saat = s.value; yaz(false); } };
+  }
   function hesapKarti() {
     const u = HESAP.u, hata = EKRAN.ben._hata ? `<p class="soluk" role="alert" style="color:var(--kotu)">${esc(EKRAN.ben._hata)}</p>` : '';
     if (u) return `<section class="kart"><h2>${T('Hesabın', 'Your account')}</h2><p class="soluk" style="margin:0 0 10px">${esc(u.email || '')}<br><small>${HESAP.durum === 'hata' ? T('Eşitlenemedi; internet gelince tekrar denenir.', 'Could not sync; will retry when online.') : T('İlerlemen hesabına kaydediliyor ✓', 'Your progress is saved to your account ✓')}</small></p><button class="btn ikincil" id="cikis">${T('Çıkış yap', 'Sign out')}</button><button class="btn ikincil" id="veri-sil" style="color:var(--kotu);border-color:var(--kotu)">${T(EKRAN.ben._silOnay ? 'Emin misin? Tekrar dokun' : 'Hesabımdaki Siyer Yolum verilerini sil', EKRAN.ben._silOnay ? 'Are you sure? Tap again' : 'Delete my Seerah Path data from my account')}</button><p class="soluk kucukyazi">${T('Buluttaki kayıt silinir ve çıkış yapılır; bu telefondaki ilerleme kalır. Hesabın Kur’an Yolum ile ortak olduğu için hesap silinmez.', 'The cloud record is deleted and you are signed out; progress on this phone stays. The account itself is shared with Kur’an Yolum, so it is not deleted.')}</p></section>`;
@@ -706,6 +741,7 @@
       <p class="baslik">${T('Çocuk modunda günde kaç ders?', 'Lessons per day in kids mode')}</p>
       <div class="secim" style="grid-template-columns:repeat(4,1fr)" role="group" aria-label="${T('Günlük ders sınırı', 'Daily lesson limit')}">${[1, 2, 3, 5].map(v => `<button data-lim="${v}" class="${(S.limit || 3) === v ? 'on' : ''}">${v}</button>`).join('')}</div>
 `)}
+      ${hatirGrubu()}
       ${grup('rozet', T('Rozetlerim', 'My badges'), RZ.filter(z => z.ok).length + ' / ' + RZ.length, rozetKarti())}
       ${grup('hafta', T('Bu hafta', 'This week'), T('Haftalık özet ve zorlanılan dersler', 'Weekly summary and difficult lessons'), haftaKarti())}
       ${grup('uygulama', T('Uygulama', 'App'), T('Gizlilik, sıfırlama', 'Privacy, reset'), `      ${yerliMi() ? '' : `<button class="bolum" id="cevrimdisi"><span class="ikon">${IKON.harita}</span><span class="bad">${T('Fotoğrafları çevrimdışı için indir', 'Download photos for offline use')}<small class="soluk" style="display:block;font-weight:400">${T('Uygulama bir kez açıldıktan sonra yazılar çevrimdışı da çalışır; fotoğraflar açıldıkça saklanır.', 'After the first open the text works offline; photos are stored as you view them.')}</small></span></button>`}
@@ -718,7 +754,7 @@
     app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
-    renkBagla();
+    renkBagla(); hatirBagla();
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tema = b.dataset.t; kaydet(); ciz(); });
     app.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { S.yazi = +b.dataset.y; kaydet(); ciz(); });
     app.querySelectorAll('[data-hed]').forEach(b => b.onclick = () => { S.hedef = +b.dataset.hed; kaydet(); ciz(); });
@@ -733,5 +769,5 @@
   };
 
   window.SY = { EKRAN, git, sekme, geri, S, get TUM() { return TUM; }, ciz, dilAyarla, durum: () => yigin.slice() };
-  temaUygula(); ciz(); hesapBaslat();
+  temaUygula(); ciz(); hesapBaslat(); if (HATIR.acik) hatirKur(false);
 })();

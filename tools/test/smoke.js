@@ -92,6 +92,18 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
     return h;
   });
   hatalar.push(...sinir);
+  // Günlük hatırlatma: sahte eklentiyle 14 gün kurulur, bugün çalışıldıysa bugünkü atlanır, kapatınca silinir
+  hatalar.push(...await sayfa.evaluate(async () => {
+    const h = [], eski = window.Capacitor, S = window.SY.S; let kurulu = [];
+    window.Capacitor = { isNativePlatform: () => true, Plugins: { LocalNotifications: { cancel: async o => { kurulu = kurulu.filter(k => !o.notifications.some(n => n.id === k.id)); }, checkPermissions: async () => ({ display: 'prompt' }), requestPermissions: async () => ({ display: 'granted' }), schedule: async o => { kurulu.push(...o.notifications); } } } };
+    const bekle = () => new Promise(r => setTimeout(r, 60)), bas = v => document.querySelector(`[data-hat="${v}"]`).click();
+    S.mod = 'buyuk'; S.gecmis = {}; window.SY.sekme('ben'); const s = document.querySelector('#hat-saat'); s.value = '23:58'; s.onchange(); await bekle();
+    bas(1); await bekle(); if (kurulu.length < 13) h.push('hatırlatma kurulmadı: ' + kurulu.length);
+    const g = new Date(), bugun = [g.getFullYear(), String(g.getMonth() + 1).padStart(2, '0'), String(g.getDate()).padStart(2, '0')].join('-');
+    S.gecmis = { [bugun]: 1 }; bas(1); await bekle(); if (kurulu.length !== 13 || kurulu.some(k => k.schedule.at.toDateString() === g.toDateString())) h.push('bugün çalışıldığı hâlde bugün hatırlatıyor');
+    bas(0); await bekle(); if (kurulu.length) h.push('kapatınca hatırlatma silinmedi');
+    window.Capacitor = eski; S.gecmis = {}; return h;
+  }));
   // Renk temaları: her renk × açık/koyu × mod için ana renk değişir ve yazılar okunur (karşıtlık en az 4,5)
   hatalar.push(...await sayfa.evaluate(() => {
     const S = window.SY.S, h = [], px = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
