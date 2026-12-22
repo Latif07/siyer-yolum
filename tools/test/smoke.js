@@ -62,6 +62,10 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   if (eksik.dusun.length) hatalar.push('DUSUN yok: ' + eksik.dusun.join(','));
   if (eksik.ayet.length) hatalar.push('AYET geçersiz ders: ' + eksik.ayet.join(','));
   if (eksik.hassas.length) hatalar.push('HASSAS geçersiz ders: ' + eksik.hassas.join(','));
+  // Geri tuşu: ders -> Yol -> ana ekran, programdan çıkmaz
+  await sayfa.evaluate(() => { window.SY.S.mod = 'buyuk'; window.SY.sekme('yol'); window.SY.git('ders', 'fil'); });
+  const ust = () => sayfa.evaluate(() => window.SY.durum().map(x => x[0]).join('>'));
+  for (const beklenen of ['yol', 'ana']) { await sayfa.evaluate(() => history.back()); await sayfa.waitForTimeout(150); const u = await ust(); if (u !== beklenen) hatalar.push(`geri tuşu: ${beklenen} beklendi, ${u} geldi`); }
   // Çocuk olay kartları: her olayda emoji, başlık ve metin ayrı ayrı olmalı
   const bozuk = await sayfa.evaluate(() => window.SY.TUM.filter(e => e.x.cocuk.olaylar.some(o => !o.b || !o.m || !/\p{Extended_Pictographic}/u.test(o.e || ''))).map(e => e.x.id));
   if (bozuk.length) hatalar.push('çocuk olay kartı eksik: ' + bozuk.join(','));

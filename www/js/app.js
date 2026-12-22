@@ -147,7 +147,17 @@
     app.querySelectorAll('[data-geri]').forEach(b => b.onclick = geri);
     app.querySelectorAll('[data-git]').forEach(b => { if (!b.onclick) b.onclick = () => git(b.dataset.git); });
     altMenu(yigin[yigin.length - 1][0]);
+    geriNobet();
   }
+  // Telefonun geri tuşu: içerideyken tarayıcı geçmişinde tek bir nöbetçi kayıt durur; geri basılınca önceki ekrana dönülür
+  const kokMu = () => yigin.length === 1 && ['ana', 'ilk'].includes(yigin[0][0]);
+  function geriNobet() { try { if (!kokMu() && !(history.state && history.state.sy)) history.pushState({ sy: 1 }, ''); } catch (e) { } }
+  window.addEventListener('popstate', () => {
+    if (history.state && history.state.sy) return;
+    if (kokMu()) history.back(); // ana ekranda: programdan çık
+    else if (yigin.length > 1) geri();
+    else sekme('ana');
+  });
   function toast(m) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
   const ust = (baslik, geriVar, sag) => `<header class="ust">${geriVar ? `<button class="geri" data-geri aria-label="${T('Geri', 'Back')}">${IKON.geri}</button>` : `<span class="logo">${IKON.ay}</span>`}<h1>${esc(baslik)}</h1>${sag || ''}</header>`;
