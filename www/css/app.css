@@ -225,3 +225,10 @@ body[data-mod="cocuk"] .bugun .btn { background: #2f6b4f; color: #fff; min-heigh
 .sayac .kutu { background: var(--kart); border: 2px solid var(--cizgi); border-radius: 20px; padding: 10px 6px; text-align: center; min-width: 0; }
 .sayac .kutu b { display: block; font-size: 1.35rem; line-height: 1.2; }
 .sayac .kutu span { display: block; font-size: .75rem; color: var(--soluk); overflow-wrap: anywhere; }
+/* Beyaz düğme her temada koyu yazılı kalır (koyu temada açık yeşil/turuncu yazı okunmuyordu) */
+.btn.acik { color: #0f5a47; }
+body[data-mod="cocuk"] .btn.acik { color: #b4530f; }
+/* Bitişik öğeler arasında boşluk */
+#dinle { margin: 12px 0; }
+#hesap-form + .btn { margin-top: 10px; }
+#buyukoku { margin: 0 0 14px; }
