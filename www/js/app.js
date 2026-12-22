@@ -160,6 +160,9 @@
     else if (yigin.length > 1) geri();
     else sekme('ana');
   });
+  // Android uygulaması: ana ekranda geri tuşu uygulamayı arka plana alır
+  const AppE = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (AppE && AppE.addListener) AppE.addListener('backButton', () => { if (kokMu()) AppE.minimizeApp(); else history.back(); });
   function toast(m) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
   const ust = (baslik, geriVar, sag) => `<header class="ust">${geriVar ? `<button class="geri" data-geri aria-label="${T('Geri', 'Back')}">${IKON.geri}</button>` : `<span class="logo">${IKON.ay}</span>`}<h1>${esc(baslik)}</h1>${sag || ''}</header>`;
