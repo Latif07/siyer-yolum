@@ -59,8 +59,10 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   for (let k = 0; k < 2; k++) { await sayfa.click('.sik >> nth=0'); await sayfa.click('.btn'); }
   if (!(await sayfa.$('#sonraki'))) hatalar.push('sorulardan sonra "Sonraki ders" yok');
   // Veri bütünlüğü: her derste "Bugün bize ne diyor?" var, âyet kimlikleri geçerli
-  const eksik = await sayfa.evaluate(() => { const id = window.SY.TUM.map(e => e.x.id); return { dusun: id.filter(i => !DUSUN[i]), ayet: Object.keys(AYET).filter(i => !id.includes(i)), hassas: HASSAS.filter(i => !id.includes(i)) }; });
+  const eksik = await sayfa.evaluate(() => { const id = window.SY.TUM.map(e => e.x.id); return { dusun: id.filter(i => !DUSUN[i]), cizim: id.filter(i => !CIZIM[i]), ayetsiz: id.filter(i => !AYET[i]), ayet: Object.keys(AYET).filter(i => !id.includes(i)), hassas: HASSAS.filter(i => !id.includes(i)) }; });
   if (eksik.dusun.length) hatalar.push('DUSUN yok: ' + eksik.dusun.join(','));
+  if (eksik.cizim.length) hatalar.push('çocuk çizimi yok: ' + eksik.cizim.join(','));
+  if (eksik.ayetsiz.length) hatalar.push('âyet yok: ' + eksik.ayetsiz.join(','));
   if (eksik.ayet.length) hatalar.push('AYET geçersiz ders: ' + eksik.ayet.join(','));
   if (eksik.hassas.length) hatalar.push('HASSAS geçersiz ders: ' + eksik.hassas.join(','));
   // Geri tuşu: ders -> Yol -> ana ekran, programdan çıkmaz

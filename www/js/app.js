@@ -303,9 +303,11 @@
     return `<details class="kaynaklar"><summary><b>${T('Kaynaklar', 'Sources')}</b></summary>${liste}</details>`;
   }
   // Konuyla ilgili âyet (iniş sebebi iddiası değil): Arapça + Diyanet meali / Saheeh International
+  // Diyanet meâli bazı âyetleri birlikte çevirir: aynı metin bir kez yazılır; açık kalan tırnak kapatılır
+  const meal = l => { const m = l.filter((t, i) => t !== l[i - 1]).join('. ').replace(/([?!.,;:])\. /g, '$1 '); return m + ((m.match(/"/g) || []).length % 2 ? '"' : '') + '.'; };
   function ayetKarti(id) {
     const a = typeof AYET !== 'undefined' && AYET[id]; if (!a) return '';
-    const ic = `<p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc((S.dil === 'en' ? a.en : a.tr).join(' '))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small>`;
+    const ic = `<p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc(meal(S.dil === 'en' ? a.en : a.tr))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small>`;
     // çocuk modunda ekran kısa kalsın: âyet katlanır
     return cocuk() ? `<details class="ayet" id="s-ayet"><summary><b>${T('Konuyla ilgili âyet', 'A related verse')}</b></summary>${ic}</details>` : `<section class="ayet" id="s-ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3>${ic}</section>`;
   }
