@@ -8,7 +8,7 @@
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
   const ANAHTAR = 'siyer-yolum.v1';
-  const S = { mod: 'buyuk', tema: 'oto', yazi: 100, limit: 3, hedef: 1, favori: {}, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', renk: 'zumrut', yazi: 100, limit: 3, hedef: 1, favori: {}, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -19,8 +19,8 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
-  const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
+  const EŞ = ['mod', 'tema', 'renk', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
+  const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], renk: ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -74,6 +74,8 @@
   const cocuk = () => S.mod === 'cocuk';
   function temaUygula() {
     const k = document.documentElement; if (S.tema === 'oto') k.removeAttribute('data-tema'); else k.dataset.tema = S.tema;
+    // Renk teması: varsayılan yetişkinde zümrüt, çocukta turuncudur; diğerleri app.css'teki [data-renk] paletleri
+    if (!AYAR.renk.includes(S.renk) || S.renk === 'zumrut') k.removeAttribute('data-renk'); else k.dataset.renk = S.renk;
     document.body.dataset.mod = S.mod; k.lang = S.dil; k.style.fontSize = (S.yazi || 100) + '%';
   }
 
@@ -667,10 +669,16 @@
   // "Ben" ekranında katlanan bölümler: kapalı başlar, açılan bölüm ekran yenilenince açık kalır
   const GRUP_ACIK = {};
   const grup = (id, ad, alt, ic) => `<details class="detay grup" data-grup="${id}" ${GRUP_ACIK[id] ? 'open' : ''}><summary><span>${ad}<small>${alt}</small></span></summary>${ic}</details>`;
+  function renkSecimi() {
+    const ad = { zumrut: cocuk() ? T('Turuncu', 'Orange') : T('Zümrüt', 'Emerald'), firuze: T('Firuze', 'Turquoise'), mavi: T('Gece mavisi', 'Night blue'), lavanta: T('Lavanta', 'Lavender'), gul: T('Gül', 'Rose'), toprak: T('Toprak', 'Earth') };
+    return `<div class="secim renkler" role="group" aria-label="${T('Renk', 'Colour')}">${AYAR.renk.map(k => `<button data-r="${k}" class="${S.renk === k ? 'on' : ''}" aria-pressed="${S.renk === k}"><i class="nokta" data-n="${k}" aria-hidden="true"></i>${ad[k]}</button>`).join('')}</div>`;
+  }
+  const renkBagla = () => app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const k = b.dataset.r; S.renk = k; kaydet(); ciz(); const y = app.querySelector(`[data-r="${k}"]`); if (y) y.focus({ preventScroll: true }); });
   EKRAN.ben = function () {
     const sifirlaOnay = EKRAN.ben._onay;
     if (cocuk() && !EBV) {
-      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}${favoriKarti()}${rozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
+      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}${favoriKarti()}<section class="kart"><h2>${T('Rengini seç', 'Pick your colour')}</h2>${renkSecimi()}</section>${rozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
+      renkBagla();
       $('#ebv').onclick = () => git('kapi', () => { EBV = true; ciz(); });
       app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
       return;
@@ -688,6 +696,8 @@
       ${grup('gorunum', T('Mod ve tema', 'Mode and theme'), T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode'), `      <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
       <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Mod', 'Mode')}"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Yetişkin', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
       <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili; Yetişkin modunda ayrıntılı ve kaynaklıdır (yazıyı büyütmek için yukarıdaki “Yazı boyutu”nu kullan).', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>
+      <p class="baslik">${T('Renk', 'Colour')}</p>
+      ${renkSecimi()}
       <p class="baslik">${T('Tema', 'Theme')}</p>
       <div class="secim" role="group" aria-label="${T('Tema', 'Theme')}"><button data-t="oto" class="${S.tema === 'oto' ? 'on' : ''}">${T('Otomatik', 'Auto')}</button><button data-t="acik" class="${S.tema === 'acik' ? 'on' : ''}">${T('Açık', 'Light')}</button><button data-t="koyu" class="${S.tema === 'koyu' ? 'on' : ''}">${T('Koyu', 'Dark')}</button></div>
 `)}
@@ -708,6 +718,7 @@
     app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
+    renkBagla();
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tema = b.dataset.t; kaydet(); ciz(); });
     app.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { S.yazi = +b.dataset.y; kaydet(); ciz(); });
     app.querySelectorAll('[data-hed]').forEach(b => b.onclick = () => { S.hedef = +b.dataset.hed; kaydet(); ciz(); });

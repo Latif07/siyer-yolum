@@ -21,12 +21,12 @@
   --deniz: #1d3340; --kara: #2b2a23; --kiyi: #4a4638;
 }
 /* Çocuk modu: sıcak turuncu, daha yuvarlak ve büyük */
-body[data-mod="cocuk"] { --bg: #fff6e0; --kart: #ffffff; --cizgi: #ffdca0; --ana: #b4530f; --ana2: #bf5d10; --ust-bg: #b4530f; --altin-acik: #ffe9b8;
+body[data-mod="cocuk"] { --bg: #fff6e0; --kart: #ffffff; --cizgi: #ffdca0; --ana: #b4530f; --ana2: #b8580d; --ust-bg: #b4530f; --altin-acik: #ffe9b8;
   --deniz: #bfe6f5; --kara: #ffe9b8; --kiyi: #f0c56a; --r: 24px; font-size: 1.12rem; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tema="acik"]) body[data-mod="cocuk"] { --bg: #2a1f12; --kart: #3a2b18; --cizgi: #5a4426; --ana: #f0a050; --on-ana: #1f1203; --ust-bg: #8a4a12; --deniz: #1d3340; --kara: #4a3a1a; --kiyi: #6a5428; }
+  :root:not([data-tema="acik"]) body[data-mod="cocuk"] { --bg: #2a1f12; --kart: #3a2b18; --cizgi: #5a4426; --ana: #f0a050; --ana2: #f5b56e; --on-ana: #1f1203; --ust-bg: #8a4a12; --deniz: #1d3340; --kara: #4a3a1a; --kiyi: #6a5428; }
 }
-:root[data-tema="koyu"] body[data-mod="cocuk"] { --bg: #2a1f12; --kart: #3a2b18; --cizgi: #5a4426; --ana: #f0a050; --on-ana: #1f1203; --ust-bg: #8a4a12; --deniz: #1d3340; --kara: #4a3a1a; --kiyi: #6a5428; }
+:root[data-tema="koyu"] body[data-mod="cocuk"] { --bg: #2a1f12; --kart: #3a2b18; --cizgi: #5a4426; --ana: #f0a050; --ana2: #f5b56e; --on-ana: #1f1203; --ust-bg: #8a4a12; --deniz: #1d3340; --kara: #4a3a1a; --kiyi: #6a5428; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: none; } html, body { margin: 0; color: var(--metin); } body { background: var(--bg); min-height: 100vh; }
@@ -240,3 +240,21 @@ body[data-mod="cocuk"] .btn.acik { color: #b4530f; }
 .grup > summary::after { content: '▸'; color: var(--soluk); } .grup[open] > summary::after { content: '▾'; }
 .grup > summary small { display: block; color: var(--soluk); font-weight: 400; }
 .grup .kart { border: 0; box-shadow: none; padding: 8px 0 0; margin: 0; } .grup .kart > h2 { display: none; }
+/* Renk temaları: her palet açık (a) ve koyu (k) değerlerini verir; aşağıdaki kurallar bunları modla ve temayla eşler */
+:root[data-renk="firuze"] { --a-ana: #0b6170; --a-ana2: #12788a; --a-bg: #eef4f4; --a-cizgi: #d5e3e4; --k-ana: #45b8c9; --k-ana2: #6fd0de; --k-ust: #0d3f4a; --k-bg: #0f1618; --k-kart: #172124; --k-cizgi: #29363a; }
+:root[data-renk="mavi"] { --a-ana: #27468a; --a-ana2: #3559a8; --a-bg: #f0f2f8; --a-cizgi: #dadfec; --k-ana: #8fb0f0; --k-ana2: #a9c3f7; --k-ust: #1d3263; --k-bg: #10131c; --k-kart: #191e2b; --k-cizgi: #2c3446; }
+:root[data-renk="lavanta"] { --a-ana: #5f3f93; --a-ana2: #7451ad; --a-bg: #f4f1f8; --a-cizgi: #e1d9ec; --k-ana: #bfa0f0; --k-ana2: #cfb8f5; --k-ust: #3c2864; --k-bg: #141119; --k-kart: #1e1926; --k-cizgi: #332b40; }
+:root[data-renk="gul"] { --a-ana: #96294f; --a-ana2: #b03a63; --a-bg: #f9f0f1; --a-cizgi: #ecd9dd; --k-ana: #f092b0; --k-ana2: #f5adc4; --k-ust: #5e1c35; --k-bg: #181113; --k-kart: #241a1d; --k-cizgi: #3c2b30; }
+:root[data-renk="toprak"] { --a-ana: #7a4a22; --a-ana2: #8f5a2c; --a-bg: #f7f0e4; --a-cizgi: #e8dac3; --k-ana: #dba56c; --k-ana2: #e6ba8a; --k-ust: #4d3018; --k-bg: #17130e; --k-kart: #221c15; --k-cizgi: #3a3024; }
+:root[data-renk][data-renk][data-renk] body[data-mod] { --bg: var(--a-bg); --cizgi: var(--a-cizgi); --ana: var(--a-ana); --ana2: var(--a-ana2); --ust-bg: var(--a-ana); }
+:root[data-renk][data-renk][data-renk][data-tema="koyu"] body[data-mod] { --bg: var(--k-bg); --kart: var(--k-kart); --cizgi: var(--k-cizgi); --ana: var(--k-ana); --ana2: var(--k-ana2); --ust-bg: var(--k-ust); --on-ana: #14110f; }
+@media (prefers-color-scheme: dark) { :root[data-renk][data-renk][data-renk]:not([data-tema="acik"]) body[data-mod] { --bg: var(--k-bg); --kart: var(--k-kart); --cizgi: var(--k-cizgi); --ana: var(--k-ana); --ana2: var(--k-ana2); --ust-bg: var(--k-ust); --on-ana: #14110f; } }
+:root[data-renk] body[data-mod] .btn.acik { color: var(--a-ana); }
+.renkler button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.nokta { width: 26px; height: 26px; border-radius: 50%; background: #0f5a47; border: 2px solid var(--kart); box-shadow: 0 0 0 1px var(--cizgi); }
+body[data-mod="cocuk"] .nokta { background: #d9731a; }
+body[data-mod] .nokta[data-n="firuze"] { background: #12788a; }
+body[data-mod] .nokta[data-n="mavi"] { background: #3559a8; }
+body[data-mod] .nokta[data-n="lavanta"] { background: #7451ad; }
+body[data-mod] .nokta[data-n="gul"] { background: #b03a63; }
+body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
