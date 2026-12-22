@@ -14,24 +14,39 @@
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
   window.DIL = S.dil;
   const T = (tr, en) => (S.dil === 'en' ? en : tr);
-  const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { } bulutaYaz(); };
+  const kaydetYerel = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { } };
+  const kaydet = () => { kaydetYerel(); bulutaYaz(); };
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk'];
+  const EŞ = ['mod', 'tema', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
+  const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
+    // Ayarlar yalnız bu cihazda yeni giriş yapılınca hesaptan gelir (sonra her cihaz kendi ayarını korur)
+    if (HESAP.yeni) Object.entries(AYAR).forEach(([k, izin]) => { if (izin.includes(u[k])) S[k] = u[k]; });
+    HESAP.yeni = false; window.DIL = S.dil;
+    // Kaydedilen dersler: son yapılan işlem (kaydet/kaldır) geçerlidir
+    const fs = S.favSil = S.favSil || {}, us = u.favSil || {};
+    new Set([...Object.keys(S.favori), ...Object.keys(u.favori || {}), ...Object.keys(us)]).forEach(k => {
+      const ek = Math.max(S.favori[k] || 0, (u.favori || {})[k] || 0), sil = Math.max(fs[k] || 0, us[k] || 0);
+      if (sil) fs[k] = sil; if (ek > sil) S.favori[k] = ek; else delete S.favori[k];
+    });
+    // Sıfırlama: daha yeni sıfırlayan taraf kazanır, eski ilerleme geri gelmez
+    const ys = S.sifirT || 0, uzs = u.sifirT || 0;
+    if (ys > uzs) return;
+    if (uzs > ys) { ilerlemeSil(); S.sifirT = uzs; }
     Object.assign(S.biten, u.biten || {}, S.biten);
     Object.entries(u.sinav || {}).forEach(([k, v]) => { S.sinav[k] = Math.max(S.sinav[k] || 0, v); });
     if (u.seri && (u.seri.son || '') > (S.seri.son || '')) S.seri = u.seri;
     Object.entries(u.tekrar || {}).forEach(([k, r]) => { const y = S.tekrar[k]; if (!y || r.due > y.due) S.tekrar[k] = r; });
     Object.entries(u.yildiz || {}).forEach(([k, v]) => { S.yildiz[k] = Math.max(S.yildiz[k] || 0, v); });
     S.enSeri = Math.max(S.enSeri || 0, u.enSeri || 0);
-    Object.assign(S.favori, u.favori || {}, S.favori);
     Object.entries(u.gecmis || {}).forEach(([k, v]) => { S.gecmis[k] = Math.max(S.gecmis[k] || 0, v); });
     if (u.gunluk && u.gunluk.tarih === gunBugun() && S.gunluk.tarih !== gunBugun()) S.gunluk = u.gunluk;
   }
+  function ilerlemeSil() { S.biten = {}; S.sinav = {}; S.yildiz = {}; S.tekrar = {}; S.gecmis = {}; S.enSeri = 0; S.okuma = null; S.gunluk = { tarih: '', n: 0, devam: 0 }; S.seri = { gun: 0, son: '' }; }
   function bulutYukle(cb) {
     if (window.Bulut) return cb(window.Bulut);
     window.addEventListener('bulut-hazir', () => cb(window.Bulut), { once: true });
@@ -45,12 +60,13 @@
   function hesapBaslat() {
     let girisli = false; try { girisli = localStorage.getItem(ANAHTAR + '.bulut') === '1'; } catch (e) { }
     if (!girisli) return;
-    bulutYukle(B => B.dinle(u => {
+    if (HESAP.birak) HESAP.birak();
+    bulutYukle(B => { HESAP.birak = B.dinle(u => {
       const ilk = !HESAP.u && u; HESAP.u = u;
       try { localStorage.setItem(ANAHTAR + '.bulut', u ? '1' : '0'); } catch (e) { }
       if (ilk) B.indir().then(v => { birlestir(v); try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { } yerel(); return B.yukle(paket()); }).then(() => { HESAP.durum = 'tamam'; ciz(); }, () => { HESAP.durum = 'hata'; ciz(); });
       else ciz();
-    }));
+    }); });
   }
   const gecti = id => !!S.biten[id];
   // İngilizcede Türkçe kalan dönem/etiket adları
@@ -102,7 +118,7 @@
       OKUMA_T = setTimeout(() => {
         const top = yigin[yigin.length - 1]; if (!top || top[0] !== 'ders' || top[1][0] !== id) return;
         const yuk = document.documentElement.scrollHeight - window.innerHeight; if (yuk < 400) return;
-        const p = Math.min(1, window.scrollY / yuk); S.okuma = p > .03 ? { id, p: +p.toFixed(2) } : null; kaydet();
+        const p = Math.min(1, window.scrollY / yuk); S.okuma = p > .03 ? { id, p: +p.toFixed(2) } : null; kaydetYerel();
       }, 500);
     };
     const o = S.okuma && S.okuma.id === id ? S.okuma.p : 0;
@@ -412,7 +428,7 @@
       u.onend = u.onerror = () => { dn.setAttribute('aria-pressed', 'false'); dn.querySelector('span').textContent = T('Dinle', 'Listen'); };
       dn.setAttribute('aria-pressed', 'true'); dn.querySelector('span').textContent = T('Durdur', 'Stop'); ss.speak(u);
     };
-    $('#fav').onclick = () => { if (S.favori[id]) delete S.favori[id]; else S.favori[id] = 1; kaydet(); ciz(); };
+    $('#fav').onclick = () => { if (S.favori[id]) { delete S.favori[id]; (S.favSil = S.favSil || {})[id] = Date.now(); } else S.favori[id] = Date.now(); kaydet(); ciz(); };
     const bo = $('#buyukoku'); if (bo) bo.onclick = () => git('kapi', () => { DET_ACIK[id] = 1; ciz(); });
     app.querySelectorAll('[data-git-s]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.gitS); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); } });
     $('#soru').onclick = () => { Q = { S: karistir(x.sorular), anahtar: id, ileri: sn, baslik: '', renk: d.renk, k: 0, puan: 0 }; git('soru'); };
@@ -559,26 +575,35 @@
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length;
     return `<section class="kart"><h2>${S.seri.gun ? T(S.seri.gun + ' günlük seri', S.seri.gun + '-day streak') : T('İlerlemen', 'Your progress')}</h2><p class="soluk" style="margin:0 0 8px"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}</p><div class="ilerle" style="margin:0"><i style="width:${bitti / tum * 100}%"></i></div></section>`;
   }
+  // Android uygulamasında Google, WebView içinden girişe izin vermez; e-posta ile giriş kullanılır
+  const yerliMi = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   function hesapKarti() {
     const u = HESAP.u, hata = EKRAN.ben._hata ? `<p class="soluk" role="alert" style="color:var(--kotu)">${esc(EKRAN.ben._hata)}</p>` : '';
-    if (u) return `<section class="kart"><h2>${T('Hesabın', 'Your account')}</h2><p class="soluk" style="margin:0 0 10px">${esc(u.email || '')}<br><small>${HESAP.durum === 'hata' ? T('Eşitlenemedi; internet gelince tekrar denenir.', 'Could not sync; will retry when online.') : T('İlerlemen hesabına kaydediliyor ✓', 'Your progress is saved to your account ✓')}</small></p><button class="btn ikincil" id="cikis">${T('Çıkış yap', 'Sign out')}</button></section>`;
+    if (u) return `<section class="kart"><h2>${T('Hesabın', 'Your account')}</h2><p class="soluk" style="margin:0 0 10px">${esc(u.email || '')}<br><small>${HESAP.durum === 'hata' ? T('Eşitlenemedi; internet gelince tekrar denenir.', 'Could not sync; will retry when online.') : T('İlerlemen hesabına kaydediliyor ✓', 'Your progress is saved to your account ✓')}</small></p><button class="btn ikincil" id="cikis">${T('Çıkış yap', 'Sign out')}</button><button class="btn ikincil" id="veri-sil" style="color:var(--kotu);border-color:var(--kotu)">${T(EKRAN.ben._silOnay ? 'Emin misin? Tekrar dokun' : 'Hesabımdaki Siyer Yolum verilerini sil', EKRAN.ben._silOnay ? 'Are you sure? Tap again' : 'Delete my Seerah Path data from my account')}</button><p class="soluk kucukyazi">${T('Buluttaki kayıt silinir ve çıkış yapılır; bu telefondaki ilerleme kalır. Hesabın Kur’an Yolum ile ortak olduğu için hesap silinmez.', 'The cloud record is deleted and you are signed out; progress on this phone stays. The account itself is shared with Kur’an Yolum, so it is not deleted.')}</p></section>`;
     return `<details class="kart" id="hesap-kart" open><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b>${T('Hesabını bağla', 'Connect your account')}</b>&nbsp;<span class="soluk">· ${T('ilerlemen kaybolmasın', 'keep your progress safe')}</span></summary><p class="soluk" style="margin:8px 0 10px">${T('İlerlemen kaybolmasın; Kur’an Yolum hesabınla giriş yap.', 'Keep your progress safe; sign in with your Kur’an Yolum account.')}</p>
       <form id="hesap-form"><input id="eposta" type="email" autocomplete="email" placeholder="${T('E-posta', 'Email')}" required style="width:100%;padding:12px;margin:0 0 8px;border:2px solid var(--cizgi);border-radius:var(--r);font:inherit;background:var(--kart);color:inherit;box-sizing:border-box">
       <input id="sifre" type="password" autocomplete="current-password" placeholder="${T('Şifre', 'Password')}" required minlength="6" style="width:100%;padding:12px;margin:0 0 8px;border:2px solid var(--cizgi);border-radius:var(--r);font:inherit;background:var(--kart);color:inherit;box-sizing:border-box">${hata}
       <button class="btn" type="submit" id="giris">${T('Giriş yap', 'Sign in')}</button></form>
       <button class="btn ikincil" id="kayit">${T('Hesap oluştur', 'Create account')}</button>
-      <button class="btn ikincil" id="google">${T('Google ile devam et', 'Continue with Google')}</button>
+      ${yerliMi() ? '' : `<button class="btn ikincil" id="google">${T('Google ile devam et', 'Continue with Google')}</button>`}
       <p style="text-align:center;margin:8px 0 0"><a href="#" id="unuttum" class="lnk">${T('Şifremi unuttum', 'Forgot password')}</a></p></details>`;
   }
   function hesapBagla() {
     const c = $('#cikis'); if (c) c.onclick = () => window.Bulut.cikis().then(() => { HESAP.u = null; try { localStorage.setItem(ANAHTAR + '.bulut', '0'); } catch (e) { } ciz(); });
+    const vs = $('#veri-sil'); if (vs) vs.onclick = async () => {
+      if (!EKRAN.ben._silOnay) { EKRAN.ben._silOnay = 1; return ciz(); }
+      EKRAN.ben._silOnay = 0; clearTimeout(HESAP.yazTimer);
+      try { await window.Bulut.sil(); HESAP.u = null; await window.Bulut.cikis(); try { localStorage.setItem(ANAHTAR + '.bulut', '0'); } catch (e) { } toast(T('Buluttaki veriler silindi', 'Cloud data deleted')); }
+      catch (e) { HESAP.u = window.Bulut.kullanici(); toast(T('Silinemedi; internet bağlantını kontrol et', 'Could not delete; check your connection')); }
+      ciz();
+    };
     if (!$('#hesap-form')) return;
     bulutYukle(() => { }); // form açıldığında Firebase arka planda yüklenir
     const calis = f => async ev => { if (ev) ev.preventDefault(); EKRAN.ben._hata = ''; const e = $('#eposta').value, p = $('#sifre').value;
-      try { const B = await new Promise(r => bulutYukle(r)); await f(B, e, p); try { localStorage.setItem(ANAHTAR + '.bulut', '1'); } catch (x) { } hesapBaslatSifirla(); } catch (x) { EKRAN.ben._hata = x.message; ciz(); } };
+      try { const B = await new Promise(r => bulutYukle(r)); await f(B, e, p); HESAP.yeni = true; try { localStorage.setItem(ANAHTAR + '.bulut', '1'); } catch (x) { } hesapBaslatSifirla(); } catch (x) { EKRAN.ben._hata = x.message; ciz(); } };
     $('#hesap-form').onsubmit = calis((B, e, p) => B.giris(e, p));
     $('#kayit').onclick = calis((B, e, p) => B.kayit(e, p));
-    $('#google').onclick = calis(B => B.googleIle());
+    const gg = $('#google'); if (gg) gg.onclick = calis(B => B.googleIle());
     $('#unuttum').onclick = async ev => { ev.preventDefault(); const e = $('#eposta').value; if (!e) { EKRAN.ben._hata = T('Önce e-posta adresini yaz.', 'Enter your email first.'); return ciz(); } try { const B = await new Promise(r => bulutYukle(r)); await B.sifreSifirla(e); toast(T('Şifre sıfırlama e-postası gönderildi', 'Password reset email sent')); } catch (x) { EKRAN.ben._hata = x.message; ciz(); } };
   }
   function hesapBaslatSifirla() { HESAP.u = null; hesapBaslat(); }
@@ -665,7 +690,7 @@
       for (const u of yol) { try { await fetch(u); n++; } catch (e) { } }
       toast(T(n + ' fotoğraf kaydedildi', n + ' photos saved'));
     };
-    $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; S.biten = {}; S.sinav = {}; S.yildiz = {}; S.tekrar = {}; S.gecmis = {}; S.enSeri = 0; S.okuma = null; S.gunluk = { tarih: '', n: 0, devam: 0 }; S.seri = { gun: 0, son: '' }; kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
+    $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; ilerlemeSil(); S.sifirT = Date.now(); kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
   };
 
   window.SY = { EKRAN, git, sekme, geri, S, get TUM() { return TUM; }, ciz, dilAyarla, durum: () => yigin.slice() };

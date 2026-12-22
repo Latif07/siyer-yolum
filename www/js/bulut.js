@@ -6,7 +6,7 @@ import {
   createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail,
   GoogleAuthProvider, signOut, signInWithPopup, browserPopupRedirectResolver
 } from './firebase/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from './firebase/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from './firebase/firebase-firestore.js';
 import { FIREBASE_CONFIG } from './firebase-config.js';
 
 const EN = window.DIL === 'en', yazi = (tr, en) => EN ? en : tr;
@@ -14,8 +14,8 @@ const app = initializeApp(FIREBASE_CONFIG);
 const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
 auth.languageCode = EN ? 'en' : 'tr';
 const db = getFirestore(app);
-let kullanici = null; const dinleyiciler = new Set();
-onAuthStateChanged(auth, u => { kullanici = u; dinleyiciler.forEach(f => { try { f(u); } catch (e) { console.error(e); } }); });
+let kullanici = null, hazir = false; const dinleyiciler = new Set();
+onAuthStateChanged(auth, u => { kullanici = u; hazir = true; dinleyiciler.forEach(f => { try { f(u); } catch (e) { console.error(e); } }); });
 
 const HATA = {
   'auth/invalid-email': ['E-posta adresi geçersiz.', 'The email address is not valid.'],
@@ -37,12 +37,13 @@ const belge = () => doc(db, 'users', kullanici.uid, 'profiller', 'siyer-yolum');
 
 window.Bulut = {
   kullanici: () => kullanici,
-  dinle(f) { dinleyiciler.add(f); f(kullanici); return () => dinleyiciler.delete(f); },
+  dinle(f) { dinleyiciler.add(f); if (hazir) f(kullanici); return () => dinleyiciler.delete(f); },
   async kayit(e, s) { try { return (await createUserWithEmailAndPassword(auth, e.trim(), s)).user; } catch (x) { throw hata(x); } },
   async giris(e, s) { try { return (await signInWithEmailAndPassword(auth, e.trim(), s)).user; } catch (x) { throw hata(x); } },
   async sifreSifirla(e) { try { await sendPasswordResetEmail(auth, e.trim()); } catch (x) { throw hata(x); } },
   async googleIle() { try { return (await signInWithPopup(auth, new GoogleAuthProvider(), browserPopupRedirectResolver)).user; } catch (x) { throw hata(x); } },
   async cikis() { await signOut(auth); },
+  async sil() { if (kullanici) await deleteDoc(belge()); },
   async indir() { if (!kullanici) return null; const s = await getDoc(belge()); return s.exists() ? JSON.parse(s.data().veri || 'null') : null; },
   async yukle(veri) { if (!kullanici) return; await setDoc(belge(), { veri: JSON.stringify(veri), eposta: kullanici.email || '', guncelleme: serverTimestamp() }, { merge: true }); }
 };
