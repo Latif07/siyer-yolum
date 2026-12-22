@@ -21,6 +21,7 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   const hatalar = [];
   sayfa.on('pageerror', e => hatalar.push('pageerror: ' + e.message));
   sayfa.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) hatalar.push('console: ' + m.text()); });
+  const kayip = new Set(); sayfa.on('response', r => { if (r.url().startsWith(url) && r.status() >= 400) kayip.add(r.url().slice(url.length)); });
   await sayfa.goto(url);
   let sayi = 0;
   const dene = async (ad, arg) => {
@@ -76,6 +77,9 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   // Yanlış cevap sonrası tekrar kutusu dolar ve tekrar ekranı çalışır
   await sayfa.evaluate(() => { window.SY.S.tekrar = { 'fil#0': { lvl: 0, due: '2000-01-01' } }; window.SY.sekme('tekrar'); });
   if (!(await sayfa.$('.sik'))) hatalar.push('tekrar ekranında soru yok');
+  // Fotoğraf dosyaları yerinde mi (ekranda geç yüklendikleri için tek tek bakılır)
+  (await sayfa.evaluate(() => Object.values(GORSEL).flat().map(g => g.dosya))).forEach(f => { if (!fs.existsSync(path.join(ROOT, f))) kayip.add(f); });
+  if (kayip.size) hatalar.push('eksik dosya: ' + [...kayip].join(', '));
   const toplam = await sayfa.evaluate(() => window.SY.TUM.length);
   if (adim !== toplam) hatalar.push(`zincir ${adim}/${toplam} derste kesildi`);
   console.log(`${sayi} ekran çizildi, zincir ${adim}/${toplam} ders, ${hatalar.length} hata`);

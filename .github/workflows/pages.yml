@@ -17,12 +17,24 @@ concurrency:
 
 jobs:
   yayinla:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.dagit.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testler (başarısız olursa yayın yapılmaz)
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.58.0
+          npx playwright install --with-deps chromium
+          node tools/test/smoke.js
+          node tools/test/esitleme.js
+          node tools/test/cevrimdisi.js
+      - name: Önbellek sürümü (her yayında eski önbellek silinsin)
+        run: sed -i "s/SURUM_YER/${{ github.run_number }}-${GITHUB_SHA::7}/" www/sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
