@@ -1,7 +1,14 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.3.0';
+  const SURUM = '0.3.1';
   const LISTE = [
+    { s: '0.3.1', t: '2026-12-22', l: [
+      'Uygulama yeniden açılınca hesap bağlı kalır ve ilerleme eşitlenir',
+      'Yeni telefonda giriş yapınca ayarlar da gelir',
+      'Kaldırılan kayıtlar ve sıfırlanan ilerleme diğer cihazdan geri gelmez',
+      'Hesaptaki Siyer Yolum verilerini silme düğmesi ve gizlilik sayfası',
+      'Çevrimdışı kullanım iyileştirildi',
+    ] },
     { s: '0.3.0', t: '2026-12-22', l: [
       'Telefonun geri tuşu artık önceki ekrana döner',
       'Yeni ana ekran, çocuklar için yıldız, seri ve rozet kutuları',
