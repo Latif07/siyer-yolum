@@ -54,6 +54,8 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 15. 22 Aralık: Ben ekranındaki giriş kartının başlığı sadeleşti (yalnız «Hesabını bağla»; iki sütuna bölünme ve cümle tekrarı giderildi). Dal `claude/readability-fixes`, henüz push edilmedi.
 
+15. Yeni tasarım (claude/redesign): ana ve ilk ekranda manzara çizimi (canlı resmi yok); ders ekranı kartlara bölündü (kart sayacı + üst çubukta ilerleme). İçerik metni değişmedi (55 ders × TR/EN × iki mod karşılaştırıldı).
+
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
 |---|---|

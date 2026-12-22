@@ -134,6 +134,21 @@
     const o = S.okuma && S.okuma.id === id ? S.okuma.p : 0;
     if (o > .05 && o < .97 && !gecti(id)) setTimeout(() => window.scrollTo(0, o * (document.documentElement.scrollHeight - window.innerHeight)), 80);
   }
+  // Lesson cards: small counter on each card and a progress bar in the header (UI only, marked data-chrome)
+  const cardMark = (n, total) => `<span class="card-mark" data-chrome aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 4h12v12H4zM10 1.5 18.5 10 10 18.5 1.5 10z" fill="currentColor"/></svg>${n} / ${total}</span>`;
+  const readingBar = () => `<div class="reading" data-chrome role="progressbar" aria-label="${T('Ders ilerlemesi', 'Lesson progress')}" aria-valuemin="0"><span class="track"><i></i></span><b></b></div>`;
+  function updateReadingBar() {
+    const bar = app.querySelector('.reading'); if (!bar) return;
+    // cards inside a closed <details> have no layout box and are not counted
+    const cards = [...app.querySelectorAll('.story-card')].filter(c => c.getClientRects().length);
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    const seen = atEnd ? cards.length : Math.max(1, cards.filter(c => c.getBoundingClientRect().top < window.innerHeight * .65).length);
+    bar.setAttribute('aria-valuemax', cards.length); bar.setAttribute('aria-valuenow', seen);
+    bar.querySelector('i').style.width = seen / cards.length * 100 + '%';
+    bar.querySelector('b').textContent = T('Kart ', 'Card ') + seen + ' / ' + cards.length;
+  }
+  window.addEventListener('scroll', updateReadingBar, { passive: true });
+  window.addEventListener('resize', updateReadingBar);
   const DET_ACIK = {}; // çocuk modunda ebeveyn kapısı açılmış dersler
   let EBV = false; // ebeveyn bölümü açık mı (yalnız bu ekran açıkken)
 
@@ -333,11 +348,11 @@
     const a = typeof AYET !== 'undefined' && AYET[id]; if (!a) return '';
     const ic = `<p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc(meal(S.dil === 'en' ? a.en : a.tr))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small><button class="btn ikincil dar" id="ayet-ses" aria-pressed="false"><span>${T('▶ Âyeti dinle', '▶ Listen to the verse')}</span></button>`;
     // çocuk modunda ekran kısa kalsın: âyet katlanır
-    return cocuk() ? `<details class="ayet" id="s-ayet"><summary><b>${T('Konuyla ilgili âyet', 'A related verse')}</b></summary>${ic}</details>` : `<section class="ayet" id="s-ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3>${ic}</section>`;
+    return cocuk() ? `<details class="ayet story-card" id="s-ayet"><summary><b>${T('Konuyla ilgili âyet', 'A related verse')}</b></summary>${ic}</details>` : `<section class="ayet story-card" id="s-ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3>${ic}</section>`;
   }
   function dusun(id) {
     const z = typeof DUSUN !== 'undefined' && DUSUN[id]; if (!z) return '';
-    return `<section class="dusun"><h3>${T('Bugün bize ne diyor?', 'What does this say to us today?')}</h3><p>${esc(T(z[0], z[1]))}</p></section>`;
+    return `<section class="dusun story-card"><h3>${T('Bugün bize ne diyor?', 'What does this say to us today?')}</h3><p>${esc(T(z[0], z[1]))}</p></section>`;
   }
   function medya(id) {
     const h = gorsel(id) + atlas(id) + harita(id); if (!h) return '';
@@ -368,22 +383,32 @@
   }
   // Ana ekran: tek büyük "Bugünkü adım" kartı (kendi SVG sahnemiz; insan figürü yok)
   function bugunSahne() {
-    if (cocuk()) return '<svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#ffd98e"/><circle cx="262" cy="38" r="20" fill="#fff3c4"/><path d="M0 118C70 98 130 112 190 104S290 96 320 108V150H0Z" fill="#f2a95a"/><path d="M0 132C90 118 170 132 240 124S300 122 320 128V150H0Z" fill="#e8934a"/><path d="M28 138C90 128 120 120 160 112S240 98 290 80" fill="none" stroke="#fff3c4" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><circle cx="34" cy="137" r="11" fill="#2f6b4f"/><circle cx="162" cy="111" r="13" fill="#2f6b4f"/><circle cx="290" cy="80" r="11" fill="#fff" stroke="#2f6b4f" stroke-width="3"/><g fill="#2f6b4f"><rect x="226" y="52" width="5" height="44" rx="2"/><path d="M228 56q-24-2-32 14q18-8 32-6Z"/><path d="M228 56q24-2 32 14q-18-8-32-6Z"/><path d="M228 52q-6-20-22-22q10 8 22 22Z"/><path d="M228 52q6-20 22-22q-10 8-22 22Z"/></g></svg>';
-    return '<svg viewBox="0 0 320 130" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#2a3d6b"/></linearGradient></defs><rect width="320" height="130" fill="url(#bg1)"/><circle cx="262" cy="34" r="16" fill="#f1dd9b"/><circle cx="268" cy="30" r="14" fill="#1b2a4d"/><g fill="#f1dd9b"><circle cx="40" cy="22" r="1.5"/><circle cx="92" cy="40" r="1.2"/><circle cx="150" cy="16" r="1.6"/><circle cx="205" cy="48" r="1.2"/><circle cx="300" cy="70" r="1.3"/></g><path d="M0 106C60 90 120 100 170 94S280 84 320 98V130H0Z" fill="#a98a52"/><path d="M0 116C80 104 150 114 210 108S290 106 320 112V130H0Z" fill="#c8a86a"/><g fill="#0f1a33"><rect x="118" y="70" width="5" height="34"/><path d="M110 70q10.5-14 21 0Z"/><rect x="132" y="82" width="46" height="22"/><path d="M137 82q18-22 36 0Z"/><rect x="180" y="72" width="5" height="32"/><path d="M178 72q4.5-12 9 0Z"/></g></svg>';
+    const c = cocuk() ? { sky: ['#ffe9b0', '#ffc97a'], orb: '#fff8dc', far: '#e9a96a', near: '#d98a4e', sand: '#f2b66a', front: '#e39a52', road: '#fffaf0', glow: '#fff6d2' }
+      : { sky: ['#111d3a', '#4a5580'], orb: '#f4e0a0', far: '#4d5277', near: '#343a60', sand: '#c29a5c', front: '#8f6f45', road: '#fbeec2', glow: '#f3c98a' };
+    const stars = cocuk() ? '' : `<g fill="#f4e0a0">${[[196, 30, 1.3], [232, 70, 1], [172, 62, 1.1], [214, 18, 1.4], [306, 82, 1.2], [152, 24, 1]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+    const moon = cocuk() ? `<circle cx="268" cy="42" r="19" fill="${c.orb}"/>` : `<path d="M270 22a21 21 0 1 0 19 33 17 17 0 0 1-19-33z" fill="${c.orb}"/>`;
+    return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="art-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky[0]}"/><stop offset="1" stop-color="${c.sky[1]}"/></linearGradient><radialGradient id="art-glow"><stop offset="0" stop-color="${c.glow}" stop-opacity=".95"/><stop offset="1" stop-color="${c.glow}" stop-opacity="0"/></radialGradient></defs>
+      <rect width="320" height="180" fill="url(#art-sky)"/>${stars}${moon}<ellipse cx="206" cy="122" rx="120" ry="52" fill="url(#art-glow)"/>
+      <path d="M0 126 38 96 62 112 100 78 136 114 158 104 178 122H236L262 92 282 108 300 98 320 114V180H0Z" fill="${c.far}"/>
+      <path d="M0 140 30 118 58 134 88 112 138 146 180 138 214 144 252 120 286 138 320 126V180H0Z" fill="${c.near}"/>
+      <path d="M0 148C46 134 92 138 140 146S232 132 320 144V180H0Z" fill="${c.sand}"/>
+      <path d="M0 168C64 150 128 160 184 170S278 160 320 164V180H0Z" fill="${c.front}"/>
+      <path d="M62 180C88 164 150 166 152 156S128 148 176 143 204 134 206 128" fill="none" stroke="${c.road}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <path d="M200 128v-9a6 6 0 0 1 12 0v9" fill="${c.glow}" stroke="${c.road}" stroke-width="2"/></svg>`;
   }
+  const greeting = () => `<p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>`;
   function bugunHero(sira, yarim, bitti, tum) {
     const no = TUM.findIndex(e => e.x.id === sira.x.id) + 1, p = yarim ? Math.round(S.okuma.p * 100) : 0, oran = yarim ? p : Math.round(bitti / tum * 100);
     const kicker = T(cocuk() ? 'Bugünkü macera' : 'Bugünkü adım', cocuk() ? 'Today’s adventure' : 'Today’s step') + ' · ' + T(no + '. ders', 'Lesson ' + no);
     const dugme = yarim ? T('Devam et · %' + p, 'Continue · ' + p + '%') : T(bitti ? 'Devam et' : 'Başla', bitti ? 'Continue' : 'Start');
-    return `<section class="bugun"><div class="sahne">${bugunSahne()}</div><div class="metin"><small class="kicker">${kicker}</small><h2>${esc(sira.x.baslik)}</h2><p>${esc(TRK(sira.x.yil))} · ${bitti}/${tum} ${T('ders tamamlandı', 'lessons done')}</p><div class="ilerle" role="progressbar" aria-valuenow="${oran}" aria-valuemin="0" aria-valuemax="100"><i style="width:${oran}%"></i></div><button class="btn" data-ders="${sira.x.id}">${dugme} ${ik('ileri')}</button></div></section>`;
+    return `<section class="bugun"><div class="sahne">${bugunSahne()}${greeting()}</div><div class="metin"><small class="kicker">${kicker}</small><h2>${esc(sira.x.baslik)}</h2><p>${esc(TRK(sira.x.yil))} · ${bitti}/${tum} ${T('ders tamamlandı', 'lessons done')}</p><div class="ilerle" role="progressbar" aria-valuenow="${oran}" aria-valuemin="0" aria-valuemax="100"><i style="width:${oran}%"></i></div><button class="btn" data-ders="${sira.x.id}">${dugme} ${ik('ileri')}</button></div></section>`;
   }
   // ------------------------------------------------------------ ekranlar
   EKRAN.ana = function () {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira0 = siradaki(), yarim = S.okuma && ders(S.okuma.id) && !gecti(S.okuma.id) ? ders(S.okuma.id) : null, sira = yarim || sira0;
     const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.parse(gunBugun()) / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
     app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, aktifP ? profilDugme() : modDugme())}<main>
-      <p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>
-      ${sira ? bugunHero(sira, yarim, bitti, tum) : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
+      ${sira ? bugunHero(sira, yarim, bitti, tum) : `${greeting()}<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
       ${hedefKarti()}
       ${cocuk() ? cocukSayac() : girisDavet()}
@@ -433,13 +458,13 @@
       return;
     }
     const tarih = /~/.test(x.yil) ? ' · ' + T('tahmini', 'approximate') : (['fil', 'hatice'].includes(id) ? ' · ' + T('rivayetlere göre', 'according to reports') : '');
-    app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}">
+    app.innerHTML = `${ust(d.ad, true, readingBar())}<main class="lesson" style="--renk:${d.renk}">
       <span class="chip">${esc(TRK(x.yil))}${tarih}</span><button class="fav" id="fav" aria-pressed="${S.favori[id] ? 'true' : 'false'}" aria-label="${T('Kaydet', 'Save')}">${S.favori[id] ? '★' : '☆'} <span>${T(S.favori[id] ? 'Kaydedildi' : 'Kaydet', S.favori[id] ? 'Saved' : 'Save')}</span></button><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="soru">${T('Sınav', 'Quiz')}</button></nav>`}
-      <div class="ozet">${esc(v.ozet)}</div>${'speechSynthesis' in window ? `<button class="btn ikincil dar" id="dinle" aria-pressed="false">🔊 <span>${T('Dinle', 'Listen')}</span></button>` : ''}${cizim(id)}${medya(id)}
-      <div class="zaman" id="s-olay">${v.olaylar.map(o => `<div class="olay"><b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
+      <div class="ozet story-card">${esc(v.ozet)}</div>${'speechSynthesis' in window ? `<button class="btn ikincil dar" id="dinle" aria-pressed="false">🔊 <span>${T('Dinle', 'Listen')}</span></button>` : ''}${cizim(id)}${medya(id)}
+      <div class="zaman" id="s-olay">${v.olaylar.map((o, i) => `<div class="olay story-card">${cardMark(i + 1, v.olaylar.length)}<b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
       ${ayetKarti(id)}${dusun(id)}
-      ${cocuk() && !DET_ACIK[id] ? `<button class="bolum" id="buyukoku"><span class="ikon">${ik('kitap')}</span><span class="bad">${T('Büyüklerle oku 🔒', 'Read with a grown-up 🔒')}<small class="soluk" style="display:block;font-weight:400">${T('Ayrıntılı yetişkin anlatımı ve kaynak bağlantıları', 'Detailed adult account and source links')}</small></span></button>` : `<details class="detay" id="s-bilgi" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T(cocuk() ? 'Daha çok öğren' : 'Daha fazla bilgi', cocuk() ? 'Learn more' : 'More information')}</summary>
-        ${(dt.metin || []).map(m => `<p>${esc(m)}</p>`).join('') || '<p class="soluk">' + T('Bu ders için ayrıntılı anlatım daha sonra eklenecek.', 'A detailed account for this lesson will be added later.') + '</p>'}
+      ${cocuk() && !DET_ACIK[id] ? `<button class="bolum" id="buyukoku"><span class="ikon">${ik('kitap')}</span><span class="bad">${T('Büyüklerle oku 🔒', 'Read with a grown-up 🔒')}<small class="soluk" style="display:block;font-weight:400">${T('Ayrıntılı yetişkin anlatımı ve kaynak bağlantıları', 'Detailed adult account and source links')}</small></span></button>` : `<details class="detay deck" id="s-bilgi" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T(cocuk() ? 'Daha çok öğren' : 'Daha fazla bilgi', cocuk() ? 'Learn more' : 'More information')}</summary>
+        ${(dt.metin || []).map((m, i) => `<p class="page-card story-card">${cardMark(i + 1, dt.metin.length)}${esc(m)}</p>`).join('') || '<p class="soluk">' + T('Bu ders için ayrıntılı anlatım daha sonra eklenecek.', 'A detailed account for this lesson will be added later.') + '</p>'}
         ${(dt.sv || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('Siyer Vakfı dersleri', 'Siyer Foundation lectures (in Turkish)')}</p>${dt.sv.map(v => `<div class="kaynak-kart"><b>${esc(v.baslik)}</b><small>${esc(v.kisi)}</small><div class="kaynak-btn">${v.video ? `<a class="video" href="${esc(v.video)}" target="_blank" rel="noopener">${ik('video')} ${T('Videoyu izle', 'Watch the video')}</a>` : ''}<a class="lnk" href="${esc(v.sayfa)}" target="_blank" rel="noopener">${T('Ders sayfası', 'Lecture page')}</a>${v.pdf ? `<a class="lnk" href="${esc(v.pdf)}" target="_blank" rel="noopener">${T('Ders notu (PDF)', 'Lecture notes (PDF)')}</a>` : ''}</div></div>`).join('')}` : ''}
         ${(dt.dia || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('TDV İslâm Ansiklopedisi maddeleri', 'TDV Encyclopedia of Islam entries (in Turkish)')}</p><div class="kaynak-btn">${dt.dia.map(d => `<a class="lnk" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.ad)}</a>`).join('')}</div>` : ''}
       </details>`}
@@ -459,6 +484,8 @@
       $('#ileri').replaceWith(k); $('#okudum').onclick = () => gec(true); $('#okumadim').onclick = () => gec(false); $('#okudum').focus();
     };
     okumaIzle(id);
+    const info = $('#s-bilgi'); if (info) info.addEventListener('toggle', updateReadingBar);
+    updateReadingBar();
     if ($('#ayet-ses')) $('#ayet-ses').onclick = () => sesCal(id);
     if ($('#boya')) $('#boya').onclick = () => git('boyama', id);
     if ($('#yazdir')) $('#yazdir').onclick = () => git('yazdir', id);
@@ -551,7 +578,7 @@
 
   // İlk açılış: dil ve mod tek seferde seçilir (sonra yalnız "Ben" ekranından değişir)
   EKRAN.ilk = function () {
-    app.innerHTML = `<main style="padding-top:40px"><div style="text-align:center;margin-bottom:20px"><span class="logo" style="display:inline-block;transform:scale(1.8);margin-bottom:14px">${IKON.ay}</span><h1 style="margin:0">Siyer Yolum</h1><p class="soluk">${T('Peygamberimizin (s.a.v.) hayatını adım adım öğren', 'Learn the Prophet’s (pbuh) life step by step')}</p></div>
+    app.innerHTML = `<main class="welcome"><div class="welcome-head"><div class="welcome-art">${bugunSahne()}</div><h1>Siyer Yolum</h1><p class="soluk">${T('Peygamberimizin (s.a.v.) hayatını adım adım öğren', 'Learn the Prophet’s (pbuh) life step by step')}</p></div>
       <p class="baslik">Dil / Language</p>
       <div class="secim" style="grid-template-columns:repeat(2,1fr)"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
       <p class="baslik">${T('Kim okuyacak?', 'Who is reading?')}</p>
