@@ -1,6 +1,6 @@
 # Oturum Devir Notu — Siyer Yolum
 
-> Son güncelleme: 2026-12-06 · Son commit: bkz. `git log` (ekran sadeleştirme dahil) (main) · Her hafta güncellenir (aşağıdaki "Haftalık güncelleme" bölümüne bak).
+> Son güncelleme: 2026-12-22 · Son commit: bkz. `git log` (ekran sadeleştirme dahil) (main) · Her hafta güncellenir (aşağıdaki "Haftalık güncelleme" bölümüne bak).
 > Yeni oturumda önce bu dosyayı oku, sonra `CLAUDE.md`'yi.
 
 ## 01 · Hedef
@@ -8,10 +8,10 @@ Kur'an Yolum mantığında, Peygamberimizin hayatını (çocukluktan vefata, son
 Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fotoğrafları; insan figürü ve Peygamberimizi gösteren görsel yok; Siyer Atlası görselleri yalnız yazılı izinle.
 
 ## 02 · Son durum
-- **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Artifact önizleme https://claude.ai/artifact/GNZJ4FvR5zT4YhTzfB42gs (Version 26) · Repo https://github.com/Latif07/siyer-yolum
-- **Sürüm 0.2.0:** 52 ders, 9 bölüm sınavı; her derste âyet kartı (32 derste) ve "Bugün bize ne diyor?" kutusu; tekrar kutusu (1-3-7-21 gün); nazik geri bildirim; çocuk modunda hüzünlü derslerde uyarı kapısı (17 ders) ve günde 3 dersten sonra mola; seri bir dinlenme gününü tolere eder; Kaynaklar bölümü + tahmini/kesin tarih etiketi.
-- **Hesap girişi:** Kur'an Yolum ile aynı Firebase projesi (`tecvid-ogren`). İlerleme `users/{uid}/profiller/siyer-yolum` belgesine yazılır; girişte yerel+bulut birleştirilir. **Gerçek hesapla uçtan uca denenmedi** (bu ortamdan Firebase'e erişilemedi).
-- **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 268 ekran, 52/52 ders, 0 hata.
+- **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Artifact önizleme https://claude.ai/artifact/GNZJ4FvR5zT4YhTzfB42gs (eski, güncel değil) · Repo https://github.com/Latif07/siyer-yolum
+- **Sürüm 0.3.0:** 52 ders, 9 bölüm sınavı; her derste âyet kartı (32 derste) ve "Bugün bize ne diyor?" kutusu; tekrar kutusu (1-3-7-21 gün); nazik geri bildirim; çocuk modunda hüzünlü derslerde uyarı kapısı (17 ders) ve günde 3 dersten sonra mola; seri bir dinlenme gününü tolere eder; Kaynaklar bölümü + tahmini/kesin tarih etiketi.
+- **Hesap girişi:** Kur'an Yolum ile aynı Firebase projesi (`tecvid-ogren`). İlerleme `users/{uid}/profiller/siyer-yolum` belgesine yazılır; girişte yerel+bulut birleştirilir. Site adresi Firebase’de yetkili, giriş sunucusu yanıt veriyor, `profiller` kuralı tecvid-ogren/firestore.rules’ta var; **gerçek hesapla denenmedi**. Sahte bulutla iki cihaz testi: `npm run test:esitleme`. APK’da Google düğmesi gizli (Firebase’de Android uygulaması kayıtlı değil).
+- **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 280 ekran, 52/52 ders, 0 hata. Ayrıca `tools/test/esitleme.js`, `tools/test/cevrimdisi.js`; üçü de Pages yayınından önce çalışır.
 - APK yalnız commit mesajında `[apk]` varsa derlenir (0.2.0 commit'inde vardı).
 
 ## 03 · İlgili dosyalar
@@ -45,6 +45,8 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 11. Büyük mod: çizimler yalnız çocuk modunda; büyükte gerçek fotoğraf/belge/harita. Commons'tan 20 yeni fotoğraf (toplam ≈42 dosya `www/img/foto`; GORSEL ekleri `data-ek2.js` sonunda). 37 dersin 'Daha fazla bilgi' metni DİA'dan genişletildi (`detay-ek.js`, artık 52/52 ders; TR=EN paragraf sayısı). Pages son çalıştırmaları başarılı.
 
 12. Tasarım toplantısı (UI, UX, çocuk+anne, yetişkin/erişilebilirlik) önerileri uygulandı: 'Sonraki ders' ilk bitmemiş ders, günün bilgisi sırayı bozmaz; sınav sonucunda yanlışlar/yeniden dene, ders ≥1 doğruda tamamlanır; ders başına 1-3 yıldız ve 18 rozet; ebeveyn kapısı (toplama sorusu) arkasında çocuk modundan çıkış, mola atlama, Ben ayarları, 'Büyüklerle oku'; günlük ders sınırı (S.limit), günlük hedef halkası (S.hedef), 'Bu hafta' özeti (S.gecmis); yazı boyutu (S.yazi); arama + Kaydet (S.favori); kaldığın yerden devam (S.okuma, yerel); Dinle (konuşma sentezi); çocuk 'Olayları sırala'; Terimler (`sozluk.js`); fotoğraf şeridi; Yol patikası; kontrast/dokunma hedefi/aria-pressed düzeltmeleri; 'Büyük' → 'Yetişkin'; fotoğrafları çevrimdışı indir. Çocuk için 10 yeni SVG çizim.
+
+13. 22 Aralık: baştan sona inceleme (43 madde). 1–16 (kartlar, 571 tabanlı tarihler, geri tuşu, yerel gün, sıfırlama, içerik, salavat), 19–22 (tasarım) ve teknik 28–37 yapıldı. Hesap ve önbellek düzeltmeleri, gizlilik sayfası, `docs/magaza-imzasi.md`. Kalan: 17 (hocaya sorulacaklar), 23–27, 38–43 (yeni özellikler).
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
