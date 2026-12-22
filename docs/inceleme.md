@@ -24,11 +24,11 @@ DİA kronoloji tablosu doğumu 569 alır, ama 571'i de verir ve «milâdî tarih
 
 | Ders | Eski | Yeni (DİA tablosu) |
 |---|---|---|
-| Annesi ve dedesinin vefatı | 576–578 | 575–577 (doğum 571 alınırsa iki yıl sonrası; derste yazıyor) |
-| Suriye yolculuğu | ~582, «on iki yaşında» | 578; yaş dokuz veya on iki olarak anılır |
-| Hılfü'l-Fudûl | ~590–595 | ~589 |
-| Hz. Hatice ile evlilik | 595 | 594 |
-| Dönemler | Çocukluk 571–595, Gençlik 595–610 | 571–594 ve 594–610 |
+| Annesi ve dedesinin vefatı | 576–578 | ~577–579 (571 doğumuna göre; DİA tablosu 575 ve 577) |
+| Suriye yolculuğu | ~582, «on iki yaşında» | ~580–583; yaş dokuz veya on iki olarak anılır (DİA tablosu 578) |
+| Hılfü'l-Fudûl | ~590–595 | ~591 (DİA tablosu 589 [?]) |
+| Hz. Hatice ile evlilik | 595 | ~596 (DİA tablosu 594) |
+| Dönemler | Çocukluk 571–595, Gençlik 595–610 | 571–596 ve 596–610 |
 
 ## 2. Uzmanların doğrulaması gereken noktalar
 
@@ -77,10 +77,10 @@ DİA maddeleri `www/js/detay-ek.js` ve `www/js/data-ek*.js` içindeki `DETAY` ka
 | Mekke’nin Toplum Yapısı ve Değerleri | Giriş | Mekke, Ukâz, Câhiliye | 2 |
 | Fil Olayı ve Doğum | 571 | Fil Vak‘ası, Ebrehe | 2 |
 | Süt Annesi Halime | 571–576 | Halîme | 1 |
-| Annesi ve Dedesinin Vefatı | 575–577 | Âmine, Abdülmuttalib, Ebû Tâlib, Ebvâ | 1 |
-| Suriye Yolculuğu | 578 | Busrâ, Bahîrâ | 2 |
-| Hılfü’l-Fudûl ve “el-Emîn” | ~589 | Ficâr | 1 |
-| Hz. Hatice ile Evlilik | 594 | Hatice | 1 |
+| Annesi ve Dedesinin Vefatı | ~577–579 | Âmine, Abdülmuttalib, Ebû Tâlib, Ebvâ | 1 |
+| Suriye Yolculuğu | ~580–583 | Busrâ, Bahîrâ | 2 |
+| Hılfü’l-Fudûl ve “el-Emîn” | ~591 | Ficâr | 1 |
+| Hz. Hatice ile Evlilik | ~596 | Hatice | 1 |
 | Hacerülesved Hakemliği | 605 | Hacerülesved | 1 |
 | Hira’da Tefekkür | ~605–610 | Hira, Vahiy | 1 |
 | İlk Vahiy | 610 | Vahiy, Hira | 1 |
