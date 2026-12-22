@@ -1,6 +1,6 @@
 # Hocaya sorulacaklar
 
-Siyer Yolum, Peygamberimizin (s.a.v.) hayatını ve dört halife dönemini 52 kısa derste anlatan ücretsiz bir uygulamadır; çocuk ve yetişkin modu vardır. Metinler TDV İslâm Ansiklopedisi'ne (DİA) göre yazıldı, ancak **bir ilim ehlinin kontrolünden henüz geçmedi**. Uygulama: https://latif07.github.io/siyer-yolum/
+Siyer Yolum, Peygamberimizin (s.a.v.) hayatını ve dört halife dönemini 55 kısa derste anlatan ücretsiz bir uygulamadır; çocuk ve yetişkin modu vardır. Metinler TDV İslâm Ansiklopedisi'ne (DİA) göre yazıldı, ancak **bir ilim ehlinin kontrolünden henüz geçmedi**. Uygulama: https://latif07.github.io/siyer-yolum/
 
 Her maddenin altına kısa bir cevap yeterlidir: **uygun**, **değişsin** (nasıl) ya da **çıkarılsın**.
 
@@ -44,7 +44,7 @@ Cevap:
 
 ## B. Derslerle eşleştirilen âyetler
 
-Bu 20 âyeti derslerle uygulamayı hazırlayanlar eşleştirdi. Çoğu **konuyla ilgili** âyettir; o olay hakkında indiği iddia edilmiyor. Uygun olmayanı işaretleyin.
+Bu 23 âyeti derslerle uygulamayı hazırlayanlar eşleştirdi. Çoğu **konuyla ilgili** âyettir; o olay hakkında indiği iddia edilmiyor. Uygun olmayanı işaretleyin.
 
 | Ders | Âyet | Meâl | Uygun mu? |
 |---|---|---|---|
@@ -68,6 +68,9 @@ Bu 20 âyeti derslerle uygulamayı hazırlayanlar eşleştirdi. Çoğu **konuyla
 | Hz. Ömer | Nisâ 4:58 | Hiç şüphesiz Allah size, emanetleri ehline teslim etmenizi ve insanlar arasında hükmettiğiniz zaman adaletle hükmetmenizi emreder. Allah size ne güzel öğüt veriyor. Şüphesiz Allah işitir ve görür | |
 | Hz. Osman | Hicr 15:9 | Doğrusu Kitap'ı Biz indirdik, onun koruyucusu elbette Biziz | |
 | Hz. Ali | Şûrâ 42:36-38 | Size verilen herhangi bir şey, sadece dünya hayatının bir geçimliğidir. Allah katında olan; inanıp Rablerine güvenen, büyük günahlardan ve hayasızlıklardan çekinen, öfkelendiklerinde bile bağışlayanlar, Rablerinin çağrısına cevap verenler ve namaz kılanlar için daha iyi ve daha süreklidir. Onların işleri aralarında danışma iledir. Kendilerine verdiğimiz rızıktan da sarfederler | |
+| Hz. Hamza’nın Müslüman Oluşu | Bakara 2:207 | İnsanlar arasında, Allah'ın rızasını kazanmak için canını verenler vardır. Allah kullarına karşı şefkatlidir | |
+| Peygamberimizin Ahlâkı ve Günlük Hayatı | Kalem 68:4 | Şüphesiz sen büyük bir ahlaka sahipsindir | |
+| Hz. Hasan ve Birlik Yılı | Âl-i İmrân 3:103 | Toptan Allah'ın ipine sarılın, ayrılmayın. Allah'ın size olan nimetini anın: Düşmandınız, kalblerinizin arasını uzlaştırdı da onun nimeti sayesinde kardeş oldunuz. Bir ateş çukurunun kenarında idiniz, sizi oradan kurtardı. Allah, doğru yola erişesiniz diye size böylece ayetlerini açıklar | |
 
 ## C. Yenilenen yanlış şıklar
 
@@ -120,8 +123,12 @@ Aşağıdaki seçenekler sorulara **yanlış cevap** olarak yazıldı. İçlerin
 | Hz. Osman | Hz. Osman döneminde Kur’an için ne yapıldı? | Mushaflar çoğaltılıp gönderildi | Kur’an sûreleri ilk kez ezberlenmeye başlandı |
 | Hz. Osman | Hz. Osman’ın lakabı nedir? | Zinnûreyn | Seyfullah |
 
-## D. Eklenmesi düşünülen dersler
+## D. Yeni ve eksik dersler
 
-Hz. Hamza'nın Müslüman oluşu, Benî Kaynukâ, Hz. Hasan dönemi, Peygamberimizin ahlâkı ve günlük hayatı. Bunlar için hangi kaynakları önerirsiniz? Başka eksik gördüğünüz konu var mı?
+**1.** Hz. Hamza'nın Müslüman oluşu, Peygamberimizin ahlâkı ve Hz. Hasan dersleri Siyer Vakfı yazılarından ve DİA kronolojisinden yazıldı. Hz. Hasan'ın hilâfeti bırakması ve vefatı uygun anlatılmış mı?
+
+Cevap:
+
+**2.** Benî Kaynukâ dersi, sebebini anlatan bir kaynağa erişilemediği için yazılmadı. Hangi kaynağı önerirsiniz? Başka eksik gördüğünüz konu var mı?
 
 Cevap:

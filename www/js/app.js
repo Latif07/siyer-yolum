@@ -694,7 +694,7 @@
   };
   // Çocuk etkinliği: dersteki olayları doğru sıraya diz (dokunarak)
   // Yalnız olay kartları gerçekten zaman sırasında olan dersler (konu dersleri ve vefat dersleri dışarıda)
-  const SIRALI = ['fil', 'sut', 'hatice', 'hacer', 'vahiy', 'habese', 'omer-islam', 'boykot', 'taif', 'isra', 'akabe', 'hicret', 'medine-ilk', 'kible', 'uhud', 'nadir', 'zeyd', 'hudeybiye', 'kaza', 'mute', 'veda', 'ebubekir'];
+  const SIRALI = ['fil', 'sut', 'hatice', 'hacer', 'vahiy', 'habese', 'hamza', 'omer-islam', 'boykot', 'taif', 'isra', 'akabe', 'hicret', 'medine-ilk', 'kible', 'uhud', 'nadir', 'zeyd', 'hudeybiye', 'kaza', 'mute', 'veda', 'ebubekir', 'hasan'];
   EKRAN.oyun = function (id) {
     const e = ders(id); if (!e) return sekme('ana');
     const v = e.x[S.mod] || e.x.buyuk, ol = v.olaylar.map((o, i) => ({ i, t: (o.e ? o.e + ' ' : '') + o.b }));

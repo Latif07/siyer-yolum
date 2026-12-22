@@ -14,7 +14,8 @@ const KISI = [
   { g: 'aile', ad: ['İbrâhim', 'Ibrahim'], a: ['Peygamberimizin Mâriye’den olan oğlu. Küçük yaşta, 632’de vefat etti.', 'The Prophet’s son with Mariya. He died in early childhood in 632.'], d: ['cocuklar'] },
   { g: 'aile', ad: ['Hz. Âişe', '‘A’isha'], a: ['Peygamberimizin eşi, Hz. Ebû Bekir’in kızı. En çok hadis rivayet eden sahâbîlerdendir. Hakkındaki iftirayı Nûr sûresinin âyetleri çürüttü.', 'The Prophet’s wife, daughter of Abu Bakr. She is among the Companions who narrated the most hadiths. Verses of Surat al-Nur refuted the slander against her.'], d: ['esler', 'ifk'] },
   { g: 'aile', ad: ['Hz. Ümmü Seleme', 'Umm Salama'], a: ['Peygamberimizin eşi. Hanımları arasında ilimde Hz. Âişe’den sonra gelir ve en geç vefat edendir.', 'The Prophet’s wife. Among his wives she ranks after ‘A’isha in knowledge and was the last to die.'], d: ['esler'] },
-  { g: 'aile', ad: ['Hz. Hamza', 'Hamza'], a: ['Peygamberimizin amcası. 616’da müslüman oldu, Bedir’de teke tek dövüşenlerdendi, Uhud’da şehit düştü.', 'The Prophet’s uncle. He became a Muslim in 616, was one of those who fought the duels at Badr, and was martyred at Uhud.'], d: ['boykot', 'bedir', 'uhud'] },
+  { g: 'aile', ad: ['Hz. Hasan', 'Hasan'], a: ['Peygamberimizin torunu, Hz. Ali ile Hz. Fâtıma’nın oğlu. Babasından sonra halife seçildi; aynı yıl müslümanlar savaşmasın diye hilâfeti Hz. Muâviye’ye bıraktı.', 'The Prophet’s grandson, son of ‘Ali and Fatima. He was chosen as caliph after his father and in the same year handed the caliphate to Mu‘awiya so that Muslims would not fight.'], d: ['hasan'] },
+  { g: 'aile', ad: ['Hz. Hamza', 'Hamza'], a: ['Peygamberimizin amcası. 616’da müslüman oldu, Bedir’de teke tek dövüşenlerdendi, Uhud’da şehit düştü.', 'The Prophet’s uncle. He became a Muslim in 616, was one of those who fought the duels at Badr, and was martyred at Uhud.'], d: ['hamza', 'bedir', 'uhud'] },
 
   { g: 'sahabe', ad: ['Hz. Ebû Bekir', 'Abu Bakr'], a: ['İlk müslümanlardan; Peygamberimizin hicret arkadaşı ve ilk halife (632–634). “Sıddîk” diye anılır. Kur’an onun döneminde bir araya getirildi.', 'One of the first Muslims, the Prophet’s companion on the Hijra and the first caliph (632–634). He is known as “al-Siddiq”. The Qur’an was compiled in his time.'], d: ['hicret', 'ebubekir', 'ridde'] },
   { g: 'sahabe', ad: ['Hz. Ömer', '‘Umar'], a: ['616’da müslüman oldu. İkinci halife (634–644). Hicrî takvim onun döneminde benimsendi.', 'He became a Muslim in 616. The second caliph (634–644). The Hijri calendar was adopted in his time.'], d: ['omer-islam', 'omer'] },
@@ -55,7 +56,7 @@ const KRONO = [
   ['614', 'Zayıf müslümanlara eziyetlerin başlaması', 'Persecution of vulnerable Muslims begins', 'acik'],
   ['615', 'Habeşistan’a ilk hicret', 'First migration to Abyssinia', 'habese'],
   ['616', 'Habeşistan’a ikinci hicret', 'Second migration to Abyssinia', 'habese'],
-  ['616', 'Hz. Hamza’nın müslüman olması', 'Hamza becomes a Muslim', 'boykot'],
+  ['616', 'Hz. Hamza’nın müslüman olması', 'Hamza becomes a Muslim', 'hamza'],
   ['616', 'Hz. Ömer’in müslüman olması', '‘Umar becomes a Muslim', 'omer-islam'],
   ['617', 'Boykotun başlaması', 'The boycott begins', 'boykot'],
   ['620', 'Boykotun sona ermesi; Hz. Hatice’nin ve Ebû Tâlib’in vefatı (Hüzün Yılı)', 'The boycott ends; deaths of Khadija and Abu Talib (Year of Sorrow)', 'huzun'],
@@ -71,7 +72,7 @@ const KRONO = [
   ['624', 'İlk ramazan bayramı', 'The first Eid al-Fitr', ''],
   ['624', 'Benî Kaynukā‘ Gazvesi', 'The expedition against Banu Qaynuqa', ''],
   ['624', 'Hz. Ali ile Hz. Fâtıma’nın evlenmesi', '‘Ali and Fatima marry', 'cocuklar'],
-  ['625', 'Hz. Hasan’ın doğumu', 'Birth of Hasan', ''],
+  ['625', 'Hz. Hasan’ın doğumu', 'Birth of Hasan', 'hasan'],
   ['625', 'Uhud Gazvesi; Hz. Hamza’nın şehit düşmesi', 'The Battle of Uhud; martyrdom of Hamza', 'uhud'],
   ['625', 'Recî‘ ve Bi’rimaûne olayları', 'The events of al-Raji‘ and Bi’r Ma‘una', 'reci'],
   ['625', 'Nadîroğulları’nın Medine’den çıkarılması', 'Banu Nadir leave Medina', 'nadir'],
@@ -92,5 +93,6 @@ const KRONO = [
   ['644', 'Hz. Ömer’in vefatı; Hz. Osman’ın halife olması', 'Death of ‘Umar; ‘Uthman becomes caliph', 'osman'],
   ['656', 'Hz. Osman’ın şehit edilmesi; Hz. Ali’nin halife olması; Cemel', 'Martyrdom of ‘Uthman; ‘Ali becomes caliph; the Battle of the Camel', 'ali'],
   ['657', 'Sıffîn', 'The Battle of Siffin', 'ali'],
-  ['661', 'Hz. Ali’nin şehit edilmesi', 'Martyrdom of ‘Ali', 'ali']
+  ['661', 'Hz. Ali’nin şehit edilmesi', 'Martyrdom of ‘Ali', 'ali'],
+  ['661', 'Hz. Hasan’ın hilâfeti Hz. Muâviye’ye bırakması (birlik yılı)', 'Hasan hands the caliphate to Mu‘awiya (the year of unity)', 'hasan']
 ];

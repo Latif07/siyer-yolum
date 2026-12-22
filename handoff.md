@@ -11,7 +11,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 - **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Artifact önizleme https://claude.ai/artifact/GNZJ4FvR5zT4YhTzfB42gs (eski, güncel değil) · Repo https://github.com/Latif07/siyer-yolum
 - **Sürüm 0.3.3:** 52 ders, 9 bölüm sınavı; her derste âyet kartı (32 derste) ve "Bugün bize ne diyor?" kutusu; tekrar kutusu (1-3-7-21 gün); nazik geri bildirim; çocuk modunda hüzünlü derslerde uyarı kapısı (17 ders) ve günde 3 dersten sonra mola; seri bir dinlenme gününü tolere eder; Kaynaklar bölümü + tahmini/kesin tarih etiketi.
 - **Hesap girişi:** Kur'an Yolum ile aynı Firebase projesi (`tecvid-ogren`). İlerleme `users/{uid}/profiller/siyer-yolum` belgesine yazılır; girişte yerel+bulut birleştirilir. Site adresi Firebase’de yetkili, giriş sunucusu yanıt veriyor, `profiller` kuralı tecvid-ogren/firestore.rules’ta var; **gerçek hesapla denenmedi**. Sahte bulutla iki cihaz testi: `npm run test:esitleme`. APK’da Google düğmesi gizli (Firebase’de Android uygulaması kayıtlı değil).
-- **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 280 ekran, 52/52 ders, 0 hata. Ayrıca `tools/test/esitleme.js`, `tools/test/cevrimdisi.js`; üçü de Pages yayınından önce çalışır.
+- **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 308 ekran, 55/55 ders, 0 hata. Ayrıca `tools/test/esitleme.js`, `tools/test/cevrimdisi.js`; üçü de Pages yayınından önce çalışır.
 - APK yalnız commit mesajında `[apk]` varsa derlenir (0.2.0 commit'inde vardı).
 
 ## 03 · İlgili dosyalar
@@ -22,6 +22,8 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 | `www/js/data-ek.js` | Kitap sırası (`BOLUMLER`, `BOLUM_NO`), 17 ek ders, giris/aile dönemleri |
 | `www/js/data-ek2.js` | 5 yeni ders (omer-islam, kible, suffe, zeyd, ridde) + `DUSUN` (TR/EN) + `HASSAS` |
 | `www/js/ayet.js` | `AYET[dersId]` — Arapça + Diyanet meali / Saheeh (kaynak: Tanzil, Kur'an Yolum verisi) |
+| `www/js/data-ek3.js` | 3 ders (hamza, ahlak, hasan), TR ve EN birlikte |
+| `www/js/kisi.js` | Kişiler sözlüğü ve zaman çizgisi verisi |
 | `www/js/content-en*.js` | İngilizce içerik (aynı sıra/yapı); yeni ders → ikisine de ekle |
 | `www/js/cizim.js`, `cizim-cocuk.js` | Kendi SVG çizimlerimiz (gerçekçi / çocuksu) |
 | `www/js/bulut.js`, `firebase-config.js`, `js/firebase/` | Giriş + Firestore (lazy yüklenir) |
@@ -47,6 +49,8 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 12. Tasarım toplantısı (UI, UX, çocuk+anne, yetişkin/erişilebilirlik) önerileri uygulandı: 'Sonraki ders' ilk bitmemiş ders, günün bilgisi sırayı bozmaz; sınav sonucunda yanlışlar/yeniden dene, ders ≥1 doğruda tamamlanır; ders başına 1-3 yıldız ve 18 rozet; ebeveyn kapısı (toplama sorusu) arkasında çocuk modundan çıkış, mola atlama, Ben ayarları, 'Büyüklerle oku'; günlük ders sınırı (S.limit), günlük hedef halkası (S.hedef), 'Bu hafta' özeti (S.gecmis); yazı boyutu (S.yazi); arama + Kaydet (S.favori); kaldığın yerden devam (S.okuma, yerel); Dinle (konuşma sentezi); çocuk 'Olayları sırala'; Terimler (`sozluk.js`); fotoğraf şeridi; Yol patikası; kontrast/dokunma hedefi/aria-pressed düzeltmeleri; 'Büyük' → 'Yetişkin'; fotoğrafları çevrimdışı indir. Çocuk için 10 yeni SVG çizim.
 
 13. 22 Aralık: baştan sona inceleme (43 madde). 1–16 (kartlar, 571 tabanlı tarihler, geri tuşu, yerel gün, sıfırlama, içerik, salavat), 19–22 (tasarım) ve teknik 28–37 yapıldı. Hesap ve önbellek düzeltmeleri, gizlilik sayfası, `docs/magaza-imzasi.md`. 23–27 de yapıldı: Ben ekranı katlanır, «okudun mu?» sorusu, soru şıkları dengeli, çocuk sınırı `git()` içinde, 52/52 âyet ve çocuk çizimi. Kalan: 17 (hocaya sorulacaklar), 6 dersin fotoğrafı, 38–43 (yeni özellikler).
+
+14. 22 Aralık (0.3.3'ten sonra, **yayınlanmadı**): `docs/hocaya-sorular.md`; günlük hatırlatma (yalnız APK, `hatirKur`, eklenti `@capacitor/local-notifications`, **telefonda denenmedi**); çocuk profilleri (`EKRAN.profil`, kayıt `siyer-yolum.v1.p.<id>`, yalnız telefonda); kişiler ve zaman çizgisi (`kisi.js`); boyama (`EKRAN.boyama`) ve yazdırma (`EKRAN.yazdir`, yalnız web); âyet sesi (everyayah.com, Husarî, 80 dosya; sitede açık lisans metni yok, dosya kopyalanmadı); 3 yeni ders `data-ek3.js` (hamza, ahlak, hasan) → 55 ders. Benî Kaynukâ yazılmadı: erişilebilen kaynakta sebebi yok (DİA 403).
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
@@ -74,9 +78,9 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 **C0. 'Daha fazla bilgi' genişletme: YAPILDI (52/52).** Metinler uzun (çoğu 1500-2300 kr); çok uzun bulunursa her dersin son paragrafı çıkarılabilir. Zayıf kaynak: akabe/isra/nadir/iliskiler dia.txt'ten derlendi.
 
-**C. Görsel açıkları:** fotoğrafı olmayan 6 ders: siyer-ilmi, amine, omer-islam, boykot, reci, huneyn (22 Aralık: Commons API 429, Openverse günlük sınır, Met API 410). Commons sakinleşince kategori adlarıyla dene (Al-Masjid an-Nabawi alt kategorileri, Views of Mecca, Buildings in Mecca, Great Mosque of Kufa, Amr ibn al-As Mosque). Bedir'in ikinci fotoğrafı (`General view of the battlefield … Badr … (1).jpg`, Richard Mortel) lisansı doğrulanamadığı için eklenmedi. Erken çocukluk dersleri ve Hudeybiye/Fetih/Tebük/Mûte/Hayber için çocuk çizimi eksik; Siyer Atlası izin talebi kullanıcıda bekliyor.
+**C. Görsel açıkları:** fotoğrafı olmayan 9 ders: siyer-ilmi, amine, omer-islam, boykot, reci, huneyn, hamza, ahlak, hasan (22 Aralık: Commons API 429, Openverse günlük sınır, Met API 410). Commons sakinleşince kategori adlarıyla dene (Al-Masjid an-Nabawi alt kategorileri, Views of Mecca, Buildings in Mecca, Great Mosque of Kufa, Amr ibn al-As Mosque). Bedir'in ikinci fotoğrafı (`General view of the battlefield … Badr … (1).jpg`, Richard Mortel) lisansı doğrulanamadığı için eklenmedi. Erken çocukluk dersleri ve Hudeybiye/Fetih/Tebük/Mûte/Hayber için çocuk çizimi eksik; Siyer Atlası izin talebi kullanıcıda bekliyor.
 
-**D. Ertelenenler:** yerel bildirim/hatırlatma (Capacitor local-notifications eklentisi + APK gerekir); kayıtlı kıraat sesi; boşluk doldurma tipi soru; çocuk için 'Daha çok öğren' sade metinleri (şimdilik ebeveyn kapısı arkasında); Siyer Vakfı başlıklarının İngilizcesi; ders başına fotoğraf (15 ders hâlâ fotoğrafsız, Commons denemesi 2/3 planlı).
+**D. Ertelenenler:** Benî Kaynukâ dersi (kaynak gerekir); boşluk doldurma tipi soru; çocuk için 'Daha çok öğren' sade metinleri (şimdilik ebeveyn kapısı arkasında); Siyer Vakfı başlıklarının İngilizcesi; ders başına fotoğraf (15 ders hâlâ fotoğrafsız, Commons denemesi 2/3 planlı).
 
 ## Haftalık güncelleme
 Her hafta bu dosyada: tarih + son commit satırını, 02/04/05/06 bölümlerini güncelle; bitenleri 06'dan 04'e taşı, yeni hata/ders çıkar. Commit mesajı: `handoff: haftalık güncelleme`.
