@@ -1,7 +1,15 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.3.1';
+  const SURUM = '0.3.2';
   const LISTE = [
+    { s: '0.3.2', t: '2026-12-22', l: [
+      'Her derste konuyla ilgili âyet; çocuk modunda her derse çizim',
+      'Beş derse yeni fotoğraf',
+      '"Ben" ekranı kısaldı: dil ve yazı boyutu üstte, diğerleri dokununca açılır',
+      'Hızlı geçilen derste "Bu dersi okudun mu?" sorusu',
+      'Çocuğun günlük ders sınırı "Yol" ekranında da geçerli',
+      'Sınav şıkları yenilendi',
+    ] },
     { s: '0.3.1', t: '2026-12-22', l: [
       'Uygulama yeniden açılınca hesap bağlı kalır ve ilerleme eşitlenir',
       'Yeni telefonda giriş yapınca ayarlar da gelir',
