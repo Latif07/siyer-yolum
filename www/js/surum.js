@@ -1,7 +1,11 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.3.2';
+  const SURUM = '0.3.3';
   const LISTE = [
+    { s: '0.3.3', t: '2026-12-22', l: [
+      'Beş yeni renk teması: Firuze, Gece mavisi, Lavanta, Gül ve Toprak ("Ben" ekranında)',
+      'Çocuk modunda turuncu düğmelerin yazısı daha okunaklı',
+    ] },
     { s: '0.3.2', t: '2026-12-22', l: [
       'Her derste konuyla ilgili âyet; çocuk modunda her derse çizim',
       'Beş derse yeni fotoğraf',
