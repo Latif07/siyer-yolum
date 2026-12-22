@@ -87,8 +87,10 @@
     const b = TUM.find(e => e.x.id !== id && !gecti(e.x.id)); if (b) return b;
     const i = TUM.findIndex(e => e.x.id === id); return TUM[i + 1] || null; };
   const donemOran = d => { const l = d.dersler; return [l.filter(x => gecti(x.id)).length, l.length]; };
-  const gunBugun = () => new Date().toISOString().slice(0, 10);
-  const gunEkle = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  // Gün, telefonun kendi saatine göre değişir (UTC değil)
+  const gunYaz = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const gunEkle = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return gunYaz(d); };
+  const gunBugun = () => gunEkle(0);
   const ARALIK = [1, 3, 7, 21];
   const HASSAS_ONAY = {};
   let MOLA_SONRA = null;
@@ -329,7 +331,7 @@
   // ------------------------------------------------------------ ekranlar
   EKRAN.ana = function () {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira0 = siradaki(), yarim = S.okuma && ders(S.okuma.id) && !gecti(S.okuma.id) ? ders(S.okuma.id) : null, sira = yarim || sira0;
-    const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.now() / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
+    const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.parse(gunBugun()) / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
     app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, modDugme())}<main>
       <p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>
       ${sira ? bugunHero(sira, yarim, bitti, tum) : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
