@@ -276,3 +276,4 @@ body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
   html, body, main { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .kagit h2, .boyama h2 { color: #000 !important; } .kagit li { break-inside: avoid; } .kagit .yeni-sayfa { break-before: page; } .tuval { border: 0; }
 }
+.ayet #ayet-ses { display: flex; margin: 12px 0 0; }

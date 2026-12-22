@@ -173,6 +173,7 @@
     const [ad, a] = yigin[yigin.length - 1];
     if (ad !== 'ben' && ad !== 'kapi') EBV = false;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
+    sesDur();
     EKRAN[ad](...a);
     app.querySelectorAll('.secim button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false'));
     app.querySelectorAll('[data-geri]').forEach(b => b.onclick = geri);
@@ -306,7 +307,7 @@
     A.forEach(g => L.push(`<b>${T('Görsel', 'Image')}:</b> ${esc(g.baslik)} · Siyer Atlası, Siyer Vakfı`));
     const e = ders(id), ks = e ? [...new Set(e.x.buyuk.olaylar.map(o => o.k).filter(Boolean))] : [];
     if (ks.length) L.push(`<b>${T('Kaynaklar', 'Sources cited')}:</b> ${esc(ks.join('; '))}`);
-    if (typeof AYET !== 'undefined' && AYET[id]) L.push(`<b>${T('Âyet', 'Verse')}:</b> ${T('Arapça metin Tanzil.net’ten, Türkçe meal Diyanet İşleri Başkanlığı’ndan', 'Arabic text from Tanzil.net, translation Saheeh International')} · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>`);
+    if (typeof AYET !== 'undefined' && AYET[id]) L.push(`<b>${T('Âyet', 'Verse')}:</b> ${T('Arapça metin Tanzil.net’ten, Türkçe meal Diyanet İşleri Başkanlığı’ndan', 'Arabic text from Tanzil.net, translation Saheeh International')} · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · ${T('Ses: Mahmûd Halîl el-Husarî,', 'Audio: Mahmoud Khalil al-Husary,')} <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a>`);
     L.push(T('Tarihler DİA kronolojisine göredir; “~” tahmini demektir. Farklı rivayet varsa ikisi de yazılır.', 'Dates follow the DİA chronology; “~” means approximate. Where accounts differ, both are given.'));
     if (!L.length) return '';
     const liste = `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
@@ -315,9 +316,22 @@
   // Konuyla ilgili âyet (iniş sebebi iddiası değil): Arapça + Diyanet meali / Saheeh International
   // Diyanet meâli bazı âyetleri birlikte çevirir: aynı metin bir kez yazılır; açık kalan tırnak kapatılır
   const meal = l => { const m = l.filter((t, i) => t !== l[i - 1]).join('. ').replace(/([?!.,;:])\. /g, '$1 '); return m + ((m.match(/"/g) || []).length % 2 ? '"' : '') + '.'; };
+  // Âyet sesi: everyayah.com'dan (Mahmûd Halîl el-Husarî) sırayla çalınır; dosyalar uygulamada saklanmaz, internet gerekir
+  const ayetSesleri = id => { const m = AYET[id].ref[0].match(/(\d+):(\d+)(?:[-–](\d+))?/); if (!m) return []; const p = n => String(n).padStart(3, '0'), l = []; for (let i = +m[2]; i <= +(m[3] || m[2]); i++) l.push(`https://everyayah.com/data/Husary_128kbps/${p(m[1])}${p(i)}.mp3`); return l; };
+  let SES = null;
+  function sesDur() { if (SES) { const s = SES; SES = null; s.onended = s.onerror = null; s.pause(); } const b = $('#ayet-ses'); if (b) { b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = T('▶ Âyeti dinle', '▶ Listen to the verse'); } }
+  function sesCal(id) {
+    if (SES) return sesDur();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    const l = ayetSesleri(id), b = $('#ayet-ses'); let i = 0; const s = SES = new Audio();
+    const hata = () => { if (SES !== s) return; sesDur(); toast(T('Ses açılamadı; internet bağlantını kontrol et.', 'Could not play the audio; check your connection.')); };
+    const cal = () => { s.src = l[i]; const p = s.play(); if (p && p.catch) p.catch(hata); };
+    s.onended = () => { if (++i < l.length) cal(); else sesDur(); }; s.onerror = hata;
+    b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = T('■ Durdur', '■ Stop'); cal();
+  }
   function ayetKarti(id) {
     const a = typeof AYET !== 'undefined' && AYET[id]; if (!a) return '';
-    const ic = `<p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc(meal(S.dil === 'en' ? a.en : a.tr))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small>`;
+    const ic = `<p class="ar" dir="rtl" lang="ar">${esc(a.ar.join(' '))}</p><p class="mealay">${esc(meal(S.dil === 'en' ? a.en : a.tr))}</p><small>${esc(T(a.ref[0], a.ref[1]))}</small><button class="btn ikincil dar" id="ayet-ses" aria-pressed="false"><span>${T('▶ Âyeti dinle', '▶ Listen to the verse')}</span></button>`;
     // çocuk modunda ekran kısa kalsın: âyet katlanır
     return cocuk() ? `<details class="ayet" id="s-ayet"><summary><b>${T('Konuyla ilgili âyet', 'A related verse')}</b></summary>${ic}</details>` : `<section class="ayet" id="s-ayet"><h3>${T('Konuyla ilgili âyet', 'A related verse')}</h3>${ic}</section>`;
   }
@@ -445,11 +459,12 @@
       $('#ileri').replaceWith(k); $('#okudum').onclick = () => gec(true); $('#okumadim').onclick = () => gec(false); $('#okudum').focus();
     };
     okumaIzle(id);
+    if ($('#ayet-ses')) $('#ayet-ses').onclick = () => sesCal(id);
     if ($('#boya')) $('#boya').onclick = () => git('boyama', id);
     if ($('#yazdir')) $('#yazdir').onclick = () => git('yazdir', id);
     const oy = $('#oyun'); if (oy) oy.onclick = () => git('oyun', id);
     const dn = $('#dinle'); if (dn) dn.onclick = () => {
-      const ss = window.speechSynthesis, acik = dn.getAttribute('aria-pressed') === 'true'; ss.cancel();
+      sesDur(); const ss = window.speechSynthesis, acik = dn.getAttribute('aria-pressed') === 'true'; ss.cancel();
       if (acik) { dn.setAttribute('aria-pressed', 'false'); dn.querySelector('span').textContent = T('Dinle', 'Listen'); return; }
       const metin = [x.baslik, v.ozet].concat(v.olaylar.map(o => o.b + '. ' + o.m)).join('. '), u = new SpeechSynthesisUtterance(metin);
       u.lang = S.dil === 'en' ? 'en-GB' : 'tr-TR'; u.rate = cocuk() ? .9 : 1;

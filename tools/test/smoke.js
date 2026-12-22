@@ -127,6 +127,14 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
     if (Object.keys(harf).length < 3 || Math.max(...Object.values(harf)) > 60) h.push('soru kâğıdında şıklar dengesiz: ' + JSON.stringify(harf));
     return h;
   }));
+  // Âyet sesi (sahte oynatıcı): âyet sayısı kadar dosya sırayla çalınır, ekran değişince susar
+  hatalar.push(...await sayfa.evaluate(() => {
+    const h = [], eski = window.Audio; let son; window.Audio = function () { son = this; this.l = []; this.play = () => { this.l.push(this.src); return Promise.resolve(); }; this.pause = () => { this.durdu = 1; }; };
+    window.SY.S.mod = 'buyuk'; window.SY.TUM.forEach(e => { const id = e.x.id; if (!AYET[id]) return; window.SY.sekme('ana'); window.SY.git('ders', id); const k = document.querySelector('#birlikte'); if (k) k.click();
+      if (!document.querySelector('#ayet-ses')) return h.push('âyet sesi düğmesi yok: ' + id); document.querySelector('#ayet-ses').click(); while (son.onended) son.onended(); if (son.l.length !== AYET[id].ar.length || son.l.some(u => !/\/\d{6}\.mp3$/.test(u))) h.push('âyet sesi sayısı: ' + id + ' ' + son.l.length + '/' + AYET[id].ar.length); });
+    window.SY.sekme('ana'); window.SY.git('ders', 'hira'); document.querySelector('#ayet-ses').click(); const s = son; window.SY.sekme('ana'); if (!s.durdu) h.push('ekran değişince ses susmadı');
+    window.Audio = eski; return h;
+  }));
   // Günlük hatırlatma: sahte eklentiyle 14 gün kurulur, bugün çalışıldıysa bugünkü atlanır, kapatınca silinir
   hatalar.push(...await sayfa.evaluate(async () => {
     const h = [], eski = window.Capacitor, S = window.SY.S; let kurulu = [];
