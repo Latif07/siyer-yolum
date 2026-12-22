@@ -645,7 +645,7 @@
       <div class="secim" role="group" aria-label="${T('Yazı boyutu', 'Text size')}">${[[100, 'Normal', 'Normal'], [120, 'Büyük', 'Large'], [140, 'Çok büyük', 'Extra large']].map(([v, a, e]) => `<button data-y="${v}" class="${(S.yazi || 100) === v ? 'on' : ''}" style="font-size:${v / 100}rem">${T(a, e)}</button>`).join('')}</div>
       <p class="baslik">${T('Uygulama', 'App')}</p>
       <button class="bolum" id="cevrimdisi"><span class="ikon">${IKON.harita}</span><span class="bad">${T('Fotoğrafları çevrimdışı için indir', 'Download photos for offline use')}<small class="soluk" style="display:block;font-weight:400">${T('Uygulama bir kez açıldıktan sonra yazılar çevrimdışı da çalışır; fotoğraflar açıldıkça saklanır.', 'After the first open the text works offline; photos are stored as you view them.')}</small></span></button>
-      <button class="bolum tehlike" id="sifirla"><span class="ikon" style="color:var(--kotu)">${IKON.sil}</span><span class="bad">${T(sifirlaOnay ? 'Emin misin? Tekrar dokun' : 'İlerlemeyi sıfırla', sifirlaOnay ? 'Are you sure? Tap again' : 'Reset progress')}<small>${T(sifirlaOnay ? 'Tüm dersler ve sınav sonuçları silinir' : 'Dersler ve sınav sonuçları silinir', sifirlaOnay ? 'All lessons and quiz results will be deleted' : 'Lessons and quiz results are deleted')}</small></span></button></div>
+      <button class="bolum tehlike" id="sifirla"><span class="ikon" style="color:var(--kotu)">${IKON.sil}</span><span class="bad">${T(sifirlaOnay ? 'Emin misin? Tekrar dokun' : 'İlerlemeyi sıfırla', sifirlaOnay ? 'Are you sure? Tap again' : 'Reset progress')}<small>${T(sifirlaOnay ? 'Dersler, yıldızlar, seri ve sınav sonuçları silinir; kaydettiklerin kalır' : 'Dersler, yıldızlar, seri ve sınav sonuçları silinir', sifirlaOnay ? 'Lessons, stars, streak and quiz results will be deleted; saved lessons stay' : 'Lessons, stars, streak and quiz results are deleted')}</small></span></button></div>
       <p class="soluk kucukyazi" style="margin-top:18px">${T('İçerik taslaktır: tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesi ve kronolojisiyle karşılaştırılmıştır; yayın öncesi Diyanet yayınlarıyla da doğrulanmalıdır.', 'The content is a draft: dates were compared with the TDV Encyclopedia of Islam “Muhammed” article and its chronology, and should also be verified against Diyanet publications before release. The English text is a translation of the Turkish content.')}</p>
       <p class="soluk kucukyazi">${T('Siyer Yolum', 'Seerah Path')} ${esc(SURUM_BILGI.SURUM)}</p></main>`;
     hesapBagla();
@@ -662,7 +662,7 @@
       for (const u of yol) { try { await fetch(u); n++; } catch (e) { } }
       toast(T(n + ' fotoğraf kaydedildi', n + ' photos saved'));
     };
-    $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; S.biten = {}; S.sinav = {}; S.seri = { gun: 0, son: '' }; kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
+    $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; S.biten = {}; S.sinav = {}; S.yildiz = {}; S.tekrar = {}; S.gecmis = {}; S.enSeri = 0; S.okuma = null; S.gunluk = { tarih: '', n: 0, devam: 0 }; S.seri = { gun: 0, son: '' }; kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
   };
 
   window.SY = { EKRAN, git, sekme, geri, S, get TUM() { return TUM; }, ciz, dilAyarla, durum: () => yigin.slice() };
