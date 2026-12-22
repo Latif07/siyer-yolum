@@ -110,6 +110,7 @@
   const ARALIK = [1, 3, 7, 21];
   const HASSAS_ONAY = {};
   let MOLA_SONRA = null;
+  let OKUMA_BAS = { id: '', t: 0 }; // açık dersin ekrana geldiği an
   // Kaldığın yeri hatırla: açık dersin kaydırma oranı yerelde saklanır
   let OKUMA_T = 0;
   function okumaIzle(id) {
@@ -152,7 +153,10 @@
   // ------------------------------------------------------------ yönlendirme (Kur'an Yolum'daki ekran yığını)
   const EKRAN = {};
   let yigin = [[KAYITLI || S.hosgeldin ? 'ana' : 'ilk', []]];
-  function git(ad, ...a) { yigin.push([ad, a]); ciz(); window.scrollTo(0, 0); }
+  function git(ad, ...a) {
+    // Çocuğun günlük sınırı dolduysa yeni ders nereden açılırsa açılsın mola çıkar; bitmiş dersler yeniden okunabilir
+    if (ad === 'ders' && ders(a[0]) && !gecti(a[0]) && molaMi()) { MOLA_SONRA = ders(a[0]); ad = 'mola'; a = []; }
+    yigin.push([ad, a]); ciz(); window.scrollTo(0, 0); }
   function geri() { if (yigin.length > 1) { yigin.pop(); ciz(); window.scrollTo(0, 0); } }
   function sekme(ad, ...a) { yigin = [[ad, a]]; ciz(); window.scrollTo(0, 0); }
   function ciz() {
@@ -416,8 +420,16 @@
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
       ${cocuk() && SIRALI.includes(id) ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
       <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${kaynaklar(id)}</main>`;
-    // İleri: soruları beklemeden bir sonraki derse geçer (ders okunmuş sayılır); sorular isteğe bağlı
-    $('#ileri').onclick = () => { bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
+    // İleri: soruları beklemeden bir sonraki derse geçer; sorular isteğe bağlı.
+    // Ders birkaç saniyede geçildiyse okunmuş sayılmaz, önce sorulur.
+    if (OKUMA_BAS.id !== id) OKUMA_BAS = { id, t: Date.now() };
+    $('#ileri').onclick = () => {
+      const gec = okundu => { if (okundu) bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
+      if (gecti(id) || Date.now() - OKUMA_BAS.t >= (cocuk() ? 10 : 20) * 1000) return gec(true);
+      const k = document.createElement('section'); k.className = 'kart nazik'; k.id = 'okudun'; k.setAttribute('role', 'group'); k.setAttribute('aria-label', T('Bu dersi okudun mu?', 'Did you read this lesson?'));
+      k.innerHTML = `<h2>${T('Bu dersi okudun mu?', 'Did you read this lesson?')}</h2><button class="btn" id="okudum">${T('Evet, okudum', 'Yes, I read it')}</button><button class="btn ikincil" id="okumadim">${T('Hayır, sonra okurum', 'No, I’ll read it later')}</button>`;
+      $('#ileri').replaceWith(k); $('#okudum').onclick = () => gec(true); $('#okumadim').onclick = () => gec(false); $('#okudum').focus();
+    };
     okumaIzle(id);
     const oy = $('#oyun'); if (oy) oy.onclick = () => git('oyun', id);
     const dn = $('#dinle'); if (dn) dn.onclick = () => {
@@ -449,7 +461,7 @@
   const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= (S.limit || 3) && !S.gunluk.devam;
   function sonrakineGit(sn, pop) {
     for (let i = 0; i < pop; i++) yigin.pop();
-    if (sn && molaMi()) { MOLA_SONRA = sn; git('mola'); } else if (sn) git('ders', sn.x.id); else { toast(T('Bütün dersleri bitirdin', 'You finished all the lessons')); sekme('yol'); }
+    if (sn) git('ders', sn.x.id); else { toast(T('Bütün dersleri bitirdin', 'You finished all the lessons')); sekme('yol'); }
   }
   function tekrarYaz(q, dogru) {
     if (!q._k) return;
@@ -650,6 +662,9 @@
     const dil = S.dil;
     fetch('gizlilik.html').then(r => r.text()).then(h => { const a = new DOMParser().parseFromString(h, 'text/html').querySelector('article[lang="' + dil + '"]'), k = $('#giz'); if (a && k) k.innerHTML = a.innerHTML; }, () => { const k = $('#giz'); if (k) k.textContent = T('Açılamadı; internet gelince tekrar dene.', 'Could not open; try again when online.'); });
   };
+  // "Ben" ekranında katlanan bölümler: kapalı başlar, açılan bölüm ekran yenilenince açık kalır
+  const GRUP_ACIK = {};
+  const grup = (id, ad, alt, ic) => `<details class="detay grup" data-grup="${id}" ${GRUP_ACIK[id] ? 'open' : ''}><summary><span>${ad}<small>${alt}</small></span></summary>${ic}</details>`;
   EKRAN.ben = function () {
     const sifirlaOnay = EKRAN.ben._onay;
     if (cocuk() && !EBV) {
@@ -658,31 +673,35 @@
       app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
       return;
     }
+    const RZ = rozetler();
     app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>
       ${ozetKarti()}
+      <p class="baslik">${T('Dil', 'Language')}</p>
+      <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Dil', 'Language')}"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
+      <p class="baslik">${T('Yazı boyutu', 'Text size')}</p>
+      <div class="secim" role="group" aria-label="${T('Yazı boyutu', 'Text size')}">${[[100, 'Normal', 'Normal'], [120, 'Büyük', 'Large'], [140, 'Çok büyük', 'Extra large']].map(([v, a, e]) => `<button data-y="${v}" class="${(S.yazi || 100) === v ? 'on' : ''}" style="font-size:${v / 100}rem">${T(a, e)}</button>`).join('')}</div>
+      <div style="height:18px"></div>
       ${hesapKarti()}
       ${favoriKarti()}
-      ${rozetKarti()}
-      ${haftaKarti()}
-      <p class="baslik">${T('Günlük hedefin', 'Your daily goal')}</p>
+      ${grup('gorunum', T('Mod ve tema', 'Mode and theme'), T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode'), `      <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
+      <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Mod', 'Mode')}"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Yetişkin', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
+      <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili; Yetişkin modunda ayrıntılı ve kaynaklıdır (yazıyı büyütmek için yukarıdaki “Yazı boyutu”nu kullan).', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>
+      <p class="baslik">${T('Tema', 'Theme')}</p>
+      <div class="secim" role="group" aria-label="${T('Tema', 'Theme')}"><button data-t="oto" class="${S.tema === 'oto' ? 'on' : ''}">${T('Otomatik', 'Auto')}</button><button data-t="acik" class="${S.tema === 'acik' ? 'on' : ''}">${T('Açık', 'Light')}</button><button data-t="koyu" class="${S.tema === 'koyu' ? 'on' : ''}">${T('Koyu', 'Dark')}</button></div>
+`)}
+      ${grup('hedef', T('Günlük hedef ve çocuk sınırı', 'Daily goal and kids limit'), T('Hedef ' + (S.hedef || 1) + ' ders · çocukta en çok ' + (S.limit || 3), 'Goal ' + (S.hedef || 1) + ' · kids up to ' + (S.limit || 3)), `      <p class="baslik">${T('Günlük hedefin', 'Your daily goal')}</p>
       <div class="secim" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="${T('Günlük hedef', 'Daily goal')}">${[1, 2, 3].map(v => `<button data-hed="${v}" class="${(S.hedef || 1) === v ? 'on' : ''}">${v} ${T('ders', v > 1 ? 'lessons' : 'lesson')}</button>`).join('')}</div>
       <p class="baslik">${T('Çocuk modunda günde kaç ders?', 'Lessons per day in kids mode')}</p>
       <div class="secim" style="grid-template-columns:repeat(4,1fr)" role="group" aria-label="${T('Günlük ders sınırı', 'Daily lesson limit')}">${[1, 2, 3, 5].map(v => `<button data-lim="${v}" class="${(S.limit || 3) === v ? 'on' : ''}">${v}</button>`).join('')}</div>
-      <p class="baslik">${T('Dil', 'Language')}</p>
-      <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Dil', 'Language')}"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
-      <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
-      <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Mod', 'Mode')}"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Yetişkin', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
-      <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili; Yetişkin modunda ayrıntılı ve kaynaklıdır (yazıyı büyütmek için aşağıdaki “Yazı boyutu”nu kullan).', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>
-      <p class="baslik">${T('Tema', 'Theme')}</p>
-      <div class="secim" role="group" aria-label="${T('Tema', 'Theme')}"><button data-t="oto" class="${S.tema === 'oto' ? 'on' : ''}">${T('Otomatik', 'Auto')}</button><button data-t="acik" class="${S.tema === 'acik' ? 'on' : ''}">${T('Açık', 'Light')}</button><button data-t="koyu" class="${S.tema === 'koyu' ? 'on' : ''}">${T('Koyu', 'Dark')}</button></div>
-      <p class="baslik">${T('Yazı boyutu', 'Text size')}</p>
-      <div class="secim" role="group" aria-label="${T('Yazı boyutu', 'Text size')}">${[[100, 'Normal', 'Normal'], [120, 'Büyük', 'Large'], [140, 'Çok büyük', 'Extra large']].map(([v, a, e]) => `<button data-y="${v}" class="${(S.yazi || 100) === v ? 'on' : ''}" style="font-size:${v / 100}rem">${T(a, e)}</button>`).join('')}</div>
-      <p class="baslik">${T('Uygulama', 'App')}</p>
-      ${yerliMi() ? '' : `<button class="bolum" id="cevrimdisi"><span class="ikon">${IKON.harita}</span><span class="bad">${T('Fotoğrafları çevrimdışı için indir', 'Download photos for offline use')}<small class="soluk" style="display:block;font-weight:400">${T('Uygulama bir kez açıldıktan sonra yazılar çevrimdışı da çalışır; fotoğraflar açıldıkça saklanır.', 'After the first open the text works offline; photos are stored as you view them.')}</small></span></button>`}
+`)}
+      ${grup('rozet', T('Rozetlerim', 'My badges'), RZ.filter(z => z.ok).length + ' / ' + RZ.length, rozetKarti())}
+      ${grup('hafta', T('Bu hafta', 'This week'), T('Haftalık özet ve zorlanılan dersler', 'Weekly summary and difficult lessons'), haftaKarti())}
+      ${grup('uygulama', T('Uygulama', 'App'), T('Gizlilik, sıfırlama', 'Privacy, reset'), `      ${yerliMi() ? '' : `<button class="bolum" id="cevrimdisi"><span class="ikon">${IKON.harita}</span><span class="bad">${T('Fotoğrafları çevrimdışı için indir', 'Download photos for offline use')}<small class="soluk" style="display:block;font-weight:400">${T('Uygulama bir kez açıldıktan sonra yazılar çevrimdışı da çalışır; fotoğraflar açıldıkça saklanır.', 'After the first open the text works offline; photos are stored as you view them.')}</small></span></button>`}
       <button class="bolum" data-git="gizlilik"><span class="ikon">${IKON.kitap}</span><span class="bad">${T('Gizlilik', 'Privacy')}<small>${T('Hangi bilgiler nerede saklanır, nasıl silinir', 'What is stored, where, and how to delete it')}</small></span></button>
-      <button class="bolum tehlike" id="sifirla"><span class="ikon" style="color:var(--kotu)">${IKON.sil}</span><span class="bad">${T(sifirlaOnay ? 'Emin misin? Tekrar dokun' : 'İlerlemeyi sıfırla', sifirlaOnay ? 'Are you sure? Tap again' : 'Reset progress')}<small>${T(sifirlaOnay ? 'Dersler, yıldızlar, seri ve sınav sonuçları silinir; kaydettiklerin kalır' : 'Dersler, yıldızlar, seri ve sınav sonuçları silinir', sifirlaOnay ? 'Lessons, stars, streak and quiz results will be deleted; saved lessons stay' : 'Lessons, stars, streak and quiz results are deleted')}</small></span></button></div>
+      <button class="bolum tehlike" id="sifirla"><span class="ikon" style="color:var(--kotu)">${IKON.sil}</span><span class="bad">${T(sifirlaOnay ? 'Emin misin? Tekrar dokun' : 'İlerlemeyi sıfırla', sifirlaOnay ? 'Are you sure? Tap again' : 'Reset progress')}<small>${T(sifirlaOnay ? 'Dersler, yıldızlar, seri ve sınav sonuçları silinir; kaydettiklerin kalır' : 'Dersler, yıldızlar, seri ve sınav sonuçları silinir', sifirlaOnay ? 'Lessons, stars, streak and quiz results will be deleted; saved lessons stay' : 'Lessons, stars, streak and quiz results are deleted')}</small></span></button>`)}
       <p class="soluk kucukyazi" style="margin-top:18px">${T('İçerik taslaktır: tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesi ve kronolojisiyle karşılaştırılmıştır; yayın öncesi Diyanet yayınlarıyla da doğrulanmalıdır.', 'The content is a draft: dates were compared with the TDV Encyclopedia of Islam “Muhammed” article and its chronology, and should also be verified against Diyanet publications before release. The English text is a translation of the Turkish content.')}</p>
       <p class="soluk kucukyazi">${T('Siyer Yolum', 'Seerah Path')} ${esc(SURUM_BILGI.SURUM)}</p></main>`;
+    app.querySelectorAll('[data-grup]').forEach(g => g.ontoggle = () => { GRUP_ACIK[g.dataset.grup] = g.open; });
     hesapBagla();
     app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));

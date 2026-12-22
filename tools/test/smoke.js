@@ -51,7 +51,7 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   for (;;) {
     adim++;
     const son = await sayfa.evaluate(() => !document.querySelector('#ileri').textContent.includes('İleri'));
-    await sayfa.click('#ileri');
+    await sayfa.click('#ileri'); await sayfa.click('#okudum');
     if (son) break;
   }
   await sayfa.evaluate(() => window.SY.git('ders', 'fil'));
@@ -77,6 +77,19 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   // Yanlış cevap sonrası tekrar kutusu dolar ve tekrar ekranı çalışır
   await sayfa.evaluate(() => { window.SY.S.tekrar = { 'fil#0': { lvl: 0, due: '2000-01-01' } }; window.SY.sekme('tekrar'); });
   if (!(await sayfa.$('.sik'))) hatalar.push('tekrar ekranında soru yok');
+  // Hızlı geçilen ders "sonra okurum" ile bitmiş sayılmaz; günlük sınır dolunca Yol'dan da yeni ders açılmaz, bitmiş ders açılır
+  const sinir = await sayfa.evaluate(() => {
+    const S = window.SY.S, h = [], son = () => window.SY.durum().slice(-1)[0][0];
+    Object.assign(S, { mod: 'buyuk', biten: {}, gunluk: { tarih: '', n: 0, devam: 0 }, limit: 1 });
+    window.SY.sekme('yol'); window.SY.git('ders', 'sut'); document.querySelector('#ileri').click(); document.querySelector('#okumadim').click();
+    if (S.biten.sut) h.push('okunmayan ders bitmiş sayıldı');
+    S.mod = 'cocuk'; window.SY.sekme('yol'); window.SY.git('ders', 'fil'); document.querySelector('#ileri').click(); document.querySelector('#okudum').click();
+    if (son() !== 'mola') h.push('sınırdan sonra mola çıkmadı');
+    window.SY.sekme('yol'); document.querySelector('[data-ders="sut"]').click(); if (son() !== 'mola') h.push('Yol’dan günlük sınır aşıldı');
+    window.SY.sekme('yol'); document.querySelector('[data-ders="fil"]').click(); if (son() !== 'ders') h.push('bitmiş ders açılmadı');
+    return h;
+  });
+  hatalar.push(...sinir);
   // Fotoğraf dosyaları yerinde mi (ekranda geç yüklendikleri için tek tek bakılır)
   (await sayfa.evaluate(() => Object.values(GORSEL).flat().map(g => g.dosya))).forEach(f => { if (!fs.existsSync(path.join(ROOT, f))) kayip.add(f); });
   if (kayip.size) hatalar.push('eksik dosya: ' + [...kayip].join(', '));

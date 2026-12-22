@@ -236,3 +236,7 @@ body[data-mod="cocuk"] .btn.acik { color: #b4530f; }
 .gizlilik h2:first-child { margin-top: 0; }
 .gizlilik p { margin: 0 0 8px; } .gizlilik a { color: var(--ana); overflow-wrap: anywhere; }
 .bolum + .bolum { margin-top: 10px; }
+.grup > summary { list-style: none; color: var(--metin); min-height: 48px; justify-content: space-between; } .grup > summary::-webkit-details-marker { display: none; }
+.grup > summary::after { content: '▸'; color: var(--soluk); } .grup[open] > summary::after { content: '▾'; }
+.grup > summary small { display: block; color: var(--soluk); font-weight: 400; }
+.grup .kart { border: 0; box-shadow: none; padding: 8px 0 0; margin: 0; } .grup .kart > h2 { display: none; }

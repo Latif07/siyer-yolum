@@ -26,7 +26,7 @@ const bekle = (ad, ok) => { if (!ok) hatalar.push(ad); };
   const S = p => p.evaluate(() => JSON.parse(JSON.stringify(window.SY.S)));
   const yaz = p => p.waitForTimeout(1900); // bulutaYaz 1,5 sn bekler
   const A = await telefon();
-  await A.evaluate(() => { Object.assign(window.SY.S, { yazi: 120, tema: 'koyu', hedef: 3 }); window.SY.git('ders', 'fil'); document.querySelector('#fav').click(); document.querySelector('#ileri').click(); });
+  await A.evaluate(() => { Object.assign(window.SY.S, { yazi: 120, tema: 'koyu', hedef: 3 }); window.SY.git('ders', 'fil'); document.querySelector('#fav').click(); document.querySelector('#ileri').click(); document.querySelector('#okudum').click(); });
   await gir(A); await yaz(A);
   bekle('A ilerlemesi buluta yazılmadı', JSON.parse(bulut) && JSON.parse(bulut).biten.fil);
   const B = await telefon(); await gir(B); let s = await S(B);
