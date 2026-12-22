@@ -492,7 +492,7 @@
 
   // İlk açılış: dil ve mod tek seferde seçilir (sonra yalnız "Ben" ekranından değişir)
   EKRAN.ilk = function () {
-    app.innerHTML = `<main style="padding-top:40px"><div style="text-align:center;margin-bottom:20px"><span class="logo" style="display:inline-block;transform:scale(1.8);margin-bottom:14px">${IKON.ay}</span><h1 style="margin:0">Siyer Yolum</h1><p class="soluk">${T('Peygamberimizin hayatını adım adım öğren', 'Learn the Prophet’s life step by step')}</p></div>
+    app.innerHTML = `<main style="padding-top:40px"><div style="text-align:center;margin-bottom:20px"><span class="logo" style="display:inline-block;transform:scale(1.8);margin-bottom:14px">${IKON.ay}</span><h1 style="margin:0">Siyer Yolum</h1><p class="soluk">${T('Peygamberimizin (s.a.v.) hayatını adım adım öğren', 'Learn the Prophet’s (pbuh) life step by step')}</p></div>
       <p class="baslik">Dil / Language</p>
       <div class="secim" style="grid-template-columns:repeat(2,1fr)"><button data-dil="tr" class="${S.dil === 'tr' ? 'on' : ''}" lang="tr">Türkçe</button><button data-dil="en" class="${S.dil === 'en' ? 'on' : ''}" lang="en">English</button></div>
       <p class="baslik">${T('Kim okuyacak?', 'Who is reading?')}</p>
