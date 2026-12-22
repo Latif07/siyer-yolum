@@ -11,7 +11,7 @@ const sunucu = http.createServer((q, r) => {
   r.writeHead(200, { 'Content-Type': TIP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 // Çizilmesi gereken ekranlar. Yeni ekran eklenince buraya ekle.
-const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['kapi'], ['gizlilik'], ['profil'], ['kisiler'], ['cizgi'], ['oyun', 'fil']];
+const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['kapi'], ['gizlilik'], ['profil'], ['kisiler'], ['cizgi'], ['yazdir', 'fil'], ['oyun', 'fil']];
 
 (async () => {
   await new Promise(c => sunucu.listen(0, c));
@@ -115,6 +115,17 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
     KRONO.forEach(k => { const n = +k[0].replace('~', ''); if (!(n >= y)) h.push('zaman çizgisi sırasız: ' + k[0]); y = n; if (!k[2] || (k[3] && !idler.has(k[3]))) h.push('zaman çizgisi: ' + k[1]); });
     window.SY.git('cizgi'); if (document.querySelectorAll('.krono li').length !== KRONO.length) h.push('zaman çizgisinde eksik olay var');
     window.SY.git('kisiler'); const a = document.querySelector('#kara'); a.value = 'umer'; a.oninput({ target: a }); a.value = 'omer'; a.oninput({ target: a }); if (document.querySelectorAll('.kisi:not([hidden])').length !== 1) h.push('kişi araması çalışmadı'); return h;
+  }));
+  // Boyama: her dersin çizimi boyanabilir olmalı, dokunulan şekil renk almalı
+  hatalar.push(...await sayfa.evaluate(() => {
+    const h = [];
+    window.SY.TUM.forEach(e => { window.SY.sekme('ana'); window.SY.git('boyama', e.x.id); const l = [...document.querySelectorAll('.tuval [fill="#fff"]')].filter(s => s.style.cursor === 'pointer'); if (l.length < 5) return h.push('boyama alanı az: ' + e.x.id + ' ' + l.length);
+      document.querySelector('[data-b="4"]').click(); l[2].dispatchEvent(new MouseEvent('click')); if (l[2].getAttribute('fill') !== '#4a9be0') h.push('boyanmadı: ' + e.x.id); });
+    // Soru kâğıdı: doğru şık hep aynı harf olmamalı, anahtar doğru cevabı göstermeli
+    const harf = {}; window.SY.TUM.forEach(e => { window.SY.sekme('ana'); window.SY.git('yazdir', e.x.id); [...document.querySelectorAll('.kagit section:last-child li')].forEach((li, i) => { const a = li.querySelector('b').textContent; harf[a] = (harf[a] || 0) + 1;
+      const q = e.x.sorular[i], sik = document.querySelectorAll('.kagit section:nth-of-type(2) > ol > li')[i].querySelectorAll('ol li')['ABCD'.indexOf(a)]; if (!sik || sik.textContent !== q.sec[q.d]) h.push('cevap anahtarı yanlış: ' + e.x.id); }); });
+    if (Object.keys(harf).length < 3 || Math.max(...Object.values(harf)) > 60) h.push('soru kâğıdında şıklar dengesiz: ' + JSON.stringify(harf));
+    return h;
   }));
   // Günlük hatırlatma: sahte eklentiyle 14 gün kurulur, bugün çalışıldıysa bugünkü atlanır, kapatınca silinir
   hatalar.push(...await sayfa.evaluate(async () => {

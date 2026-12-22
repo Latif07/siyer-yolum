@@ -267,3 +267,12 @@ body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
 .cip { min-height: 44px; padding: 6px 14px; border: 1px solid var(--cizgi); border-radius: 999px; background: var(--altin-acik); color: var(--ana); font: inherit; font-size: .9rem; font-weight: 600; text-align: left; }
 .krono { list-style: none; margin: 0 0 18px; padding: 0; } .krono li > * { display: flex; gap: 14px; align-items: baseline; width: 100%; min-height: 48px; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--cizgi); background: none; color: var(--metin); font: inherit; text-align: left; }
 .krono b { flex: none; width: 3.4em; color: var(--ana); font-variant-numeric: tabular-nums; } .krono button span { text-decoration: underline; text-decoration-color: var(--cizgi); text-underline-offset: 4px; }
+.tuval { margin: 14px 0; background: #fff; border: 2px solid var(--cizgi); border-radius: var(--r); overflow: hidden; touch-action: manipulation; } .tuval svg { display: block; width: 100%; height: auto; }
+.boyalar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; } .boyalar button { min-height: 48px; border: 2px solid var(--cizgi); border-radius: 14px; } .boyalar button[aria-pressed="true"] { outline: 3px solid var(--metin); outline-offset: 2px; }
+.kagit li { margin: 6px 0; } .kagit .adsatir { display: flex; gap: 20px; } .kagit .adsatir span { flex: 1; border-bottom: 1px solid currentColor; padding-bottom: 6px; } .kagit section { margin-top: 24px; }
+@media print {
+  .ust, .altmenu, .toast, .yazma { display: none !important; }
+  html, body, main, #app { min-height: 0 !important; height: auto !important; }
+  html, body, main { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .kagit h2, .boyama h2 { color: #000 !important; } .kagit li { break-inside: avoid; } .kagit .yeni-sayfa { break-before: page; } .tuval { border: 0; }
+}

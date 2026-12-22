@@ -201,7 +201,7 @@
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
-  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben', profil: 'ben', kisiler: 'yol', cizgi: 'yol' };
+  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben', profil: 'ben', kisiler: 'yol', cizgi: 'yol', boyama: 'yol', yazdir: 'yol' };
   const TAM_EKRAN = ['ders', 'soru', 'ilk'];
   function altMenu(ad) {
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
@@ -432,7 +432,8 @@
       ${terimler(id, x, v, dt)}
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
       ${cocuk() && SIRALI.includes(id) ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
-      <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${kaynaklar(id)}</main>`;
+      ${cocuk() && CIZIM_C[id] ? `<button class="btn ikincil" id="boya">🖍️ ${T('Resmi boya', 'Colour the picture')}</button>` : ''}
+      <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${!cocuk() && !yerliMi() ? `<button class="btn ikincil" id="yazdir">${T('Yazdır: özet ve soru kâğıdı', 'Print: summary and quiz sheet')}</button>` : ''}${kaynaklar(id)}</main>`;
     // İleri: soruları beklemeden bir sonraki derse geçer; sorular isteğe bağlı.
     // Ders birkaç saniyede geçildiyse okunmuş sayılmaz, önce sorulur.
     if (OKUMA_BAS.id !== id) OKUMA_BAS = { id, t: Date.now() };
@@ -444,6 +445,8 @@
       $('#ileri').replaceWith(k); $('#okudum').onclick = () => gec(true); $('#okumadim').onclick = () => gec(false); $('#okudum').focus();
     };
     okumaIzle(id);
+    if ($('#boya')) $('#boya').onclick = () => git('boyama', id);
+    if ($('#yazdir')) $('#yazdir').onclick = () => git('yazdir', id);
     const oy = $('#oyun'); if (oy) oy.onclick = () => git('oyun', id);
     const dn = $('#dinle'); if (dn) dn.onclick = () => {
       const ss = window.speechSynthesis, acik = dn.getAttribute('aria-pressed') === 'true'; ss.cancel();
@@ -709,6 +712,43 @@
     app.innerHTML = `${ust(T('Gizlilik', 'Privacy'), true)}<main><section class="kart gizlilik" id="giz"><p class="soluk">${T('Yükleniyor…', 'Loading…')}</p></section></main>`;
     const dil = S.dil;
     fetch('gizlilik.html').then(r => r.text()).then(h => { const a = new DOMParser().parseFromString(h, 'text/html').querySelector('article[lang="' + dil + '"]'), k = $('#giz'); if (a && k) k.innerHTML = a.innerHTML; }, () => { const k = $('#giz'); if (k) k.textContent = T('Açılamadı; internet gelince tekrar dene.', 'Could not open; try again when online.'); });
+  };
+  // Boyama sayfası: dersin çizimi renksiz çizgiye çevrilir; renk seçip şekle dokunulur. Tarayıcıda yazdırılabilir.
+  const BOYA_R = [['#e5484d', 'Kırmızı', 'Red'], ['#f5a623', 'Turuncu', 'Orange'], ['#ffd54a', 'Sarı', 'Yellow'], ['#4fb06a', 'Yeşil', 'Green'], ['#4a9be0', 'Mavi', 'Blue'], ['#8e5ac8', 'Mor', 'Purple'], ['#ff9aa8', 'Pembe', 'Pink'], ['#a8703d', 'Kahverengi', 'Brown'], ['#2b2b2b', 'Siyah', 'Black'], ['#ffffff', 'Beyaz (sil)', 'White (erase)']];
+  const BOYANAN = {}; let BOYA_SEC = 0; // boyananlar uygulama açıkken hatırlanır
+  EKRAN.boyama = function (id) {
+    const e = ders(id); if (!e || !CIZIM_C[id]) return geri();
+    app.innerHTML = `${ust(T('Boyama', 'Colouring'), true)}<main class="boyama"><h2 class="ders-baslik">${esc(e.x.baslik)}</h2><figure class="tuval" role="img" aria-label="${esc(T(CIZIM[id].ad[0], CIZIM[id].ad[1]))}">${CIZIM_C[id].svg ? CIZIM_C[id].svg() : CIZIM_C[id]()}</figure>
+      <div class="boyalar yazma" role="group" aria-label="${T('Renkler', 'Colours')}">${BOYA_R.map((b, i) => `<button data-b="${i}" style="background:${b[0]}" aria-label="${T(b[1], b[2])}" aria-pressed="${i === BOYA_SEC}"></button>`).join('')}</div>
+      <p class="soluk yazma">${T('Bir renk seç, sonra resme dokun.', 'Pick a colour, then tap the picture.')}</p>
+      <button class="btn ikincil yazma" id="btemiz">${T('Baştan başla', 'Start again')}</button>${yerliMi() ? '' : `<button class="btn yazma" id="byaz">${T('Yazdır', 'Print')}</button>`}</main>`;
+    const svg = $('.tuval svg'), B = BOYANAN[id] = BOYANAN[id] || {};
+    const parlak = c => { const m = String(c).match(/\d+/g); return m ? (+m[0] * .3 + +m[1] * .59 + +m[2] * .11) : 255; };
+    const bilgi = [...svg.querySelectorAll('path,rect,circle,ellipse,polygon')].map(s => { const c = getComputedStyle(s); return { s, f: c.fill, st: c.stroke, o: +c.opacity, kalin: parseFloat(c.strokeWidth) >= 6 && c.strokeDasharray === 'none' }; });
+    bilgi.forEach(({ s, f, st, o, kalin }, i) => {
+      if (o < 1) return s.remove(); // ışık ve gölge katmanları boyamada yok
+      // kalın renkli çizgiyle çizilen parçalar (ör. filin hortumu) da boyanır
+      if (f === 'none' && kalin && parlak(st) >= 90) { s.setAttribute('stroke', B[i] || '#fff'); s.style.cursor = 'pointer'; s.addEventListener('click', () => { const r = BOYA_R[BOYA_SEC][0]; s.setAttribute('stroke', r); B[i] = r; }); return; }
+      if (st !== 'none') s.setAttribute('stroke', '#333');
+      if (f === 'none') return s.setAttribute('pointer-events', 'none');
+      if (st === 'none') { const k = s.getBBox(); if (parlak(f) < 90 && k.width < 12) return s.setAttribute('pointer-events', 'none'); s.setAttribute('stroke', '#333'); s.setAttribute('stroke-width', '1.5'); } // göz gibi küçük noktalar siyah kalır
+      s.setAttribute('fill', B[i] || '#fff'); s.style.cursor = 'pointer';
+      s.addEventListener('click', () => { const r = BOYA_R[BOYA_SEC][0]; s.setAttribute('fill', r); B[i] = r; });
+    });
+    app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { BOYA_SEC = +b.dataset.b; app.querySelectorAll('[data-b]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('#btemiz').onclick = () => { delete BOYANAN[id]; ciz(); };
+    if ($('#byaz')) $('#byaz').onclick = () => window.print();
+  };
+  // Öğretmenler için: ders özeti, soru kâğıdı ve ayrı sayfada cevap anahtarı
+  EKRAN.yazdir = function (id) {
+    const e = ders(id); if (!e) return geri(); const x = e.x, v = x[S.mod] || x.buyuk, H = 'ABCD';
+    // Veride doğru şık çoğunlukla başta; kâğıtta yeri değişsin ama aynı ders hep aynı çıksın
+    const SOR = x.sorular.map((q, i) => { const k = ([...id].reduce((t, c) => t + c.charCodeAt(0), 0) + i * 2) % q.sec.length, sec = q.sec.slice(k).concat(q.sec.slice(0, k)); return { s: q.s, sec, d: sec.indexOf(q.sec[q.d]) }; });
+    app.innerHTML = `${ust(T('Yazdır', 'Print'), true)}<main class="kagit"><div class="yazma"><button class="btn" id="yz">${T('Yazdır', 'Print')}</button><button class="btn ikincil" id="yb">${T('Bu dersin boyama sayfası', 'Colouring page for this lesson')}</button></div>
+      <section><h2>${esc(x.baslik)}</h2><p>${esc(TRK(x.yil))}</p><p>${esc(v.ozet)}</p><ul>${v.olaylar.map(o => `<li><b>${esc(o.b)}:</b> ${esc(o.m)}</li>`).join('')}</ul></section>
+      <section class="yeni-sayfa"><h2>${esc(x.baslik)}: ${T('sorular', 'questions')}</h2><p class="adsatir"><span>${T('Ad', 'Name')}:</span><span>${T('Tarih', 'Date')}:</span></p><ol>${SOR.map(q => `<li><b>${esc(q.s)}</b><ol type="A">${q.sec.map(s => `<li>${esc(s)}</li>`).join('')}</ol></li>`).join('')}</ol></section>
+      <section class="yeni-sayfa"><h2>${T('Cevap anahtarı', 'Answer key')}</h2><ol>${SOR.map(q => `<li><b>${H[q.d]}</b> · ${esc(q.sec[q.d])}</li>`).join('')}</ol><p><small>${T('Siyer Yolum · metinler TDV İslâm Ansiklopedisi’ne göre hazırlanmıştır.', 'Seerah Path · texts are based on the TDV Encyclopedia of Islam.')}</small></p></section></main>`;
+    $('#yz').onclick = () => window.print(); $('#yb').onclick = () => git('boyama', id);
   };
   const nrm = z => String(z).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f‘’']/g, '').replace(/ı/g, 'i');
   const dersDugme = id => { const e = ders(id); return e ? `<button class="cip" data-ders="${id}">${esc(e.x.baslik)}</button>` : ''; };
