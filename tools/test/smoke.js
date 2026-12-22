@@ -11,7 +11,7 @@ const sunucu = http.createServer((q, r) => {
   r.writeHead(200, { 'Content-Type': TIP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 // Çizilmesi gereken ekranlar. Yeni ekran eklenince buraya ekle.
-const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['kapi'], ['gizlilik'], ['profil'], ['oyun', 'fil']];
+const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['kapi'], ['gizlilik'], ['profil'], ['kisiler'], ['cizgi'], ['oyun', 'fil']];
 
 (async () => {
   await new Promise(c => sunucu.listen(0, c));
@@ -108,6 +108,14 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
     await bekle('silinen profilin kaydı kalmamalı', () => !Object.keys(localStorage).some(k => k.includes('.p.')));
     await p.context().close();
   }
+  // Kişiler ve zaman çizgisi: iki dilde dolu, ders bağlantıları geçerli, yıllar sıralı
+  hatalar.push(...await sayfa.evaluate(() => {
+    const h = [], idler = new Set(window.SY.TUM.map(e => e.x.id)); let y = 0;
+    KISI.forEach(k => { if (!k.ad[1] || !k.a[1] || !k.d.length) h.push('kişi eksik: ' + k.ad[0]); k.d.forEach(d => { if (!idler.has(d)) h.push('kişi dersi yok: ' + d); }); });
+    KRONO.forEach(k => { const n = +k[0].replace('~', ''); if (!(n >= y)) h.push('zaman çizgisi sırasız: ' + k[0]); y = n; if (!k[2] || (k[3] && !idler.has(k[3]))) h.push('zaman çizgisi: ' + k[1]); });
+    window.SY.git('cizgi'); if (document.querySelectorAll('.krono li').length !== KRONO.length) h.push('zaman çizgisinde eksik olay var');
+    window.SY.git('kisiler'); const a = document.querySelector('#kara'); a.value = 'umer'; a.oninput({ target: a }); a.value = 'omer'; a.oninput({ target: a }); if (document.querySelectorAll('.kisi:not([hidden])').length !== 1) h.push('kişi araması çalışmadı'); return h;
+  }));
   // Günlük hatırlatma: sahte eklentiyle 14 gün kurulur, bugün çalışıldıysa bugünkü atlanır, kapatınca silinir
   hatalar.push(...await sayfa.evaluate(async () => {
     const h = [], eski = window.Capacitor, S = window.SY.S; let kurulu = [];

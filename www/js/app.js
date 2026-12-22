@@ -201,7 +201,7 @@
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
-  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben', profil: 'ben' };
+  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben', profil: 'ben', kisiler: 'yol', cizgi: 'yol' };
   const TAM_EKRAN = ['ders', 'soru', 'ilk'];
   function altMenu(ad) {
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
@@ -389,6 +389,7 @@
       ${cocuk() ? patika(bitti, tum) : ''}
       <div class="ara"><input id="ara" type="search" autocomplete="off" placeholder="${T('Ders veya olay ara (ör. Bedir, Hicret)', 'Search a lesson or event (e.g. Badr, Hijra)')}" aria-label="${T('Ders ara', 'Search lessons')}"><div id="ara-sonuc" role="region" aria-live="polite"></div></div>
       <section class="kart" style="margin-bottom:0"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}<div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}"><i style="width:${bitti / tum * 100}%"></i></div></section>
+      <div class="ikili"><button class="bolum" data-git="kisiler"><span class="ikon">${ik('ben')}</span><span class="bad">${T('Kişiler', 'People')}</span></button><button class="bolum" data-git="cizgi"><span class="ikon">${ik('ilerleme')}</span><span class="bad">${T('Zaman çizgisi', 'Timeline')}</span></button></div>
       ${DON.map((d, di) => { const [b, t] = donemOran(d), acik = sira ? sira.d.id === d.id : di === DON.length - 1, zl = SIN.filter(z => { const ids = DON.filter(q => z.donemler.includes(q.id)); return ids.length && ids[ids.length - 1].id === d.id; });
         return `<details class="donem" style="--renk:${d.renk}" ${acik ? 'open' : ''}><summary><h2>${esc(d.ad)}<small>${esc(TRK(d.alt))} · ${T(b + '/' + t + ' ders', b + '/' + t + (t === 1 ? ' lesson' : ' lessons'))}</small></h2></summary><div class="yol">${d.dersler.map(x => { no++;
           return `<div class="dugum ${gecti(x.id) ? 'bitti' : ''} ${sira && sira.x.id === x.id ? 'sirada' : ''}"><button data-ders="${x.id}" ${sira && sira.x.id === x.id ? 'aria-label="' + esc(x.baslik) + T(', sıradaki ders', ', next lesson') + '"' : ''}><span class="no">${gecti(x.id) ? IKON.tik.replace('width="24" height="24"', 'width="18" height="18"') : no}</span><span class="t">${esc(x.baslik)}<em>${esc(TRK(x.yil))}${x.bolum ? ' · ' + T('Bölüm ', 'Ch. ') + x.bolum : ''}${gecti(x.id) ? ' · ' + yildizMetin(x.id) : ''}</em></span></button></div>`; }).join('')}${zl.map(z => `<div class="dugum sinav-dugum"><button data-z="${z.id}"><span class="no">${ik('sinav')}</span><span class="t">${esc(z.ad)}<em>${S.sinav[z.id] != null ? T('en iyi ', 'best ') + S.sinav[z.id] + '/' + Math.min(10, havuz(z).length) : T('Dönem sınavı', 'Section quiz')}</em></span></button></div>`).join('')}</div></details>`; }).join('')}
@@ -708,6 +709,28 @@
     app.innerHTML = `${ust(T('Gizlilik', 'Privacy'), true)}<main><section class="kart gizlilik" id="giz"><p class="soluk">${T('Yükleniyor…', 'Loading…')}</p></section></main>`;
     const dil = S.dil;
     fetch('gizlilik.html').then(r => r.text()).then(h => { const a = new DOMParser().parseFromString(h, 'text/html').querySelector('article[lang="' + dil + '"]'), k = $('#giz'); if (a && k) k.innerHTML = a.innerHTML; }, () => { const k = $('#giz'); if (k) k.textContent = T('Açılamadı; internet gelince tekrar dene.', 'Could not open; try again when online.'); });
+  };
+  const nrm = z => String(z).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f‘’']/g, '').replace(/ı/g, 'i');
+  const dersDugme = id => { const e = ders(id); return e ? `<button class="cip" data-ders="${id}">${esc(e.x.baslik)}</button>` : ''; };
+  const dersBagla = () => app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
+  // Kişiler sözlüğü
+  EKRAN.kisiler = function () {
+    const dl = S.dil === 'en' ? 1 : 0;
+    app.innerHTML = `${ust(T('Kişiler', 'People'), true)}<main><div class="ara"><input id="kara" type="search" autocomplete="off" placeholder="${T('Kişi ara (ör. Bilâl)', 'Search a person (e.g. Bilal)')}" aria-label="${T('Kişi ara', 'Search people')}"></div>
+      ${KISI_GRUP.map(([g, tr, en]) => `<section class="kgrup"><h2 class="baslik">${T(tr, en)}</h2>${KISI.filter(k => k.g === g).map(k => `<article class="kart kisi" data-ara="${esc(nrm(k.ad[dl]))}"><h3>${esc(k.ad[dl])}</h3><p>${esc(k.a[dl])}</p><div class="cipler">${k.d.map(dersDugme).join('')}</div></article>`).join('')}</section>`).join('')}
+      <p class="soluk" id="kyok" role="status" hidden>${T('Sonuç bulunamadı.', 'No results.')}</p><p class="soluk kucukyazi">${T('Bilgiler derslerdeki DİA kaynaklı metinlerden özetlenmiştir.', 'Summarised from the lessons, which are based on the TDV Encyclopedia of Islam (DİA).')}</p></main>`;
+    $('#kara').oninput = e => { const q = nrm(e.target.value.trim()); let n = 0; app.querySelectorAll('.kisi').forEach(k => { const v = k.dataset.ara.includes(q); k.hidden = !v; if (v) n++; }); app.querySelectorAll('.kgrup').forEach(g => { g.hidden = !g.querySelector('.kisi:not([hidden])'); }); $('#kyok').hidden = n > 0; };
+    dersBagla();
+  };
+  // Zaman çizgisi: doğumdan dört halife döneminin sonuna tek liste
+  EKRAN.cizgi = function () {
+    const DN = [[0, 'Mekke’de çocukluk ve gençlik', 'Childhood and youth in Mecca'], [610, 'Mekke dönemi', 'The Meccan period'], [622, 'Medine dönemi', 'The Medinan period'], [632, 'Dört halife dönemi', 'The four caliphs']];
+    const yil = k => +k[0].replace('~', ''), son = i => i + 1 < DN.length ? DN[i + 1][0] : 9999;
+    // 622 ve 632’de sınırı olay belirler: Akabe Mekke’de, İbrâhim’in vefatı ile Veda Haccı ve vefat Medine dönemindedir
+    const dn = k => k[3] === 'akabe' ? 1 : yil(k) === 632 ? 2 : DN.findIndex((d, i) => yil(k) >= d[0] && yil(k) < son(i));
+    app.innerHTML = `${ust(T('Zaman çizgisi', 'Timeline'), true)}<main>${DN.map((d, i) => `<h2 class="baslik">${T(d[1], d[2])}</h2><ol class="krono">${KRONO.filter(k => dn(k) === i).map(k => { const v = k[3] && ders(k[3]), ic = `<b>${k[0]}</b><span>${esc(T(k[1], k[2]))}</span>`; return `<li>${v ? `<button data-ders="${k[3]}">${ic}</button>` : `<div>${ic}</div>`}</li>`; }).join('')}</ol>`).join('')}
+      <p class="soluk kucukyazi">${T('Dokunulabilen olaylar dersini açar. “~” yaklaşık demektir. Tarihler DİA «Muhammed» maddesinin kronolojisine ve derslere göredir; peygamberlikten önceki yıllar 571 doğumuna göre hesaplanmıştır.', 'Events you can tap open their lesson. “~” means approximate. Dates follow the chronology of the DİA article “Muhammed” and the lessons; years before prophethood assume a birth in 571.')}</p></main>`;
+    dersBagla();
   };
   // Profil değiştirme: çocuk profilinden asıl profile dönüş ebeveyn kapısından geçer
   EKRAN.profil = function () {

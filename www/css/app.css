@@ -262,3 +262,8 @@ body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
 .pro { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; } .pro .bolum { margin: 0; flex: 1; min-width: 0; } .pro .bad { overflow-wrap: anywhere; }
 .psil { flex: none; min-width: 52px; padding: 0 10px; border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--kart); color: var(--kotu); font: inherit; font-weight: 600; }
 .padi { max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; } .ikili .bolum { margin: 0; padding: 10px; } .ikili .bad { min-width: 0; overflow-wrap: anywhere; } .ikili .ikon { width: 38px; height: 38px; }
+.kisi h3 { margin: 0 0 6px; } .kisi p { margin: 0 0 10px; } .cipler { display: flex; flex-wrap: wrap; gap: 8px; }
+.cip { min-height: 44px; padding: 6px 14px; border: 1px solid var(--cizgi); border-radius: 999px; background: var(--altin-acik); color: var(--ana); font: inherit; font-size: .9rem; font-weight: 600; text-align: left; }
+.krono { list-style: none; margin: 0 0 18px; padding: 0; } .krono li > * { display: flex; gap: 14px; align-items: baseline; width: 100%; min-height: 48px; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--cizgi); background: none; color: var(--metin); font: inherit; text-align: left; }
+.krono b { flex: none; width: 3.4em; color: var(--ana); font-variant-numeric: tabular-nums; } .krono button span { text-decoration: underline; text-decoration-color: var(--cizgi); text-underline-offset: 4px; }
