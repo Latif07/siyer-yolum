@@ -383,7 +383,7 @@
       </details>`}
       ${terimler(id, x, v, dt)}
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
-      ${cocuk() && v.olaylar.length >= 3 ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
+      ${cocuk() && SIRALI.includes(id) ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
       <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${kaynaklar(id)}</main>`;
     // İleri: soruları beklemeden bir sonraki derse geçer (ders okunmuş sayılır); sorular isteğe bağlı
     $('#ileri').onclick = () => { bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
@@ -575,6 +575,8 @@
     $('#kok').onclick = ok; $('#kcev').onkeydown = e => { if (e.key === 'Enter') ok(); };
   };
   // Çocuk etkinliği: dersteki olayları doğru sıraya diz (dokunarak)
+  // Yalnız olay kartları gerçekten zaman sırasında olan dersler (konu dersleri ve vefat dersleri dışarıda)
+  const SIRALI = ['fil', 'sut', 'hatice', 'hacer', 'vahiy', 'habese', 'omer-islam', 'boykot', 'taif', 'isra', 'akabe', 'hicret', 'medine-ilk', 'kible', 'uhud', 'nadir', 'zeyd', 'hudeybiye', 'kaza', 'mute', 'veda', 'ebubekir'];
   EKRAN.oyun = function (id) {
     const e = ders(id); if (!e) return sekme('ana');
     const v = e.x[S.mod] || e.x.buyuk, ol = v.olaylar.map((o, i) => ({ i, t: (o.e ? o.e + ' ' : '') + o.b }));
