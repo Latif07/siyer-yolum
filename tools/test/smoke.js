@@ -62,6 +62,9 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   if (eksik.dusun.length) hatalar.push('DUSUN yok: ' + eksik.dusun.join(','));
   if (eksik.ayet.length) hatalar.push('AYET geçersiz ders: ' + eksik.ayet.join(','));
   if (eksik.hassas.length) hatalar.push('HASSAS geçersiz ders: ' + eksik.hassas.join(','));
+  // Çocuk olay kartları: her olayda emoji, başlık ve metin ayrı ayrı olmalı
+  const bozuk = await sayfa.evaluate(() => window.SY.TUM.filter(e => e.x.cocuk.olaylar.some(o => !o.b || !o.m || !/\p{Extended_Pictographic}/u.test(o.e || ''))).map(e => e.x.id));
+  if (bozuk.length) hatalar.push('çocuk olay kartı eksik: ' + bozuk.join(','));
   // Hassas ders çocuk modunda kapıyla açılır; "Birlikte okuyalım" içeriği açar
   await sayfa.evaluate(() => { window.SY.S.mod = 'cocuk'; window.SY.sekme('ana'); window.SY.git('ders', 'uhud'); });
   if (!(await sayfa.$('#birlikte'))) hatalar.push('hassas ders kapısı yok');
