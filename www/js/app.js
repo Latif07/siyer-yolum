@@ -739,11 +739,11 @@
       <button class="btn ikincil yazma" id="btemiz">${T('Baştan başla', 'Start again')}</button>${yerliMi() ? '' : `<button class="btn yazma" id="byaz">${T('Yazdır', 'Print')}</button>`}</main>`;
     const svg = $('.tuval svg'), B = BOYANAN[id] = BOYANAN[id] || {};
     const parlak = c => { const m = String(c).match(/\d+/g); return m ? (+m[0] * .3 + +m[1] * .59 + +m[2] * .11) : 255; };
-    const bilgi = [...svg.querySelectorAll('path,rect,circle,ellipse,polygon')].map(s => { const c = getComputedStyle(s); return { s, f: c.fill, st: c.stroke, o: +c.opacity, kalin: parseFloat(c.strokeWidth) >= 6 && c.strokeDasharray === 'none' }; });
-    bilgi.forEach(({ s, f, st, o, kalin }, i) => {
+    const bilgi = [...svg.querySelectorAll('path,rect,circle,ellipse,polygon')].map(s => { const c = getComputedStyle(s); return { s, f: c.fill, st: c.stroke, o: +c.opacity, w: parseFloat(c.strokeWidth), kalin: parseFloat(c.strokeWidth) >= 6 && c.strokeDasharray === 'none' }; });
+    bilgi.forEach(({ s, f, st, o, w, kalin }, i) => {
       if (o < 1) return s.remove(); // ışık ve gölge katmanları boyamada yok
       // kalın renkli çizgiyle çizilen parçalar (ör. filin hortumu) da boyanır
-      if (f === 'none' && kalin && parlak(st) >= 90) { s.setAttribute('stroke', B[i] || '#fff'); s.style.cursor = 'pointer'; s.addEventListener('click', () => { const r = BOYA_R[BOYA_SEC][0]; s.setAttribute('stroke', r); B[i] = r; }); return; }
+      if (f === 'none' && kalin && parlak(st) >= 90) { const k = s.cloneNode(); k.setAttribute('stroke', '#333'); k.setAttribute('stroke-width', w + 5); k.setAttribute('pointer-events', 'none'); s.before(k); s.setAttribute('stroke', B[i] || '#fff'); s.style.cursor = 'pointer'; s.addEventListener('click', () => { const r = BOYA_R[BOYA_SEC][0]; s.setAttribute('stroke', r); B[i] = r; }); return; }
       if (st !== 'none') s.setAttribute('stroke', '#333');
       if (f === 'none') return s.setAttribute('pointer-events', 'none');
       if (st === 'none') { const k = s.getBBox(); if (parlak(f) < 90 && k.width < 12) return s.setAttribute('pointer-events', 'none'); s.setAttribute('stroke', '#333'); s.setAttribute('stroke-width', '1.5'); } // göz gibi küçük noktalar siyah kalır
