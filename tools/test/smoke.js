@@ -11,7 +11,7 @@ const sunucu = http.createServer((q, r) => {
   r.writeHead(200, { 'Content-Type': TIP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 // Çizilmesi gereken ekranlar. Yeni ekran eklenince buraya ekle.
-const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['kapi'], ['gizlilik'], ['oyun', 'fil']];
+const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['kapi'], ['gizlilik'], ['profil'], ['oyun', 'fil']];
 
 (async () => {
   await new Promise(c => sunucu.listen(0, c));
@@ -92,6 +92,22 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
     return h;
   });
   hatalar.push(...sinir);
+  // Çocuk profilleri: ayrı ilerleme, çocuk modu kilitli, asıl profile dönüş ebeveyn kapısından, silinince kayıt kalmaz
+  {
+    const p = await (await tarayici.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' })).newPage(); p.on('pageerror', e => hatalar.push('profil: ' + e.message));
+    const bekle = async (ad, f) => { if (!(await p.evaluate(f))) hatalar.push('profil: ' + ad); };
+    const kapi = async () => { const t = (await p.innerText('main')).match(/(\d+) \+ (\d+)/); await p.fill('#kcev', String(+t[1] + +t[2])); await Promise.all([p.waitForNavigation(), p.click('#kok')]); };
+    await p.goto(url); await p.evaluate(() => { const S = window.SY.S; S.dil = 'tr'; S.mod = 'buyuk'; S.biten = { fil: 1 }; window.SY.sekme('ben'); window.SY.git('profil'); });
+    await p.fill('#pro-ad', 'Elif <b>'); await Promise.all([p.waitForNavigation(), p.click('#pro-form button')]);
+    await bekle('yeni profil boş ve çocuk modunda açılmalı', () => window.SY.S.mod === 'cocuk' && !window.SY.S.biten.fil && window.SY.durum()[0][0] === 'ana');
+    await bekle('adı düz yazı görünmeli', () => document.querySelector('.padi').textContent === 'Elif <b>');
+    await p.evaluate(() => { window.SY.S.biten.sut = 1; window.SY.git('profil'); }); await p.click('[data-p=""]');
+    await bekle('dönüş kapıdan geçmeli', () => !!document.querySelector('#kcev')); await kapi();
+    await bekle('asıl profil karışmamalı', () => window.SY.S.mod === 'buyuk' && window.SY.S.biten.fil && !window.SY.S.biten.sut);
+    await p.evaluate(() => window.SY.git('profil')); await p.click('[data-psil]'); await p.click('[data-psil]');
+    await bekle('silinen profilin kaydı kalmamalı', () => !Object.keys(localStorage).some(k => k.includes('.p.')));
+    await p.context().close();
+  }
   // Günlük hatırlatma: sahte eklentiyle 14 gün kurulur, bugün çalışıldıysa bugünkü atlanır, kapatınca silinir
   hatalar.push(...await sayfa.evaluate(async () => {
     const h = [], eski = window.Capacitor, S = window.SY.S; let kurulu = [];

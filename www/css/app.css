@@ -259,3 +259,6 @@ body[data-mod] .nokta[data-n="lavanta"] { background: #7451ad; }
 body[data-mod] .nokta[data-n="gul"] { background: #b03a63; }
 body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
 .alan { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; border: 2px solid var(--cizgi); border-radius: 14px; background: var(--kart); color: var(--metin); }
+.pro { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; } .pro .bolum { margin: 0; flex: 1; min-width: 0; } .pro .bad { overflow-wrap: anywhere; }
+.psil { flex: none; min-width: 52px; padding: 0 10px; border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--kart); color: var(--kotu); font: inherit; font-weight: 600; }
+.padi { max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

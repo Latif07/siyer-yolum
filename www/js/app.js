@@ -7,10 +7,17 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   
   // ------------------------------------------------------------ durum (telefonda saklanır)
-  const ANAHTAR = 'siyer-yolum.v1';
+  // Çocuk profilleri: her çocuğun ilerlemesi ayrı kayıtta, yalnız bu telefonda durur. Asıl profil eski kaydı kullanır ve hesaba eşitlenir.
+  const KOK = 'siyer-yolum.v1', PROFIL_K = 'siyer-yolum.profiller';
+  let PROFIL = { aktif: '', l: [] };
+  try { const p = JSON.parse(localStorage.getItem(PROFIL_K) || 'null'); if (p && Array.isArray(p.l)) PROFIL = p; } catch (e) { }
+  const aktifP = PROFIL.l.find(p => p.id === PROFIL.aktif) || null; // null: asıl profil
+  const pAnahtar = id => id ? KOK + '.p.' + id : KOK;
+  const ANAHTAR = pAnahtar(aktifP && aktifP.id);
   const S = { mod: 'buyuk', tema: 'oto', renk: 'zumrut', yazi: 100, limit: 3, hedef: 1, favori: {}, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
+  if (aktifP) { S.mod = 'cocuk'; S.hosgeldin = 1; } // çocuk profili hep çocuk modundadır
   if (!S.dil) S.dil = String(navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
   window.DIL = S.dil;
   const T = (tr, en) => (S.dil === 'en' ? en : tr);
@@ -189,11 +196,12 @@
 
   const ust = (baslik, geriVar, sag) => `<header class="ust">${geriVar ? `<button class="geri" data-geri aria-label="${T('Geri', 'Back')}">${IKON.geri}</button>` : `<span class="logo">${IKON.ay}</span>`}<h1>${esc(baslik)}</h1>${sag || ''}</header>`;
   const modDugme = () => `<button class="sag" data-mod aria-label="${T('Mod: şu an ' + (cocuk() ? 'çocuk' : 'yetişkin') + '. Değiştirmek için dokun', 'Mode: currently ' + (cocuk() ? 'kids' : 'adult') + '. Tap to change')}">${IKON.degis}<span>${T(cocuk() ? 'Çocuk' : 'Yetişkin', cocuk() ? 'Kids' : 'Adult')}</span></button>`;
+  const profilDugme = () => `<button class="sag" data-git="profil" aria-label="${T('Profil: ' + esc(aktifP.ad) + '. Değiştirmek için dokun', 'Profile: ' + esc(aktifP.ad) + '. Tap to change')}">${IKON.degis}<span class="padi">${esc(aktifP.ad)}</span></button>`;
   function modBagla() { const b = $('[data-mod]'); if (b) b.onclick = () => { const gec = () => { S.mod = cocuk() ? 'buyuk' : 'cocuk'; kaydet(); ciz(); toast(T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode')); }; if (cocuk()) git('kapi', gec); else gec(); }; }
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
-  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben' };
+  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben', profil: 'ben' };
   const TAM_EKRAN = ['ders', 'soru', 'ilk'];
   function altMenu(ad) {
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
@@ -359,7 +367,7 @@
   EKRAN.ana = function () {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira0 = siradaki(), yarim = S.okuma && ders(S.okuma.id) && !gecti(S.okuma.id) ? ders(S.okuma.id) : null, sira = yarim || sira0;
     const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.parse(gunBugun()) / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
-    app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, modDugme())}<main>
+    app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, aktifP ? profilDugme() : modDugme())}<main>
       <p class="selam"><b>${T('Selâmün aleyküm', 'As-salāmu ‘alaykum')}</b><small>${new Date().toLocaleDateString(T('tr-TR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' })}</small></p>
       ${sira ? bugunHero(sira, yarim, bitti, tum) : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
@@ -377,7 +385,7 @@
   EKRAN.yol = function () {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira = siradaki();
     let no = 0;
-    app.innerHTML = `${ust(T('Siyer yolu', 'Seerah path'), false, modDugme())}<main>
+    app.innerHTML = `${ust(T('Siyer yolu', 'Seerah path'), false, aktifP ? profilDugme() : modDugme())}<main>
       ${cocuk() ? patika(bitti, tum) : ''}
       <div class="ara"><input id="ara" type="search" autocomplete="off" placeholder="${T('Ders veya olay ara (ör. Bedir, Hicret)', 'Search a lesson or event (e.g. Badr, Hijra)')}" aria-label="${T('Ders ara', 'Search lessons')}"><div id="ara-sonuc" role="region" aria-live="polite"></div></div>
       <section class="kart" style="margin-bottom:0"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}<div class="ilerle" role="progressbar" aria-valuenow="${bitti}" aria-valuemax="${tum}"><i style="width:${bitti / tum * 100}%"></i></div></section>
@@ -459,7 +467,7 @@
   function yildizYaz(id, puan, toplam) { const n = puan >= toplam ? 3 : puan > toplam / 2 ? 2 : 1; if (n > (S.yildiz[id] || 0)) S.yildiz[id] = n; }
   function bitir(id) {
     if (!S.biten[id]) { if (S.gunluk.tarih !== gunBugun()) S.gunluk = { tarih: gunBugun(), n: 0, devam: 0 }; S.gunluk.n++; S.gecmis[gunBugun()] = (S.gecmis[gunBugun()] || 0) + 1; }
-    S.biten[id] = 1; if (S.okuma && S.okuma.id === id) S.okuma = null; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet(); if (HATIR.acik) hatirKur(false);
+    S.biten[id] = 1; if (S.okuma && S.okuma.id === id) S.okuma = null; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet(); if (HATIR.acik && !aktifP) hatirKur(false);
   }
   // çocuk modunda günde 3 dersten sonra nazik mola
   const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= (S.limit || 3) && !S.gunluk.devam;
@@ -619,7 +627,7 @@
     } catch (e) { return false; }
   }
   function hatirGrubu() {
-    if (!bildirimE()) return '';
+    if (!bildirimE() || aktifP) return '';
     return grup('hatir', T('Günlük hatırlatma', 'Daily reminder'), HATIR.acik ? T('Her gün ' + HATIR.saat, 'Every day at ' + HATIR.saat) : T('Kapalı', 'Off'), `<div class="secim" style="grid-template-columns:repeat(2,1fr);margin-top:8px" role="group" aria-label="${T('Hatırlatma', 'Reminder')}"><button data-hat="1" class="${HATIR.acik ? 'on' : ''}">${T('Açık', 'On')}</button><button data-hat="0" class="${HATIR.acik ? '' : 'on'}">${T('Kapalı', 'Off')}</button></div>
       <label class="baslik" for="hat-saat" style="display:block">${T('Saat', 'Time')}</label><input id="hat-saat" class="alan" type="time" value="${esc(HATIR.saat)}"><p class="soluk kucukyazi">${T('O gün ders bitirdiysen bildirim gelmez. Uygulama 14 gün hiç açılmazsa hatırlatma durur.', 'No notification on days you finish a lesson. Reminders stop if the app is not opened for 14 days.')}</p>`);
   }
@@ -701,6 +709,20 @@
     const dil = S.dil;
     fetch('gizlilik.html').then(r => r.text()).then(h => { const a = new DOMParser().parseFromString(h, 'text/html').querySelector('article[lang="' + dil + '"]'), k = $('#giz'); if (a && k) k.innerHTML = a.innerHTML; }, () => { const k = $('#giz'); if (k) k.textContent = T('Açılamadı; internet gelince tekrar dene.', 'Could not open; try again when online.'); });
   };
+  // Profil değiştirme: çocuk profilinden asıl profile dönüş ebeveyn kapısından geçer
+  EKRAN.profil = function () {
+    const sil = EKRAN.profil._sil, yaz = p => { try { localStorage.setItem(PROFIL_K, JSON.stringify(p)); return true; } catch (e) { toast(T('Telefona kaydedilemedi', 'Could not save on this phone')); return false; } };
+    const satir = (id, ad, alt) => { const on = id === (aktifP ? aktifP.id : ''); return `<div class="pro"><button class="bolum" data-p="${esc(id)}" ${on ? 'aria-current="true"' : ''}><span class="ikon">${id ? IKON.cocuk : IKON.ben}</span><span class="bad">${esc(ad)}<small>${on ? T('Şu an açık', 'Open now') : alt}</small></span>${on ? IKON.tik : ''}</button>${id && !aktifP ? `<button class="psil" data-psil="${esc(id)}" aria-label="${T(esc(ad) + ' profilini sil', 'Delete profile ' + esc(ad))}">${sil === id ? T('Emin misin?', 'Sure?') : IKON.sil}</button>` : ''}</div>`; };
+    app.innerHTML = `${ust(T('Kim öğreniyor?', 'Who is learning?'), true)}<main>${satir('', T('Asıl profil', 'Main profile'), T('Yetişkin; hesaba bağlanabilir', 'Adult; can be linked to an account'))}${PROFIL.l.map(p => satir(p.id, p.ad, T('Çocuk profili', 'Child profile'))).join('')}
+      ${aktifP ? '' : PROFIL.l.length < 6 ? `<form class="kart" id="pro-form" style="margin-top:16px"><h2>${T('Çocuk ekle', 'Add a child')}</h2><label for="pro-ad" class="soluk">${T('Takma ad', 'Nickname')}</label><input id="pro-ad" class="alan" maxlength="16" required autocomplete="off" style="margin:6px 0 10px"><button class="btn" type="submit">${T('Ekle ve aç', 'Add and open')}</button></form>` : ''}
+      <p class="soluk kucukyazi">${T('Çocuk profilleri yalnız bu telefonda durur; hesaba eşitlenmez. Uygulama kaldırılırsa silinir.', 'Child profiles stay only on this phone and are not synced to the account. They are deleted if the app is removed.')}</p></main>`;
+    const ac = id => { kaydetYerel(); if (yaz({ aktif: id, l: PROFIL.l })) location.reload(); };
+    app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const id = b.dataset.p; if (id === (aktifP ? aktifP.id : '')) return; if (aktifP && !id) git('kapi', () => ac('')); else ac(id); });
+    app.querySelectorAll('[data-psil]').forEach(b => b.onclick = () => { const id = b.dataset.psil; if (sil !== id) { EKRAN.profil._sil = id; return ciz(); } EKRAN.profil._sil = ''; const l = PROFIL.l.filter(p => p.id !== id); if (yaz({ aktif: '', l })) { PROFIL.l = l; try { localStorage.removeItem(pAnahtar(id)); } catch (e) { } ciz(); toast(T('Profil silindi', 'Profile deleted')); } });
+    const f = $('#pro-form'); if (f) f.onsubmit = e => { e.preventDefault(); const ad = $('#pro-ad').value.trim(); if (!ad) return; const id = Date.now().toString(36);
+      try { localStorage.setItem(pAnahtar(id), JSON.stringify({ mod: 'cocuk', dil: S.dil, tema: S.tema, yazi: S.yazi, limit: S.limit, hosgeldin: 1 })); } catch (x) { }
+      PROFIL.l.push({ id, ad }); ac(id); };
+  };
   // "Ben" ekranında katlanan bölümler: kapalı başlar, açılan bölüm ekran yenilenince açık kalır
   const GRUP_ACIK = {};
   const grup = (id, ad, alt, ic) => `<details class="detay grup" data-grup="${id}" ${GRUP_ACIK[id] ? 'open' : ''}><summary><span>${ad}<small>${alt}</small></span></summary>${ic}</details>`;
@@ -726,11 +748,12 @@
       <p class="baslik">${T('Yazı boyutu', 'Text size')}</p>
       <div class="secim" role="group" aria-label="${T('Yazı boyutu', 'Text size')}">${[[100, 'Normal', 'Normal'], [120, 'Büyük', 'Large'], [140, 'Çok büyük', 'Extra large']].map(([v, a, e]) => `<button data-y="${v}" class="${(S.yazi || 100) === v ? 'on' : ''}" style="font-size:${v / 100}rem">${T(a, e)}</button>`).join('')}</div>
       <div style="height:18px"></div>
-      ${hesapKarti()}
+      ${aktifP ? '' : hesapKarti()}
+      <button class="bolum" data-git="profil" style="margin-bottom:14px"><span class="ikon">${IKON.cocuk}</span><span class="bad">${T('Çocuk profilleri', 'Child profiles')}<small>${PROFIL.l.length ? esc(PROFIL.l.map(p => p.ad).join(', ')) : T('Her çocuğun ilerlemesi ayrı tutulsun', 'Keep each child’s progress separate')}</small></span></button>
       ${favoriKarti()}
-      ${grup('gorunum', T('Mod ve tema', 'Mode and theme'), T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode'), `      <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
+      ${grup('gorunum', T('Mod ve tema', 'Mode and theme'), T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode'), `${aktifP ? '' : `      <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
       <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Mod', 'Mode')}"><button data-m="buyuk" class="${cocuk() ? '' : 'on'}">${T('Yetişkin', 'Adult')}</button><button data-m="cocuk" class="${cocuk() ? 'on' : ''}">${T('Çocuk', 'Kids')}</button></div>
-      <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili; Yetişkin modunda ayrıntılı ve kaynaklıdır (yazıyı büyütmek için yukarıdaki “Yazı boyutu”nu kullan).', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>
+      <p class="soluk kucukyazi">${T('Çocuk modunda anlatım kısa ve emojili; Yetişkin modunda ayrıntılı ve kaynaklıdır (yazıyı büyütmek için yukarıdaki “Yazı boyutu”nu kullan).', 'In kids mode the account is short and with emoji; in adult mode it is detailed and sourced.')}</p>`}
       <p class="baslik">${T('Renk', 'Colour')}</p>
       ${renkSecimi()}
       <p class="baslik">${T('Tema', 'Theme')}</p>
@@ -750,7 +773,7 @@
       <p class="soluk kucukyazi" style="margin-top:18px">${T('İçerik taslaktır: tarihler TDV İslâm Ansiklopedisi «Muhammed» maddesi ve kronolojisiyle karşılaştırılmıştır; yayın öncesi Diyanet yayınlarıyla da doğrulanmalıdır.', 'The content is a draft: dates were compared with the TDV Encyclopedia of Islam “Muhammed” article and its chronology, and should also be verified against Diyanet publications before release. The English text is a translation of the Turkish content.')}</p>
       <p class="soluk kucukyazi">${T('Siyer Yolum', 'Seerah Path')} ${esc(SURUM_BILGI.SURUM)}</p></main>`;
     app.querySelectorAll('[data-grup]').forEach(g => g.ontoggle = () => { GRUP_ACIK[g.dataset.grup] = g.open; });
-    hesapBagla();
+    if (!aktifP) hesapBagla();
     app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
     app.querySelectorAll('[data-dil]').forEach(b => b.onclick = () => dilAyarla(b.dataset.dil));
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
@@ -769,5 +792,5 @@
   };
 
   window.SY = { EKRAN, git, sekme, geri, S, get TUM() { return TUM; }, ciz, dilAyarla, durum: () => yigin.slice() };
-  temaUygula(); ciz(); hesapBaslat(); if (HATIR.acik) hatirKur(false);
+  temaUygula(); ciz(); hesapBaslat(); if (HATIR.acik && !aktifP) hatirKur(false);
 })();
