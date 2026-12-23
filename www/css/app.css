@@ -277,3 +277,40 @@ body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
   .kagit h2, .boyama h2 { color: #000 !important; } .kagit li { break-inside: avoid; } .kagit .yeni-sayfa { break-before: page; } .tuval { border: 0; }
 }
 .ayet #ayet-ses { display: flex; margin: 12px 0 0; }
+
+/* ---- Welcome art (home and first screen) ---- */
+.bugun .sahne { position: relative; }
+.bugun .sahne svg { height: clamp(170px, 46vw, 250px); }
+.bugun .sahne .selam { position: absolute; left: 18px; top: 14px; right: 80px; margin: 0; font-size: 1.15rem; line-height: 1.3; }
+.bugun .sahne .selam small { color: inherit; font-size: .85rem; }
+body[data-mod="cocuk"] .bugun .sahne .selam small { color: #5a3a18; }
+.bugun .metin { padding-top: 12px; }
+.welcome { padding-top: calc(16px + env(safe-area-inset-top)); }
+.welcome-head { text-align: center; margin-bottom: 12px; }
+.welcome-art { border-radius: calc(var(--r) + 8px); overflow: hidden; box-shadow: var(--golge); max-width: 420px; margin: 0 auto; }
+.welcome-art svg { display: block; width: 100%; height: clamp(190px, 56vw, 230px); }
+.welcome-head h1 { margin: 10px 0 0; } .welcome-head p { margin: 0; }
+.welcome .baslik { margin-top: 14px; }
+
+/* ---- Lesson cards: one idea per card, progress in the header ---- */
+.ust { flex-wrap: wrap; row-gap: 6px; }
+.reading { flex: 0 0 100%; display: flex; align-items: center; gap: 10px; }
+.reading .track { flex: 1; height: 6px; border-radius: 9px; background: rgba(255,255,255,.22); overflow: hidden; }
+.reading i { display: block; height: 100%; width: 0; background: #f0d48a; border-radius: 9px; }
+.reading b { font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .reading i { transition: width .25s; } }
+.lesson .story-card, .lesson .detay, .lesson .zaman, .lesson .ayet { scroll-margin-top: 110px; }
+.lesson .ozet, .lesson .olay, .lesson .dusun, .lesson .ayet, .lesson .page-card { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); box-shadow: var(--golge); padding: 18px; margin: 0 0 14px; }
+.lesson .ozet { border-top: 5px solid var(--renk); font-size: 1.08rem; }
+.lesson .zaman { border: 0; padding: 0; margin: 14px 0 0; }
+.lesson .olay::before { content: none; }
+.lesson .olay b { font-size: 1.1rem; line-height: 1.3; margin-bottom: 8px; }
+.lesson .olay .kaynak { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--cizgi); }
+.lesson .dusun { background: color-mix(in srgb, var(--renk) 9%, var(--kart)); }
+.card-mark { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: -6px 0 6px; font-size: .78rem; font-weight: 600; color: var(--soluk); font-variant-numeric: tabular-nums; }
+.card-mark svg { color: var(--renk); margin-right: auto; }
+.lesson .detay.deck { background: none; border: 0; padding: 0; }
+.lesson .detay.deck > summary { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 6px 14px; margin-bottom: 14px; min-height: 48px; }
+.kaynaklar > summary { min-height: 44px; line-height: 44px; }
+/* short phones: keep the start button on the first screen */
+@media (max-height: 640px) { .welcome { padding-top: 10px; } .welcome-art svg { height: 165px; } .welcome-head h1 { font-size: 1.5rem; margin-top: 4px; } .welcome-head { margin-bottom: 4px; } .welcome .baslik { margin: 8px 2px 6px; } .welcome .kucukyazi { margin: 6px 0; } }
