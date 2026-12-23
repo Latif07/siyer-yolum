@@ -7,7 +7,7 @@
 
   sonra('mekke', 'habese', L('omer-islam', 'Hz. Ömer’in Müslüman Oluşu', '616',
     'Güçlü bir adam olan Ömer önce karşı çıktı, sonra Kur’an’ı dinleyince müslüman oldu.',
-    [['😠', 'Öfkeli yol', 'Ömer önce müslümanlara karşıydı.'], ['📖', 'Kur’an', 'Kız kardeşinin evinde Tâhâ sûresini okuyanları duydu.'], ['💚', 'Karar', 'Yumuşadı ve müslüman olmaya karar verdi.']],
+    [['⚡', 'Öfkeli yol', 'Ömer önce müslümanlara karşıydı.'], ['📖', 'Kur’an', 'Kız kardeşinin evinde Tâhâ sûresini okuyanları duydu.'], ['💚', 'Karar', 'Yumuşadı ve müslüman olmaya karar verdi.']],
     'Bi‘setin 6. yılında (616) müslüman oldu; DİA onun müslüman oluşuna dair iki rivayet bulunduğunu, en meşhurunun Tâhâ sûresiyle ilgili olduğunu kaydeder.',
     [['Önceki tutumu', 'Önceleri Hz. Peygamber’e (s.a.v.) ve İslâmiyet’e karşı düşmanlık gösteriyor, özellikle kabilesinden müslüman olanlara işkence yapıyordu.', 'DİA, “Ömer” md.'], ['Meşhur rivayet', 'Hamza’nın müslüman oluşundan sonra Hz. Peygamber’i (s.a.v.) öldürmeye çıktığı, yolda kız kardeşi Fâtıma ile eniştesi Saîd b. Zeyd’in müslüman olduğunu öğrendiği, evlerinde onları Tâhâ sûresini okurken bulduğu ve yumuşadığı anlatılır.', 'DİA, “Ömer” md.'], ['Dârülerkam', 'Habbâb’dan Resûlullah’ın (s.a.v.) Erkam’ın evinde bulunduğunu öğrenip oraya gitti; Ömer İslâm’ı Dârülerkam’da kabul etmiştir.', 'DİA, “Ömer”, “Dârülerkam” md.']],
     [['Hz. Ömer hangi yıl müslüman oldu?', ['616 (bi‘setin 6. yılı)', '571 (Fil Olayı’nın yaşandığı yıl)', '632 (hicretin 11. yılı)'], 0, 'Bi‘setin 6. yılında, 616’da.'], ['Meşhur rivayete göre Ömer, kız kardeşi ve eniştesinin evinde hangi sûreyi okuyanları duydu?', ['Tâhâ sûresi', 'Fîl sûresi', 'Nasr sûresi'], 0, 'Tâhâ sûresini.']]));
