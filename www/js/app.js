@@ -322,7 +322,7 @@
     A.forEach(g => L.push(`<b>${T('Görsel', 'Image')}:</b> ${esc(g.baslik)} · Siyer Atlası, Siyer Vakfı`));
     const e = ders(id), ks = e ? [...new Set(e.x.buyuk.olaylar.map(o => o.k).filter(Boolean))] : [];
     if (ks.length) L.push(`<b>${T('Kaynaklar', 'Sources cited')}:</b> ${esc(ks.join('; '))}`);
-    if (typeof AYET !== 'undefined' && AYET[id]) L.push(`<b>${T('Âyet', 'Verse')}:</b> ${T('Arapça metin Tanzil.net’ten, Türkçe meal © Diyanet İşleri Başkanlığı, Kur’an-ı Kerim Meâli (H. Altuntaş, M. Şahin)', 'Arabic text from Tanzil.net, translation Saheeh International')} · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · ${T('Ses: Mahmûd Halîl el-Husarî,', 'Audio: Mahmoud Khalil al-Husary,')} <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a>`);
+    if (typeof AYET !== 'undefined' && AYET[id]) L.push(`<b>${T('Âyet', 'Verse')}:</b> ${id === 'ali' ? T('Arapça metin ve Türkçe meal Tanzil.net’ten', 'Arabic text from Tanzil.net, translation Saheeh International') : T('Arapça metin Tanzil.net’ten, Türkçe meal © Diyanet İşleri Başkanlığı, Kur’an-ı Kerim Meâli (H. Altuntaş, M. Şahin)', 'Arabic text from Tanzil.net, translation Saheeh International')} · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · ${T('Ses: Mahmûd Halîl el-Husarî,', 'Audio: Mahmoud Khalil al-Husary,')} <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a>`);
     L.push(T('Tarihler DİA kronolojisine göredir; “~” tahmini demektir. Farklı rivayet varsa ikisi de yazılır.', 'Dates follow the DİA chronology; “~” means approximate. Where accounts differ, both are given.'));
     if (!L.length) return '';
     const liste = `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
