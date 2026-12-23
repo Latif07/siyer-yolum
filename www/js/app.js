@@ -372,7 +372,8 @@
 
   // Ana ekran: girişsiz yetişkine giriş daveti (kapatılırsa 7 gün sonra tekrar çıkar)
   function girisDavet() {
-    if (HESAP.u || cocuk()) return '';
+    // nothing to lose yet: do not ask a first-day user to sign in before the first finished lesson
+    if (HESAP.u || cocuk() || !Object.keys(S.biten).length) return '';
     const g = S.girisGizle ? new Date(S.girisGizle) : null; if (g && Date.now() - g.getTime() < 7 * 864e5) return '';
     return `<section class="kart giris-davet"><h2>${T('İlerlemen kaybolmasın', 'Keep your progress safe')}</h2><p class="soluk" style="margin:0 0 12px">${T('Giriş yap; derslerin, yıldızların ve serin her cihazında seninle olsun.', 'Sign in so your lessons, stars and streak follow you on every device.')}</p><button class="btn" id="giris-ac">${T('Giriş yap', 'Sign in')}</button><button class="btn ikincil" id="giris-gizle">${T('Şimdi değil', 'Not now')}</button></section>`;
   }
