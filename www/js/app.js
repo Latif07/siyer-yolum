@@ -322,7 +322,7 @@
     A.forEach(g => L.push(`<b>${T('Görsel', 'Image')}:</b> ${esc(g.baslik)} · Siyer Atlası, Siyer Vakfı`));
     const e = ders(id), ks = e ? [...new Set(e.x.buyuk.olaylar.map(o => o.k).filter(Boolean))] : [];
     if (ks.length) L.push(`<b>${T('Kaynaklar', 'Sources cited')}:</b> ${esc(ks.join('; '))}`);
-    if (typeof AYET !== 'undefined' && AYET[id]) L.push(`<b>${T('Âyet', 'Verse')}:</b> ${T('Arapça metin Tanzil.net’ten, Türkçe meal Diyanet İşleri Başkanlığı’ndan', 'Arabic text from Tanzil.net, translation Saheeh International')} · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · ${T('Ses: Mahmûd Halîl el-Husarî,', 'Audio: Mahmoud Khalil al-Husary,')} <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a>`);
+    if (typeof AYET !== 'undefined' && AYET[id]) L.push(`<b>${T('Âyet', 'Verse')}:</b> ${T('Arapça metin Tanzil.net’ten, Türkçe meal © Diyanet İşleri Başkanlığı, Kur’an-ı Kerim Meâli (H. Altuntaş, M. Şahin)', 'Arabic text from Tanzil.net, translation Saheeh International')} · <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · ${T('Ses: Mahmûd Halîl el-Husarî,', 'Audio: Mahmoud Khalil al-Husary,')} <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a>`);
     L.push(T('Tarihler DİA kronolojisine göredir; “~” tahmini demektir. Farklı rivayet varsa ikisi de yazılır.', 'Dates follow the DİA chronology; “~” means approximate. Where accounts differ, both are given.'));
     if (!L.length) return '';
     const liste = `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
@@ -330,7 +330,7 @@
   }
   // Konuyla ilgili âyet (iniş sebebi iddiası değil): Arapça + Diyanet meali / Saheeh International
   // Diyanet meâli bazı âyetleri birlikte çevirir: aynı metin bir kez yazılır; açık kalan tırnak kapatılır
-  const meal = l => { const m = l.filter((t, i) => t !== l[i - 1]).join('. ').replace(/([?!.,;:])\. /g, '$1 '); return m + ((m.match(/"/g) || []).length % 2 ? '"' : '') + '.'; };
+  const meal = l => { const m = l.filter((t, i) => t !== l[i - 1]).join('. ').replace(/([?!.,;:])\. /g, '$1 '); const q = m + ((m.match(/"/g) || []).length % 2 ? '"' : ''); return /[.!?…]["”’]?$/.test(q) ? q : q + '.'; };
   // Âyet sesi: everyayah.com'dan (Mahmûd Halîl el-Husarî) sırayla çalınır; dosyalar uygulamada saklanmaz, internet gerekir
   const ayetSesleri = id => { const m = AYET[id].ref[0].match(/(\d+):(\d+)(?:[-–](\d+))?/); if (!m) return []; const p = n => String(n).padStart(3, '0'), l = []; for (let i = +m[2]; i <= +(m[3] || m[2]); i++) l.push(`https://everyayah.com/data/Husary_128kbps/${p(m[1])}${p(i)}.mp3`); return l; };
   let SES = null;
