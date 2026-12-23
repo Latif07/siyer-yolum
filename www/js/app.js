@@ -60,7 +60,7 @@
     if (window.bulutYukle) window.bulutYukle();
   }
   function bulutaYaz() {
-    if (!HESAP.u || !window.Bulut) return;
+    if (!HESAP.u || !window.Bulut || HESAP.siliniyor) return;
     clearTimeout(HESAP.yazTimer);
     HESAP.yazTimer = setTimeout(() => { window.Bulut.yukle(paket()).then(() => { HESAP.durum = 'tamam'; }, () => { HESAP.durum = 'hata'; }); }, 1500);
   }
@@ -71,7 +71,7 @@
     bulutYukle(B => { HESAP.birak = B.dinle(u => {
       const ilk = !HESAP.u && u; HESAP.u = u;
       try { localStorage.setItem(ANAHTAR + '.bulut', u ? '1' : '0'); } catch (e) { }
-      if (ilk) B.indir().then(v => { birlestir(v); try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { } yerel(); return B.yukle(paket()); }).then(() => { HESAP.durum = 'tamam'; ciz(); }, () => { HESAP.durum = 'hata'; ciz(); });
+      if (ilk) B.hesapVarMi().then(v => { if (!v) { toast(T('Bu hesap silinmiş; çıkış yapıldı', 'This account was deleted; you are signed out')); throw 0; } return B.indir(); }).then(v => { birlestir(v); try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { } yerel(); return B.yukle(paket()); }).then(() => { HESAP.durum = 'tamam'; ciz(); }, () => { HESAP.durum = 'hata'; ciz(); });
       else ciz();
     }); });
   }
@@ -166,7 +166,7 @@
     // Çocuğun günlük sınırı dolduysa yeni ders nereden açılırsa açılsın mola çıkar; bitmiş dersler yeniden okunabilir
     if (ad === 'ders' && ders(a[0]) && !gecti(a[0]) && molaMi()) { MOLA_SONRA = ders(a[0]); ad = 'mola'; a = []; }
     yigin.push([ad, a]); ciz(); window.scrollTo(0, 0); }
-  function geri() { if (yigin.length > 1) { yigin.pop(); ciz(); window.scrollTo(0, 0); } }
+  function geri() { if (HESAP.mesgul) return; if (yigin.length > 1) { yigin.pop(); ciz(); window.scrollTo(0, 0); } }
   function sekme(ad, ...a) { yigin = [[ad, a]]; ciz(); window.scrollTo(0, 0); }
   function ciz() {
     temaUygula();
@@ -202,7 +202,7 @@
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
-  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', gizlilik: 'ben', profil: 'ben', kisiler: 'yol', cizgi: 'yol', boyama: 'yol', yazdir: 'yol' };
+  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', hesapSil: 'ben', gizlilik: 'ben', profil: 'ben', kisiler: 'yol', cizgi: 'yol', boyama: 'yol', yazdir: 'yol' };
   const TAM_EKRAN = ['ders', 'soru', 'ilk'];
   function altMenu(ad) {
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
@@ -657,7 +657,7 @@
   }
   function hesapKarti() {
     const u = HESAP.u, hata = EKRAN.ben._hata ? `<p class="soluk" role="alert" style="color:var(--kotu)">${esc(EKRAN.ben._hata)}</p>` : '';
-    if (u) return `<section class="kart"><h2>${T('Hesabın', 'Your account')}</h2><p class="soluk" style="margin:0 0 10px">${esc(u.email || '')}<br><small>${HESAP.durum === 'hata' ? T('Eşitlenemedi; internet gelince tekrar denenir.', 'Could not sync; will retry when online.') : T('İlerlemen hesabına kaydediliyor ✓', 'Your progress is saved to your account ✓')}</small></p><button class="btn ikincil" id="cikis">${T('Çıkış yap', 'Sign out')}</button><button class="btn ikincil" id="veri-sil" style="color:var(--kotu);border-color:var(--kotu)">${T(EKRAN.ben._silOnay ? 'Emin misin? Tekrar dokun' : 'Hesabımdaki Siyer Yolum verilerini sil', EKRAN.ben._silOnay ? 'Are you sure? Tap again' : 'Delete my Seerah Path data from my account')}</button><p class="soluk kucukyazi">${T('Buluttaki kayıt silinir ve çıkış yapılır; bu telefondaki ilerleme kalır. Hesabın Kur’an Yolum ile ortak olduğu için hesap silinmez.', 'The cloud record is deleted and you are signed out; progress on this phone stays. The account itself is shared with Kur’an Yolum, so it is not deleted.')}</p></section>`;
+    if (u) return `<section class="kart"><h2>${T('Hesabın', 'Your account')}</h2><p class="soluk" style="margin:0 0 10px">${esc(u.email || '')}<br><small>${HESAP.durum === 'hata' ? T('Eşitlenemedi; internet gelince tekrar denenir.', 'Could not sync; will retry when online.') : T('İlerlemen hesabına kaydediliyor ✓', 'Your progress is saved to your account ✓')}</small></p><button class="btn ikincil" id="cikis">${T('Çıkış yap', 'Sign out')}</button><button class="btn ikincil" id="veri-sil" style="color:var(--kotu);border-color:var(--kotu)">${T(EKRAN.ben._silOnay ? 'Emin misin? Tekrar dokun' : 'Hesabımdaki Siyer Yolum verilerini sil', EKRAN.ben._silOnay ? 'Are you sure? Tap again' : 'Delete my Seerah Path data from my account')}</button><p class="soluk kucukyazi">${T('Buluttaki kayıt silinir ve çıkış yapılır; bu telefondaki ilerleme kalır. Hesabın kendisi ve Kur’an Yolum verilerin durur.', 'The cloud record is deleted and you are signed out; progress on this phone stays. The account itself and your Kur’an Yolum data stay.')}</p><button class="btn ikincil" id="hesap-sil" style="color:var(--kotu);border-color:var(--kotu)">${T('Hesabımı tamamen sil', 'Delete my account completely')}</button></section>`;
     return `<details class="kart" id="hesap-kart" open><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b>${T('Hesabını bağla', 'Connect your account')}</b>&nbsp;<span class="soluk">· ${T('ilerlemen kaybolmasın', 'keep your progress safe')}</span></summary><p class="soluk" style="margin:8px 0 10px">${T('İlerlemen kaybolmasın; Kur’an Yolum hesabınla giriş yap.', 'Keep your progress safe; sign in with your Kur’an Yolum account.')}</p>
       <form id="hesap-form"><input id="eposta" type="email" autocomplete="email" placeholder="${T('E-posta', 'Email')}" required style="width:100%;padding:12px;margin:0 0 8px;border:2px solid var(--cizgi);border-radius:var(--r);font:inherit;background:var(--kart);color:inherit;box-sizing:border-box">
       <input id="sifre" type="password" autocomplete="current-password" placeholder="${T('Şifre', 'Password')}" required minlength="6" style="width:100%;padding:12px;margin:0 0 8px;border:2px solid var(--cizgi);border-radius:var(--r);font:inherit;background:var(--kart);color:inherit;box-sizing:border-box">${hata}
@@ -675,6 +675,7 @@
       catch (e) { HESAP.u = window.Bulut.kullanici(); toast(T('Silinemedi; internet bağlantını kontrol et', 'Could not delete; check your connection')); }
       ciz();
     };
+    const hs = $('#hesap-sil'); if (hs) hs.onclick = () => git('hesapSil');
     if (!$('#hesap-form')) return;
     bulutYukle(() => { }); // form açıldığında Firebase arka planda yüklenir
     const calis = f => async ev => { if (ev) ev.preventDefault(); EKRAN.ben._hata = ''; const e = $('#eposta').value, p = $('#sifre').value;
@@ -684,6 +685,40 @@
     const gg = $('#google'); if (gg) gg.onclick = calis(B => B.googleIle());
     $('#unuttum').onclick = async ev => { ev.preventDefault(); const e = $('#eposta').value; if (!e) { EKRAN.ben._hata = T('Önce e-posta adresini yaz.', 'Enter your email first.'); return ciz(); } try { const B = await new Promise(r => bulutYukle(r)); await B.sifreSifirla(e); toast(T('Şifre sıfırlama e-postası gönderildi', 'Password reset email sent')); } catch (x) { EKRAN.ben._hata = x.message; ciz(); } };
   }
+  // Hesabı tamamen silme: hesap ortak olduğu için Kur'an Yolum verileri de silinir. Webdeki eşi: hesap-sil.html
+  EKRAN.hesapSil = function () {
+    const B = window.Bulut; if (!HESAP.u || !B) return EKRAN.ben();
+    const sifreli = B.hesapTuru() === 'sifre';
+    app.innerHTML = `${ust(T('Hesabımı sil', 'Delete my account'), true)}<main>
+      <section class="kart"><h2>${esc(HESAP.u.email || '')}</h2><p><b>${T('Bu hesap Kur’an Yolum ile ortaktır. İki uygulamanın hesaptaki verileri de kalıcı olarak silinir ve geri getirilemez.', 'This account is shared with Kur’an Yolum. The account data of both apps is deleted for good and cannot be restored.')}</b></p>
+      <ul><li>${T('Siyer Yolum: ilerlemen, sınavların, kaydettiğin dersler ve ayarların', 'Seerah Path: your progress, quizzes, saved lessons and settings')}</li><li>${T('Kur’an Yolum: bütün profillerin ilerlemesi ve notları', 'Kur’an Yolum: progress and notes of all profiles')}</li><li>${T('Kur’an Yolum: katıldığın sınıflardaki kaydın ve gönderdiğin ses kayıtları', 'Kur’an Yolum: your entry in classes you joined and the recordings you sent')}</li><li id="hs-sinif" hidden></li><li>${T('E-posta adresin ve giriş bilgilerin', 'Your email address and sign-in details')}</li></ul>
+      <p class="soluk kucukyazi">${T('Telefonlarda kayıtlı ilerleme silinmez. Bu telefondakini “Ben” ekranındaki “İlerlemeyi sıfırla” ile silebilirsin.', 'Progress stored on phones is not deleted. You can delete the one on this phone with “Reset progress” on the “Me” screen.')}</p></section>
+      <form class="kart" id="hs-form">${sifreli ? `<label class="baslik" for="hs-sifre">${T('Onay için şifreni yaz', 'Enter your password to confirm')}</label><input id="hs-sifre" class="alan" type="password" autocomplete="current-password">` : `<p>${T('Onay için Google hesabını bir kez daha seçmen istenecek.', 'You will be asked to choose your Google account once more to confirm.')}</p>`}
+      <label style="display:flex;gap:10px;align-items:center;min-height:48px"><input type="checkbox" id="hs-onay" style="width:22px;height:22px;flex:none"> <span>${T('İki uygulamadaki verilerimin de silineceğini anladım', 'I understand that my data in both apps will be deleted')}</span></label>
+      <p id="hs-hata" role="alert" style="color:var(--kotu)"></p>
+      <button class="btn" type="submit" id="hs-sil" disabled style="background:var(--kotu);color:var(--on-ana)">${T('Hesabımı kalıcı olarak sil', 'Delete my account for good')}</button><button class="btn ikincil" type="button" id="hs-vaz">${T('Vazgeç', 'Cancel')}</button></form></main>`;
+    const dug = $('#hs-sil'), onay = $('#hs-onay'), yaz = m => { const e = $('#hs-hata'); if (e) e.textContent = m; };
+    $('#hs-vaz').onclick = geri;
+    let bilindi = false; // hocası olduğu sınıflar gösterilmeden düğme açılmaz
+    const sinifBak = () => B.siniflarim().then(l => { bilindi = true; const li = $('#hs-sinif'); if (li && l.length) { li.hidden = false; li.innerHTML = `<b>${T('Kur’an Yolum: hocası olduğun sınıflar öğrencilerin için de kapanır: ', 'Kur’an Yolum: the classes you teach also close for your students: ')}${esc(l.join(', '))}</b>`; } yaz(''); dug.disabled = !onay.checked; }, e => yaz(e.message + ' ' + T('Tekrar denemek için kutuyu işaretle.', 'Tick the box to try again.')));
+    onay.onchange = () => { dug.disabled = !(onay.checked && bilindi); if (onay.checked && !bilindi) sinifBak(); };
+    sinifBak();
+    $('#hs-form').onsubmit = async ev => {
+      ev.preventDefault(); if (dug.disabled || HESAP.mesgul) return;
+      const s = sifreli ? $('#hs-sifre').value : ''; if (sifreli && !s) return yaz(T('Şifreni yaz.', 'Enter your password.'));
+      yaz(''); document.activeElement && document.activeElement.blur();
+      const o = document.createElement('div'); o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true'); o.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6)';
+      o.innerHTML = `<div class="kart"><h2>${T('Hesabın siliniyor…', 'Deleting your account…')}</h2><p>${T('Uygulamayı kapatma.', 'Do not close the app.')}</p></div>`; document.body.appendChild(o);
+      const onceYarim = HESAP.siliniyor; HESAP.mesgul = HESAP.siliniyor = true; clearTimeout(HESAP.yazTimer);
+      try { await B.hesapDogrula(s); await B.hesapSil(s); }
+      catch (x) {
+        const yarim = x.yarim || onceYarim; HESAP.mesgul = false; HESAP.siliniyor = yarim; o.remove(); // yarım kaldıysa silinen veriler yeniden yüklenmez
+        return yaz(x.message + ' ' + (yarim ? T('Verilerinin bir kısmı silinmiş olabilir ama hesabın duruyor. Bitirmek için tekrar dene.', 'Some of your data may be gone but your account is still there. Try again to finish.') : T('Hesabın silinmedi; tekrar deneyebilirsin.', 'Your account was not deleted; you can try again.')));
+      }
+      HESAP.u = null; HESAP.mesgul = HESAP.siliniyor = false; try { localStorage.setItem(ANAHTAR + '.bulut', '0'); } catch (e) { }
+      o.remove(); sekme('ben'); toast(T('Hesabın silindi', 'Your account was deleted'));
+    };
+  };
   function hesapBaslatSifirla() { HESAP.u = null; hesapBaslat(); }
   // Ebeveyn kapısı: çocuk modundan çıkış, mola atlama ve Ben ayarları için basit işlem sorusu
   EKRAN.kapi = function (sonra) {
