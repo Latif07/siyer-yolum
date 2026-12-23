@@ -52,6 +52,8 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 14. 22 Aralık (0.4.0): `docs/hocaya-sorular.md`; günlük hatırlatma (yalnız APK, `hatirKur`, eklenti `@capacitor/local-notifications`, **telefonda denenmedi**); çocuk profilleri (`EKRAN.profil`, kayıt `siyer-yolum.v1.p.<id>`, yalnız telefonda); kişiler ve zaman çizgisi (`kisi.js`); boyama (`EKRAN.boyama`) ve yazdırma (`EKRAN.yazdir`, yalnız web); âyet sesi (everyayah.com, Husarî, 80 dosya; sitede açık lisans metni yok, dosya kopyalanmadı); 3 yeni ders `data-ek3.js` (hamza, ahlak, hasan) → 55 ders. Benî Kaynukâ yazılmadı: erişilebilen kaynakta sebebi yok (DİA 403).
 
+15. 23 Aralık: mağaza hazırlığı. `docs/magaza/` (metin TR/EN, 7'şer görsel, `form-cevaplari.md`), `tools/magaza-gorsel.js`, `docs/izin-talebi-everyayah.md` (kullanıcı gönderecek). **Mağaza engeli:** hesap açılıyor ama hesabın kendisi silinemiyor; Google Play uygulama içinden ve webden silme ister. Karar kullanıcıda (tam silme ya da mağaza sürümünde girişsiz).
+
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
 |---|---|
