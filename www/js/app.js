@@ -27,7 +27,7 @@
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
   const EŞ = ['mod', 'tema', 'renk', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
-  const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], renk: ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
+  const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], renk: ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak', 'yesil'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -81,7 +81,7 @@
   const cocuk = () => S.mod === 'cocuk';
   function temaUygula() {
     const k = document.documentElement; if (S.tema === 'oto') k.removeAttribute('data-tema'); else k.dataset.tema = S.tema;
-    // Renk teması: varsayılan yetişkinde zümrüt, çocukta turuncudur; diğerleri app.css'teki [data-renk] paletleri
+    // Colour theme: the default ('zumrut' is the stored key) is the night journey for adults and orange for kids; others are [data-renk] palettes in app.css
     if (!AYAR.renk.includes(S.renk) || S.renk === 'zumrut') k.removeAttribute('data-renk'); else k.dataset.renk = S.renk;
     document.body.dataset.mod = S.mod; k.lang = S.dil; k.style.fontSize = (S.yazi || 100) + '%';
   }
@@ -156,7 +156,7 @@
   const IK = d => `<svg class="ik" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const IKON = {
     ay: IK('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'),
-    bugun: IK('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'),
+    bugun: IK('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),
     degis: IK('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),
     geri: IK('<path d="M15 5l-7 7 7 7"/>'),
     sil: IK('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
@@ -387,7 +387,7 @@
     const c = cocuk() ? { sky: ['#ffe9b0', '#ffc97a'], orb: '#fff8dc', far: '#e9a96a', near: '#d98a4e', sand: '#f2b66a', front: '#e39a52', road: '#fffaf0', glow: '#fff6d2' }
       : { sky: ['#111d3a', '#4a5580'], orb: '#f4e0a0', far: '#4d5277', near: '#343a60', sand: '#c29a5c', front: '#8f6f45', road: '#fbeec2', glow: '#f3c98a' };
     const stars = cocuk() ? '' : `<g fill="#f4e0a0">${[[196, 30, 1.3], [232, 70, 1], [172, 62, 1.1], [214, 18, 1.4], [306, 82, 1.2], [152, 24, 1]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
-    const moon = cocuk() ? `<circle cx="268" cy="42" r="19" fill="${c.orb}"/>` : `<path d="M270 22a21 21 0 1 0 19 33 17 17 0 0 1-19-33z" fill="${c.orb}"/>`;
+    const moon = cocuk() ? `<circle class="moon" cx="268" cy="42" r="19" fill="${c.orb}"/>` : `<path class="moon" d="M270 22a21 21 0 1 0 19 33 17 17 0 0 1-19-33z" fill="${c.orb}"/>`;
     return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="art-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky[0]}"/><stop offset="1" stop-color="${c.sky[1]}"/></linearGradient><radialGradient id="art-glow"><stop offset="0" stop-color="${c.glow}" stop-opacity=".95"/><stop offset="1" stop-color="${c.glow}" stop-opacity="0"/></radialGradient></defs>
       <rect width="320" height="180" fill="url(#art-sky)"/>${stars}${moon}<ellipse cx="206" cy="122" rx="120" ry="52" fill="url(#art-glow)"/>
       <path d="M0 126 38 96 62 112 100 78 136 114 158 104 178 122H236L262 92 282 108 300 98 320 114V180H0Z" fill="${c.far}"/>
@@ -402,23 +402,39 @@
     const no = TUM.findIndex(e => e.x.id === sira.x.id) + 1, p = yarim ? Math.round(S.okuma.p * 100) : 0, oran = yarim ? p : Math.round(bitti / tum * 100);
     const kicker = T(cocuk() ? 'Bugünkü macera' : 'Bugünkü adım', cocuk() ? 'Today’s adventure' : 'Today’s step') + ' · ' + T(no + '. ders', 'Lesson ' + no);
     const dugme = yarim ? T('Devam et · %' + p, 'Continue · ' + p + '%') : T(bitti ? 'Devam et' : 'Başla', bitti ? 'Continue' : 'Start');
-    return `<section class="bugun"><div class="sahne">${bugunSahne()}${greeting()}</div><div class="metin"><small class="kicker">${kicker}</small><h2>${esc(sira.x.baslik)}</h2><p>${esc(TRK(sira.x.yil))} · ${bitti}/${tum} ${T('ders tamamlandı', 'lessons done')}</p><div class="ilerle" role="progressbar" aria-valuenow="${oran}" aria-valuemin="0" aria-valuemax="100"><i style="width:${oran}%"></i></div><button class="btn" data-ders="${sira.x.id}">${dugme} ${ik('ileri')}</button></div></section>`;
+    return `<section class="bugun"><small class="kicker">${kicker}</small><h2>${esc(sira.x.baslik)}</h2><p>${esc(TRK(sira.x.yil))} · ${bitti}/${tum} ${T('ders tamamlandı', 'lessons done')}</p><div class="ilerle" role="progressbar" aria-valuenow="${oran}" aria-valuemin="0" aria-valuemax="100"><i style="width:${oran}%"></i></div><button class="btn" data-ders="${sira.x.id}">${dugme} ${ik('ileri')}</button></section>`;
   }
+  // The next stops of the path, shown on the home screen: two unfinished lessons after today's step and the coming section quiz
+  function nextStops(current) {
+    const path = [];
+    DON.forEach(d => { d.dersler.forEach(x => path.push({ d, x })); SIN.forEach(z => { const ids = DON.filter(q => z.donemler.includes(q.id)); if (ids.length && ids[ids.length - 1].id === d.id) path.push({ d, z }); }); });
+    const after = path.slice(path.findIndex(s => s.x && s.x.id === current.x.id) + 1);
+    const lessons = after.filter(s => s.x && !gecti(s.x.id)).slice(0, 2), quiz = after.find(s => s.z && S.sinav[s.z.id] == null);
+    const list = after.filter(s => s === quiz || lessons.includes(s));
+    if (!list.length) return '';
+    const row = s => s.x
+      ? `<li><button class="stop" data-ders="${s.x.id}"><span class="stop-no">${TUM.findIndex(e => e.x.id === s.x.id) + 1}</span><span class="stop-text"><b>${esc(s.x.baslik)}</b><small>${esc(s.d.ad)}${s.x.bolum ? ' · ' + T('Bölüm ', 'Chapter ') + s.x.bolum : ''}</small></span></button></li>`
+      : `<li><button class="stop quiz" data-z="${s.z.id}"><span class="stop-no">${ik('sinav')}</span><span class="stop-text"><b>${esc(s.z.ad)}</b><small>${T('Dönem sınavı', 'Section quiz')}</small></span></button></li>`;
+    return `<nav class="stops" aria-label="${T('Sıradaki duraklar', 'Next stops')}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M15 0C15 24 82 10 76 40S12 50 20 70s56 12 60 30"/></svg><ol>${list.map(row).join('')}</ol></nav>`;
+  }
+
   // ------------------------------------------------------------ ekranlar
   EKRAN.ana = function () {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira0 = siradaki(), yarim = S.okuma && ders(S.okuma.id) && !gecti(S.okuma.id) ? ders(S.okuma.id) : null, sira = yarim || sira0;
     const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.parse(gunBugun()) / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
-    app.innerHTML = `${ust(T('Siyer Yolum', 'Seerah Path'), false, aktifP ? profilDugme() : modDugme())}<main>
-      ${sira ? bugunHero(sira, yarim, bitti, tum) : `${greeting()}<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
+    app.innerHTML = `<div class="journey"><header class="ust home"><h1>${T('Siyer Yolum', 'Seerah Path')}</h1>${aktifP ? profilDugme() : modDugme()}</header>
+      <div class="sky">${greeting()}<div class="sahne">${bugunSahne()}</div></div><main>
+      ${sira ? bugunHero(sira, yarim, bitti, tum) + nextStops(sira) : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
       ${hedefKarti()}
       ${cocuk() ? cocukSayac() : girisDavet()}
       ${o ? `<section class="bilgi-kart"><small>${T(cocuk() ? 'Günün bilgisi' : 'Günün siyer bilgisi', cocuk() ? 'Fact of the day' : 'Seerah fact of the day')} · ${esc(TRK(gun.x.yil))}</small><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p><button class="btn acik dar" data-ders="${gun.x.id}">${T('Dersi aç', 'Open the lesson')} ${ik('ileri')}</button></section>` : ''}
-      <p class="soluk kucukyazi" style="text-align:center;margin-top:18px">${T(esc(SURUM_BILGI.SURUM) + ' sürümü', 'Version ' + esc(SURUM_BILGI.SURUM))}</p></main>`;
+      <p class="soluk kucukyazi" style="text-align:center;margin-top:18px">${T(esc(SURUM_BILGI.SURUM) + ' sürümü', 'Version ' + esc(SURUM_BILGI.SURUM))}</p></main></div>`;
     const ta = $('#tekrar-ac'); if (ta) ta.onclick = () => git('tekrar');
     const ga = $('#giris-ac'); if (ga) ga.onclick = () => git('ben');
     const gg = $('#giris-gizle'); if (gg) gg.onclick = () => { S.girisGizle = new Date().toISOString(); kaydet(); ciz(); };
     modBagla(); app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
+    app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => git('sinav', b.dataset.z));
     // sekme düğmeleri (data-git) ciz() içinde bağlanır; alt menü dışındaki "yol/sinavlar/ilerleme" üst düzeye gider
   };
 
@@ -540,7 +556,7 @@
   EKRAN.soru = function () {
     if (!Q) return sekme('ana');
     const ders_ = ders(Q.anahtar), sinavMi = Q.anahtar.startsWith('s-'), tekrarMi = Q.anahtar === 't-tekrar';
-    const renk = Q.renk || '#0f5a47';
+    const renk = Q.renk || 'var(--ana)';
     if (Q.k >= Q.S.length) {
       if (tekrarMi) { serisiYaz(); } else if (sinavMi) S.sinav[Q.anahtar] = Math.max(S.sinav[Q.anahtar] || 0, Q.puan); else if (Q.puan >= 1) { bitir(Q.anahtar); yildizYaz(Q.anahtar, Q.puan, Q.S.length); }
       kaydet();
@@ -592,7 +608,7 @@
   };
   EKRAN.tekrar = function () {
     const l = tekrarSorulari(); if (!l.length) return sekme('ana');
-    Q = { S: l, anahtar: 't-tekrar', ileri: null, baslik: T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Kısa tekrar', cocuk() ? 'Do you remember?' : 'Quick review'), renk: '#0f5a47', k: 0, puan: 0 };
+    Q = { S: l, anahtar: 't-tekrar', ileri: null, baslik: T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Kısa tekrar', cocuk() ? 'Do you remember?' : 'Quick review'), renk: 'var(--ana)', k: 0, puan: 0 };
     yigin[yigin.length - 1] = ['soru', []]; ciz(); window.scrollTo(0, 0);
   };
   EKRAN.mola = function () {
@@ -605,7 +621,7 @@
   };
   EKRAN.sinav = function (id) {
     const z = SIN.find(x => x.id === id); if (!z) return geri();
-    Q = { S: karistir(havuz(z)).slice(0, 10), anahtar: id, ileri: null, baslik: z.ad, renk: '#0f5a47', k: 0, puan: 0 };
+    Q = { S: karistir(havuz(z)).slice(0, 10), anahtar: id, ileri: null, baslik: z.ad, renk: 'var(--ana)', k: 0, puan: 0 };
     yigin[yigin.length - 1] = ['soru', []]; ciz(); window.scrollTo(0, 0);
   };
 
@@ -833,7 +849,7 @@
   const GRUP_ACIK = {};
   const grup = (id, ad, alt, ic) => `<details class="detay grup" data-grup="${id}" ${GRUP_ACIK[id] ? 'open' : ''}><summary><span>${ad}<small>${alt}</small></span></summary>${ic}</details>`;
   function renkSecimi() {
-    const ad = { zumrut: cocuk() ? T('Turuncu', 'Orange') : T('Zümrüt', 'Emerald'), firuze: T('Firuze', 'Turquoise'), mavi: T('Gece mavisi', 'Night blue'), lavanta: T('Lavanta', 'Lavender'), gul: T('Gül', 'Rose'), toprak: T('Toprak', 'Earth') };
+    const ad = { zumrut: cocuk() ? T('Turuncu', 'Orange') : T('Gece ve kum', 'Night and sand'), yesil: T('Zümrüt', 'Emerald'), firuze: T('Firuze', 'Turquoise'), mavi: T('Gece mavisi', 'Night blue'), lavanta: T('Lavanta', 'Lavender'), gul: T('Gül', 'Rose'), toprak: T('Toprak', 'Earth') };
     return `<div class="secim renkler" role="group" aria-label="${T('Renk', 'Colour')}">${AYAR.renk.map(k => `<button data-r="${k}" class="${S.renk === k ? 'on' : ''}" aria-pressed="${S.renk === k}"><i class="nokta" data-n="${k}" aria-hidden="true"></i>${ad[k]}</button>`).join('')}</div>`;
   }
   const renkBagla = () => app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const k = b.dataset.r; S.renk = k; kaydet(); ciz(); const y = app.querySelector(`[data-r="${k}"]`); if (y) y.focus({ preventScroll: true }); });

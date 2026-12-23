@@ -55,6 +55,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 15. 23 Aralık: mağaza hazırlığı. `docs/magaza/` (metin TR/EN, 7'şer görsel, `form-cevaplari.md`), `tools/magaza-gorsel.js`, `docs/izin-talebi-everyayah.md` (kullanıcı gönderecek). **Mağaza engeli:** hesap açılıyor ama hesabın kendisi silinemiyor; Google Play uygulama içinden ve webden silme ister. Karar kullanıcıda (tam silme ya da mağaza sürümünde girişsiz).
 16. 22 Aralık: Ben ekranındaki giriş kartının başlığı sadeleşti (yalnız «Hesabını bağla»; iki sütuna bölünme ve cümle tekrarı giderildi).
 17. Yeni tasarım (23 Aralık): ana ve ilk ekranda manzara çizimi (canlı resmi yok); ders ekranı kartlara bölündü (kart sayacı + üst çubukta ilerleme). İçerik metni değişmedi (55 ders × TR/EN × iki mod karşılaştırıldı).
+18. «Gece yolculuğu» tasarımı (`claude/yeni-tasarim` dalı): ana ekranda gökyüzünden kuma geçiş, sıradaki 2 ders + dönem sınavı; yeni varsayılan renk «Gece ve kum», eski zümrüt ayrı seçenek (`yesil`).
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |

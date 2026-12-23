@@ -153,12 +153,12 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
     const isik = c => { px.fillStyle = c; px.fillRect(0, 0, 1, 1); const [r, g, b] = [...px.getImageData(0, 0, 1, 1).data].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
     const oran = (a, b) => { const [x, y] = [isik(a), isik(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
     for (const mod of ['buyuk', 'cocuk']) for (const tema of ['acik', 'koyu']) { const g = new Set();
-      for (const renk of ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak']) {
+      for (const renk of ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak', 'yesil']) {
         Object.assign(S, { mod, tema, renk }); window.SY.sekme('ben'); const s = getComputedStyle(document.body), v = n => s.getPropertyValue('--' + n).trim(); g.add(v('ana'));
         for (const [a, b] of [['ana', 'kart'], ['ana', 'bg'], ['on-ana', 'ana'], ['on-ana', 'ana2'], ['metin', 'kart'], ['metin', 'bg'], ['soluk', 'kart'], ['soluk', 'bg']]) { const o = oran(v(a), v(b)); if (o < 4.5) h.push(`karşıtlık ${mod}/${tema}/${renk} ${a}-${b}: ${o.toFixed(2)}`); }
         const u = oran('#fff', v('ust-bg')); if (u < 4.5) h.push(`karşıtlık ${mod}/${tema}/${renk} üst çubuk: ${u.toFixed(2)}`);
       }
-      if (g.size !== 6) h.push(`renk temaları ayrışmıyor: ${mod}/${tema}`); }
+      if (g.size !== 7) h.push(`renk temaları ayrışmıyor: ${mod}/${tema}`); }
     Object.assign(S, { tema: 'oto', renk: 'zumrut' }); return h;
   }));
   // Fotoğraf dosyaları yerinde mi (ekranda geç yüklendikleri için tek tek bakılır)
