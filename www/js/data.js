@@ -381,7 +381,7 @@ const DETAY={
  sut:{metin:[
   'Mekkeli aileler çocuklarını, çölün sağlıklı havasında büyüsünler ve fasih Arapça öğrensinler diye bedevî kabilelerden bir sütanneye verirdi. Sütanneliği gelir kaynağı olan kadınlar zengin ailelerin çocuklarını tercih ederdi.',
   'Halîme, Hevâzin kabilesinin Sa‘d b. Bekir koluna mensuptu. Kıtlık yılında Mekke’ye geldiğinde zengin bir aile çocuğu bulamadı; yetim olduğu için Muhammed’i almakta tereddüt etti, ama boş dönmemek için kabul etti.',
-  'İki yıl sonra Halîme çocuğu sütten kesip ailesine getirdi. Âmine, çöl havasının çocuğa yaradığını görünce (bir rivayete göre Mekke’de veba çıktığı için) onu bir süre daha geri gönderdi. Hz. Muhammed (s.a.v.) beş yaşına gelince Halîme onu ailesine teslim etti.']
+  'İki yıl sonra Halîme çocuğu sütten kesip ailesine getirdi. Âmine, çöl havasının çocuğa yaradığını görünce (bir rivayete göre Mekke’de veba çıktığı için) onu bir süre daha geri gönderdi. Hz. Muhammed (s.a.v.) beş yaşına gelince Halîme onu ailesine teslim etti. (Diyanet’in Hz. Muhammed’in hayatı kitabında çölde dört yaşına kadar kaldığı yazılıdır.)']
   ,dia:[DIA('halime','Halîme')],
   sv:[SV('prof-dr-kasim-sulul-hz-peygamberin-cocuklugu-sutanneye-verilisi-ve-serhus-sadr-hadisesi','MB_-fqyC22k','Hz. Peygamber’in (s.a.v.) Çocukluğu, Sütanneye Verilişi ve Şerhu’s-Sadr Hadisesi','Prof. Dr. Kâsım Şulul',KM+'ders5-prof-dr-kasim-sulul.pdf')]},
  amine:{metin:[
