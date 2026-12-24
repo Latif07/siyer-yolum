@@ -1,7 +1,10 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.2';
+  const SURUM = '0.4.3';
   const LISTE = [
+    { s: '0.4.3', t: '2026-12-28', l: [
+      'On yedi derse «olayın hikâyesi» eklendi: Hz. Hamza, Hz. Ömer, Habeşistan, ilk vahiy, Tâif, boykot ve diğerleri; Türkçe ve İngilizce, kaynağıyla',
+    ] },
     { s: '0.4.2', t: '2026-12-26', l: [
       'Beş çocuk dersi artık hikâye gibi anlatılıyor: Fil, Hılfü’l-Fudûl, Hacerülesved, Hira ve Gizli Davet',
     ] },

@@ -61,6 +61,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 20. 24 Aralık: yetişkin derslerine «Siyer TV’den izle» bağlantıları (`siyer-tv.js`, 42 ders; yayında). Çocuk modunda ve çocuk profilinde hiç görünmez (test: `tests/siyertv.test.mjs`). Eşleştirme yalnız video başlığına göre; videolar izlenmedi.
 21. 26 Aralık, **0.4.1 olarak yayınlandı** (`claude/ders-icerik`): içerik incelemesindeki açık hatalar düzeltildi; 8 derste eksik olaylar tamamlandı (veda, reci, huneyn, vahiy, acik, hudeybiye, taif, hicret). Kaynak: Diyanet «Hadislerle İslâm» (PDF, hadislerleislam.diyanet.gov.tr; DİA sayfaları bu ortamda 403). Hudeybiye–Ümmü Habîbe evliliğinde rivayet farkı (6./7. yıl) metne yazıldı. Hoca incelemesi hâlâ bekliyor.
 22. 26 Aralık (`claude/cocuk-hikaye`, **0.4.2 olarak yayınlandı**): beş çocuk dersi (fil, fudul, hacer, hira, gizli) 120-180 kelimelik hikâyeye çevrildi (TR+EN); kaynak Diyanet «Hadislerle İslâm». Yetişkin metni ve sorular aynı. Sahip onayı ve hoca incelemesi bekliyor.
+23. 28 Aralık (0.4.3): kısa geçilen 17 derse "olayın hikâyesi" (`www/js/kissa.js`), iki dil. Çocuk metni zaten hikâye olan beş derste (`b: 1`) yalnız yetişkinde görünür. Kaynak İbn Hişâm (1955 Kahire baskısının OpenITI metni, sayfa numaralı; çeviri bizim); Hz. Hasan Siyer Vakfı yazılarından. Hoca incelemesi bekliyor.
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |

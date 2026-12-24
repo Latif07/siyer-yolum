@@ -492,6 +492,12 @@
     return `<section class="kart siyer-tv">${L.map(([v, b]) => `<a class="video" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${IKON.video}<span>${T('Siyer TV’den izle', 'Watch on Siyer TV')}<small lang="tr">${esc(b)}</small></span></a>`).join('')}<p class="soluk kucukyazi">${T('YouTube’da açılır. Video, Siyer Vakfı’nın içeriğidir.', 'Opens YouTube. The video is Siyer Foundation content (in Turkish).')}</p></section>`;
   }
 
+  // Olayın hikâyesi (kissa.js): kısa anlatımın altında, iki modda da kilitsiz; çocukta kapalı başlar.
+  // b: çocuk metni zaten hikâye olan ders; yalnız yetişkinde gösterilir.
+  const kissaVar = id => { const k = typeof KISSA !== 'undefined' && KISSA[id]; return k && !(k.b && cocuk()) ? k : null; };
+  const kissaMetin = id => KISSA[id][S.dil === 'en' ? 'en' : 'tr'];
+  const kissa = id => { const k = kissaVar(id); if (!k) return ''; const L = kissaMetin(id);
+    return `<details class="detay deck" id="s-kissa" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T('Daha fazla bilgi: olayın hikâyesi', 'More information: the story')}</summary>${L.map((m, i) => `<p class="page-card story-card">${cardMark(i + 1, L.length)}${esc(m)}</p>`).join('')}<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(k.k[S.dil === 'en' ? 1 : 0])}</div></details>`; };
   EKRAN.ders = function (id) {
     const e = ders(id); if (!e) return geri();
     const { d, x } = e, v = x[S.mod] || x.buyuk, dt = (typeof DET !== 'undefined' && DET[id]) || {}, sn = sonraki(id);
@@ -506,10 +512,10 @@
     }
     const tarih = /~/.test(x.yil) ? ' · ' + T('tahmini', 'approximate') : (['fil', 'hatice'].includes(id) ? ' · ' + T('rivayetlere göre', 'according to reports') : '');
     app.innerHTML = `${ust(d.ad, true, readingBar())}<main class="lesson" style="--renk:${d.renk}">
-      <span class="chip">${esc(TRK(x.yil))}${tarih}</span><button class="fav" id="fav" aria-pressed="${S.favori[id] ? 'true' : 'false'}" aria-label="${T('Kaydet', 'Save')}">${S.favori[id] ? '★' : '☆'} <span>${T(S.favori[id] ? 'Kaydedildi' : 'Kaydet', S.favori[id] ? 'Saved' : 'Save')}</span></button><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="soru">${T('Sınav', 'Quiz')}</button></nav>`}
+      <span class="chip">${esc(TRK(x.yil))}${tarih}</span><button class="fav" id="fav" aria-pressed="${S.favori[id] ? 'true' : 'false'}" aria-label="${T('Kaydet', 'Save')}">${S.favori[id] ? '★' : '☆'} <span>${T(S.favori[id] ? 'Kaydedildi' : 'Kaydet', S.favori[id] ? 'Saved' : 'Save')}</span></button><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${kissaVar(id) ? `<button data-git-s="s-kissa">${T('Hikâyesi', 'Story')}</button>` : ''}${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="soru">${T('Sınav', 'Quiz')}</button></nav>`}
       <div class="ozet story-card">${esc(v.ozet)}</div>${'speechSynthesis' in window ? `<button class="btn ikincil dar" id="dinle" aria-pressed="false">🔊 <span>${T('Dinle', 'Listen')}</span></button>` : ''}${cizim(id)}${medya(id)}
       <div class="zaman" id="s-olay">${v.olaylar.map((o, i) => `<div class="olay story-card">${cardMark(i + 1, v.olaylar.length)}<b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
-      ${ayetKarti(id)}${dusun(id)}${siyerTv(id)}
+      ${kissa(id)}${ayetKarti(id)}${dusun(id)}${siyerTv(id)}
       ${cocuk() && !DET_ACIK[id] ? `<button class="bolum" id="buyukoku"><span class="ikon">${ik('kitap')}</span><span class="bad">${T('Büyüklerle oku 🔒', 'Read with a grown-up 🔒')}<small class="soluk" style="display:block;font-weight:400">${T('Ayrıntılı yetişkin anlatımı ve kaynak bağlantıları', 'Detailed adult account and source links')}</small></span></button>` : `<details class="detay deck" id="s-bilgi" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T(cocuk() ? 'Daha çok öğren' : 'Daha fazla bilgi', cocuk() ? 'Learn more' : 'More information')}</summary>
         ${(dt.metin || []).map((m, i) => `<p class="page-card story-card">${cardMark(i + 1, dt.metin.length)}${esc(m)}</p>`).join('') || '<p class="soluk">' + T('Bu ders için ayrıntılı anlatım daha sonra eklenecek.', 'A detailed account for this lesson will be added later.') + '</p>'}
         ${(dt.sv || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('Siyer Vakfı dersleri', 'Siyer Foundation lectures (in Turkish)')}</p>${dt.sv.map(v => `<div class="kaynak-kart"><b>${esc(v.baslik)}</b><small>${esc(v.kisi)}</small><div class="kaynak-btn">${v.video ? `<a class="video" href="${esc(v.video)}" target="_blank" rel="noopener">${ik('video')} ${T('Videoyu izle', 'Watch the video')}</a>` : ''}<a class="lnk" href="${esc(v.sayfa)}" target="_blank" rel="noopener">${T('Ders sayfası', 'Lecture page')}</a>${v.pdf ? `<a class="lnk" href="${esc(v.pdf)}" target="_blank" rel="noopener">${T('Ders notu (PDF)', 'Lecture notes (PDF)')}</a>` : ''}</div></div>`).join('')}` : ''}
@@ -547,7 +553,7 @@
     const dn = $('#dinle'); if (dn) dn.onclick = () => {
       sesDur(); const ss = window.speechSynthesis, acik = dn.getAttribute('aria-pressed') === 'true'; ss.cancel();
       if (acik) { dn.setAttribute('aria-pressed', 'false'); dn.querySelector('span').textContent = T('Dinle', 'Listen'); return; }
-      const metin = [x.baslik, v.ozet].concat(v.olaylar.map(o => o.b + '. ' + o.m)).join('. '), u = new SpeechSynthesisUtterance(metin);
+      const metin = [x.baslik, v.ozet].concat(v.olaylar.map(o => o.b + '. ' + o.m), $('#s-kissa') && $('#s-kissa').open ? kissaMetin(id) : []).join('. '), u = new SpeechSynthesisUtterance(metin);
       u.lang = S.dil === 'en' ? 'en-GB' : 'tr-TR'; u.rate = cocuk() ? .9 : 1;
       u.onend = u.onerror = () => { dn.setAttribute('aria-pressed', 'false'); dn.querySelector('span').textContent = T('Dinle', 'Listen'); };
       dn.setAttribute('aria-pressed', 'true'); dn.querySelector('span').textContent = T('Durdur', 'Stop'); ss.speak(u);
