@@ -256,7 +256,7 @@ body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
 .boyalar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; } .boyalar button { min-height: 48px; border: 2px solid var(--cizgi); border-radius: 14px; } .boyalar button[aria-pressed="true"] { outline: 3px solid var(--metin); outline-offset: 2px; }
 .kagit li { margin: 6px 0; } .kagit .adsatir { display: flex; gap: 20px; } .kagit .adsatir span { flex: 1; border-bottom: 1px solid currentColor; padding-bottom: 6px; } .kagit section { margin-top: 24px; }
 @media print {
-  .ust, .altmenu, .toast, .yazma { display: none !important; }
+  .ust, .altmenu, .lesson-actions, .toast, .yazma { display: none !important; }
   html, body, main, #app { min-height: 0 !important; height: auto !important; }
   html, body, main { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .kagit h2, .boyama h2 { color: #000 !important; } .kagit li { break-inside: avoid; } .kagit .yeni-sayfa { break-before: page; } .tuval { border: 0; }
@@ -293,6 +293,13 @@ body[data-mod] .nokta[data-n="toprak"] { background: #8f5a2c; }
 .kaynaklar > summary { min-height: 44px; line-height: 44px; }
 /* short phones: keep the start button on the first screen */
 @media (max-height: 640px) { .welcome { padding-top: 10px; } .welcome-art svg { height: 165px; } .welcome-head h1 { font-size: 1.5rem; margin-top: 4px; } .welcome-head { margin-bottom: 4px; } .welcome .baslik { margin: 8px 2px 6px; } .welcome .kucukyazi { margin: 6px 0; } }
+
+/* ---- Lesson shortcuts: compact bar at the bottom; the page keeps room below so the last lines stay readable ---- */
+.lesson-actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: center; gap: 10px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--kart); border-top: 1px solid var(--cizgi); box-shadow: 0 -4px 18px rgba(11,16,44,.14); }
+.lesson-actions[hidden] { display: none; }
+.lesson-actions .btn { flex: 1; max-width: 300px; margin: 0; padding: 8px 12px; }
+main.lesson { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+html:has(.lesson-actions) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 
 /* ---- Night journey: headers and tab bar of the main screens ---- */
 .ust { background: linear-gradient(180deg, color-mix(in srgb, var(--ust-bg) 78%, #000), var(--ust-bg)); }
