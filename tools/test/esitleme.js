@@ -8,7 +8,7 @@ const sunucu = http.createServer((q, r) => { let p = decodeURIComponent(q.url.sp
 const SAHTE = `let u = localStorage.getItem('sahte') ? { uid: 'x', email: 'a@b.c' } : null; const d = new Set(); const bildir = () => d.forEach(f => f(u));
 window.Bulut = { kullanici: () => u, dinle(f) { d.add(f); f(u); return () => d.delete(f); },
  async giris(e) { u = { uid: 'x', email: e }; localStorage.setItem('sahte', '1'); return u; }, async cikis() { u = null; localStorage.removeItem('sahte'); bildir(); },
- async indir() { return JSON.parse(await bulutOku()); }, async yukle(v) { await bulutYaz(JSON.stringify(v)); }, async sil() { await bulutYaz('null'); } };
+ async indir() { return JSON.parse(await bulutOku()); }, async yukle(v) { await bulutYaz(JSON.stringify(v)); }, async sil() { await bulutYaz('null'); }, async hesapVarMi() { return !!u; } };
 window.dispatchEvent(new Event('bulut-hazir'));`;
 let bulut = 'null'; const hatalar = [];
 const bekle = (ad, ok) => { if (!ok) hatalar.push(ad); };

@@ -4,9 +4,7 @@ Koda, gizlilik sayfasına ve 0.4.0 APK'sına bakılarak yazıldı (23 Aralık 20
 
 ## Önce çözülmesi gerekenler
 
-1. **Hesap silme (engel).** Google Play, içinde hesap açılabilen uygulamada hesabın hem uygulamadan hem bir web sayfasından silinebilmesini ister. Bizde yalnız Siyer Yolum verisi siliniyor, hesabın kendisi kalıyor. Hesap Kur'an Yolum ile ortak olduğu için karar senin:
-   - **A (önerilen):** "Hesabımı tamamen sil" düğmesi ve web sayfası. İki uygulamadaki veri de silinir; kullanıcı açıkça uyarılır.
-   - **B:** Mağaza sürümünde giriş hiç olmaz. İlerleme yalnız telefonda kalır.
+1. **Hesap silme (yapıldı, yayınlanması gerekiyor).** Uygulamada: Ben → Hesabın → "Hesabımı tamamen sil". Web adresi (formdaki "hesap silme URL'si"): https://latif07.github.io/siyer-yolum/hesap-sil.html . Hesap ortak olduğu için Kur'an Yolum verileri de silinir; sınıf hocası önce sınıfını Kur'an Yolum'da siler; Kur'an Yolum'un mağaza kaydında da aynı adres kullanılabilir.
 2. **Âyet sesi izni.** `docs/izin-talebi-everyayah.md`. Cevap gelmezse ses mağaza sürümünden çıkarılır.
 3. **Hoca kontrolü.** `docs/hocaya-sorular.md`.
 4. **İletişim e-postası.** Google mağaza sayfasında bir e-posta ister ve bunu herkese gösterir. Kişisel adresin yerine bu iş için ayrı bir adres açman iyi olur.
@@ -35,7 +33,7 @@ Koda, gizlilik sayfasına ve 0.4.0 APK'sına bakılarak yazıldı (23 Aralık 20
 |---|---|
 | Kullanıcı verisi toplanıyor mu? | Evet, yalnız giriş yapılırsa |
 | Aktarımda şifreleniyor mu? | Evet (HTTPS) |
-| Kullanıcı silinmesini isteyebilir mi? | Siyer Yolum verisi için evet; hesap için 1. madde çözülünce evet |
+| Kullanıcı silinmesini isteyebilir mi? | Evet: yalnız Siyer Yolum verisi ya da hesabın tamamı |
 | Veri satılıyor / paylaşılıyor mu? | Hayır. Firebase (Google) hizmet sağlayıcıdır. |
 
 | Veri türü | Toplanır | Zorunlu mu? | Amaç |

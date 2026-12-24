@@ -8,10 +8,11 @@ Kur'an Yolum mantığında, Peygamberimizin hayatını (çocukluktan vefata, son
 Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fotoğrafları; insan figürü ve Peygamberimizi gösteren görsel yok; Siyer Atlası görselleri yalnız yazılı izinle.
 
 ## 02 · Son durum
-- **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Artifact önizleme https://claude.ai/artifact/GNZJ4FvR5zT4YhTzfB42gs (eski, güncel değil) · Repo https://github.com/Latif07/siyer-yolum
+- **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Repo https://github.com/Latif07/siyer-yolum
 - **Sürüm 0.4.0:** 55 ders, 9 bölüm sınavı; her derste âyet kartı (32 derste) ve "Bugün bize ne diyor?" kutusu; tekrar kutusu (1-3-7-21 gün); nazik geri bildirim; çocuk modunda hüzünlü derslerde uyarı kapısı (17 ders) ve günde 3 dersten sonra mola; seri bir dinlenme gününü tolere eder; Kaynaklar bölümü + tahmini/kesin tarih etiketi.
 - **Hesap girişi:** Kur'an Yolum ile aynı Firebase projesi (`tecvid-ogren`). İlerleme `users/{uid}/profiller/siyer-yolum` belgesine yazılır; girişte yerel+bulut birleştirilir. Site adresi Firebase’de yetkili, giriş sunucusu yanıt veriyor, `profiller` kuralı tecvid-ogren/firestore.rules’ta var; **gerçek hesapla denenmedi**. Sahte bulutla iki cihaz testi: `npm run test:esitleme`. APK’da Google düğmesi gizli (Firebase’de Android uygulaması kayıtlı değil).
 - **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 308 ekran, 55/55 ders, 0 hata. Ayrıca `tools/test/esitleme.js`, `tools/test/cevrimdisi.js`; üçü de Pages yayınından önce çalışır.
+- **Tüm testler + satır kapsaması:** `cd tests && npm ci && npm test` (yukarıdaki üç betik + `tests/*.test.mjs`, sahte Firebase SDK; %90 altında başarısız; CI `.github/workflows/test.yml`). `tools/test/hesap-sil.js` (emülatör) buna dahil değil.
 - APK yalnız commit mesajında `[apk]` varsa derlenir (0.2.0 commit'inde vardı).
 
 ## 03 · İlgili dosyalar
@@ -56,6 +57,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 16. 22 Aralık: Ben ekranındaki giriş kartının başlığı sadeleşti (yalnız «Hesabını bağla»; iki sütuna bölünme ve cümle tekrarı giderildi).
 17. Yeni tasarım (23 Aralık): ana ve ilk ekranda manzara çizimi (canlı resmi yok); ders ekranı kartlara bölündü (kart sayacı + üst çubukta ilerleme). İçerik metni değişmedi (55 ders × TR/EN × iki mod karşılaştırıldı).
 18. «Gece yolculuğu» tasarımı (`claude/yeni-tasarim` dalı): ana ekranda gökyüzünden kuma geçiş, sıradaki 2 ders + dönem sınavı; yeni varsayılan renk «Gece ve kum», eski zümrüt ayrı seçenek (`yesil`).
+19. 23 Aralık: hesabı tamamen silme (**yayınlanmadı**). `Bulut.hesapSil` (bulut.js), `EKRAN.hesapSil`, `www/hesap-sil.html`; Kur'an Yolum verileri de silinir (orada yeni veri türü eklenirse burayı da güncelle). Sınıf hocası silemez: önce sınıfını Kur'an Yolum'da siler (öğrenci verisi korunur). Yarım silme `siyer-yolum.v1.silme` ile hatırlanır, eşitleme durur. Test: `tools/test/hesap-sil.js`, yerel Firebase emülatörü + Kur'an Yolum'un `firestore.rules` dosyası (firebase-tools@14, Java 21). Google ile onay penceresi ve gerçek sunucu denenmedi.
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
