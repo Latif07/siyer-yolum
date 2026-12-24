@@ -485,6 +485,13 @@
     const s = $('.dugum.sirada'); if (s && !EKRAN.yol._kaydirildi) { EKRAN.yol._kaydirildi = 1; setTimeout(() => s.scrollIntoView({ block: 'center' }), 0); }
   };
 
+  // Siyer TV bağlantıları: yalnız yetişkin modunda (çocuk profili hep çocuk modundadır; ebeveyn kapısı açılsa da gösterilmez).
+  // Yalnız bağlantı: dokunmadan YouTube'dan hiçbir şey yüklenmez.
+  function siyerTv(id) {
+    const L = !cocuk() && typeof SIYER_TV !== 'undefined' && SIYER_TV[id]; if (!L) return '';
+    return `<section class="kart siyer-tv">${L.map(([v, b]) => `<a class="video" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${IKON.video}<span>${T('Siyer TV’den izle', 'Watch on Siyer TV')}<small lang="tr">${esc(b)}</small></span></a>`).join('')}<p class="soluk kucukyazi">${T('YouTube’da açılır. Video, Siyer Vakfı’nın içeriğidir.', 'Opens YouTube. The video is Siyer Foundation content (in Turkish).')}</p></section>`;
+  }
+
   EKRAN.ders = function (id) {
     const e = ders(id); if (!e) return geri();
     const { d, x } = e, v = x[S.mod] || x.buyuk, dt = (typeof DET !== 'undefined' && DET[id]) || {}, sn = sonraki(id);
@@ -502,7 +509,7 @@
       <span class="chip">${esc(TRK(x.yil))}${tarih}</span><button class="fav" id="fav" aria-pressed="${S.favori[id] ? 'true' : 'false'}" aria-label="${T('Kaydet', 'Save')}">${S.favori[id] ? '★' : '☆'} <span>${T(S.favori[id] ? 'Kaydedildi' : 'Kaydet', S.favori[id] ? 'Saved' : 'Save')}</span></button><h2 class="ders-baslik">${esc(x.baslik)}</h2>${bolumSatiri(x)}${cocuk() ? '' : `<nav class="ickin" aria-label="${T('Bu derste', 'In this lesson')}"><button data-git-s="s-olay">${T('Olaylar', 'Events')}</button>${typeof AYET !== 'undefined' && AYET[id] ? `<button data-git-s="s-ayet">${T('Âyet', 'Verse')}</button>` : ''}<button data-git-s="s-bilgi">${T('Daha fazla bilgi', 'More info')}</button><button data-git-s="soru">${T('Sınav', 'Quiz')}</button></nav>`}
       <div class="ozet story-card">${esc(v.ozet)}</div>${'speechSynthesis' in window ? `<button class="btn ikincil dar" id="dinle" aria-pressed="false">🔊 <span>${T('Dinle', 'Listen')}</span></button>` : ''}${cizim(id)}${medya(id)}
       <div class="zaman" id="s-olay">${v.olaylar.map((o, i) => `<div class="olay story-card">${cardMark(i + 1, v.olaylar.length)}<b>${o.e ? `<span aria-hidden="true">${o.e}</span>` : ''}${esc(o.b)}</b>${esc(o.m)}${o.k ? `<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(o.k)}</div>` : ''}</div>`).join('')}</div>
-      ${ayetKarti(id)}${dusun(id)}
+      ${ayetKarti(id)}${dusun(id)}${siyerTv(id)}
       ${cocuk() && !DET_ACIK[id] ? `<button class="bolum" id="buyukoku"><span class="ikon">${ik('kitap')}</span><span class="bad">${T('Büyüklerle oku 🔒', 'Read with a grown-up 🔒')}<small class="soluk" style="display:block;font-weight:400">${T('Ayrıntılı yetişkin anlatımı ve kaynak bağlantıları', 'Detailed adult account and source links')}</small></span></button>` : `<details class="detay deck" id="s-bilgi" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T(cocuk() ? 'Daha çok öğren' : 'Daha fazla bilgi', cocuk() ? 'Learn more' : 'More information')}</summary>
         ${(dt.metin || []).map((m, i) => `<p class="page-card story-card">${cardMark(i + 1, dt.metin.length)}${esc(m)}</p>`).join('') || '<p class="soluk">' + T('Bu ders için ayrıntılı anlatım daha sonra eklenecek.', 'A detailed account for this lesson will be added later.') + '</p>'}
         ${(dt.sv || []).length ? `<p class="baslik" style="margin:16px 0 8px">${T('Siyer Vakfı dersleri', 'Siyer Foundation lectures (in Turkish)')}</p>${dt.sv.map(v => `<div class="kaynak-kart"><b>${esc(v.baslik)}</b><small>${esc(v.kisi)}</small><div class="kaynak-btn">${v.video ? `<a class="video" href="${esc(v.video)}" target="_blank" rel="noopener">${ik('video')} ${T('Videoyu izle', 'Watch the video')}</a>` : ''}<a class="lnk" href="${esc(v.sayfa)}" target="_blank" rel="noopener">${T('Ders sayfası', 'Lecture page')}</a>${v.pdf ? `<a class="lnk" href="${esc(v.pdf)}" target="_blank" rel="noopener">${T('Ders notu (PDF)', 'Lecture notes (PDF)')}</a>` : ''}</div></div>`).join('')}` : ''}

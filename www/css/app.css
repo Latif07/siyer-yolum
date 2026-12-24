@@ -94,6 +94,10 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 24px; }
 .detay p { margin: 10px 0; }
 .video { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0; padding: 12px; border-radius: 12px; background: var(--ana); color: var(--on-ana) !important; text-decoration: none; font-weight: 600; }
 .detay a { color: var(--ana); }
+.siyer-tv .video { justify-content: flex-start; margin: 0 0 8px; }
+.siyer-tv .video .ik { flex: none; }
+.siyer-tv small { display: block; font-weight: 400; font-size: .85rem; line-height: 1.35; }
+.siyer-tv p { margin: 0; }
 
 .harita { margin: 14px 0; } .harita svg { display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--cizgi); }
 .harita figcaption, .hcap { font-size: .75rem; color: var(--soluk); margin-top: 4px; }

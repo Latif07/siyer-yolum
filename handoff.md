@@ -58,6 +58,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 17. Yeni tasarım (23 Aralık): ana ve ilk ekranda manzara çizimi (canlı resmi yok); ders ekranı kartlara bölündü (kart sayacı + üst çubukta ilerleme). İçerik metni değişmedi (55 ders × TR/EN × iki mod karşılaştırıldı).
 18. «Gece yolculuğu» tasarımı (`claude/yeni-tasarim` dalı): ana ekranda gökyüzünden kuma geçiş, sıradaki 2 ders + dönem sınavı; yeni varsayılan renk «Gece ve kum», eski zümrüt ayrı seçenek (`yesil`).
 19. 23 Aralık: hesabı tamamen silme (**yayınlanmadı**). `Bulut.hesapSil` (bulut.js), `EKRAN.hesapSil`, `www/hesap-sil.html`; Kur'an Yolum verileri de silinir (orada yeni veri türü eklenirse burayı da güncelle). Sınıf hocası silemez: önce sınıfını Kur'an Yolum'da siler (öğrenci verisi korunur). Yarım silme `siyer-yolum.v1.silme` ile hatırlanır, eşitleme durur. Test: `tools/test/hesap-sil.js`, yerel Firebase emülatörü + Kur'an Yolum'un `firestore.rules` dosyası (firebase-tools@14, Java 21). Google ile onay penceresi ve gerçek sunucu denenmedi.
+20. 24 Aralık: yetişkin derslerine «Siyer TV’den izle» bağlantıları (`siyer-tv.js`, 42 ders; yayında). Çocuk modunda ve çocuk profilinde hiç görünmez (test: `tests/siyertv.test.mjs`). Eşleştirme yalnız video başlığına göre; videolar izlenmedi.
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
