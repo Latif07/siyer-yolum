@@ -18,6 +18,7 @@ Peygamberimizin hayatını ve dört halife dönemini adım adım anlatan Capacit
 - `www/js/app.js`: ekran tablosu (`EKRAN`), ekran yığını (`git/geri/sekme`), alt sekme çubuğu. `www/js/data.js`: içerik. `www/js/surum.js`: sürüm ve yenilikler.
 - Dil: `www/js/content-en.js` İngilizce içerik (aynı sıra ve yapı); arayüz metinleri `T(tr, en)` ile. Yeni ders eklenince ikisine de ekle.
 - Kitap sırası: dersler «Siyer-i Nebî» (Habib Yazıcı) içindekiler sırasını izler (`BOLUMLER`, `BOLUM_NO` data-ek.js). Ek dersler `www/js/data-ek.js` (TR) ve `www/js/content-en-2.js` (EN). Kitaptan yalnız bölüm/konu sırası alınır; metin DİA kaynaklıdır, kendi cümlelerimizle.
+- Olayın hikâyesi: `www/js/kissa.js` (`KISSA[id]`, TR+EN+kaynak); kısa metnin altında, çocuk modunda da kilitsiz. Kısa kalan dersi burada, kaynağı okuyup sayfasını yazarak genişlet.
 - Yeni ders: TR, EN, âyet, çizim (`cizim-cocuk.js` `YENI`), `DUSUN`, `KISI`/`KRONO` bağlantısı; örnek `www/js/data-ek3.js`. Çocuk profilleri yalnız telefonda durur, hesaba eşitlenmez.
 - Renk temaları: `S.renk`, paletler app.css sonunda `[data-renk]`; yeni renk: CSS paleti + `.nokta`, `AYAR.renk`, `renkSecimi()` adı ve smoke.js listesi (karşıtlık orada denetlenir).
 - Çizimler: `www/js/cizim.js` (kendi SVG illüstrasyonlarımız; insan figürü yok, Peygamberimiz ve sahâbîler çizilmez). Yeni çizim: `CIZIM[dersId]` ekle, render edip gözle kontrol et.

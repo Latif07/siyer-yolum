@@ -43,6 +43,12 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
     const zler = await sayfa.evaluate(() => SINAVLAR.map(z => z.id));
     for (const z of zler) await dene('sinav', [z]);
   }
+  // Olayın hikâyesi: iki dil ve iki modda, kilitsiz ve kaynaklı görünür
+  hatalar.push(...await sayfa.evaluate(() => { const h = [];
+    for (const dil of ['tr', 'en']) for (const mod of ['buyuk', 'cocuk']) { SY.S.mod = mod; SY.dilAyarla(dil);
+      for (const [id, k] of Object.entries(KISSA)) { SY.sekme('ana'); SY.git('ders', id); const g = document.querySelector('#birlikte'); if (g) g.click(); const e = document.querySelector('#s-kissa');
+        if (!e || e.querySelectorAll('p').length !== k.tr.length || k.tr.length !== k.en.length || !e.querySelector('.kaynak')) h.push(`hikâye eksik: ${id} ${dil} ${mod}`); } }
+    return h; }));
   await sayfa.evaluate(() => window.SY.dilAyarla('tr'));
   // Ders zinciri: İleri ile (soru çözmeden) son derse kadar; sonra bir derste soruları çöz
   await sayfa.evaluate(() => { window.SY.S.mod = 'buyuk'; window.SY.S.biten = {}; window.SY.sekme('yol'); });

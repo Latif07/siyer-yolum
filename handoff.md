@@ -54,6 +54,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 15. 23 Aralık: mağaza hazırlığı. `docs/magaza/` (metin TR/EN, 7'şer görsel, `form-cevaplari.md`), `tools/magaza-gorsel.js`, `docs/izin-talebi-everyayah.md` (kullanıcı gönderecek). 
 16. 23 Aralık: hesabı tamamen silme (**yayınlanmadı**). `Bulut.hesapSil` (bulut.js), `EKRAN.hesapSil`, `www/hesap-sil.html`; Kur'an Yolum verileri ve sınıfları da silinir (kapsam oradaki `hesapSil` ile aynı kalmalı: orada yeni veri türü eklenirse burayı da güncelle). Test: `tools/test/hesap-sil.js`, yerel Firebase emülatörü + Kur'an Yolum'un `firestore.rules` dosyası (firebase-tools@14, Java 21). Google ile onay penceresi ve gerçek sunucu denenmedi.
+17. 24 Aralık: kısa geçilen 17 derse "olayın hikâyesi" eklendi (**yayınlanmadı**): `www/js/kissa.js`, iki dil, iki mod. Kaynak İbn Hişâm (1955 Kahire baskısının OpenITI metni, sayfa numaralı); Hz. Hasan dersi Siyer Vakfı yazılarından. Sırada: aynı bölüm Medine ve dört halife derslerine (çocuk metinleri orada da 20–48 kelime); isra ve amine.
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
