@@ -353,3 +353,27 @@ test('phone back button walks back and leaves only from home', async () => {
   await page.click('[data-geri]');
   assert.equal(await stack(page), 'yol');
 });
+
+test('a long lesson keeps quiz and next in reach without hiding the last lines', async () => {
+  const page = await visit({ state: {} });
+  await go(page, 'ders', 'hicret');
+  const bar = page.locator('.lesson-actions');
+  assert.ok(await bar.isVisible());
+  for (const button of await bar.locator('button').all()) {
+    const box = await button.boundingBox();
+    assert.ok(box.height >= 44 && box.width >= 44);
+  }
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await bar.waitFor({ state: 'hidden' }); // the page's own buttons are on screen now
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#bar-next'); // read too fast: the question is brought into view
+  await page.waitForSelector('#okudum', { state: 'visible' });
+  await bar.waitFor({ state: 'hidden' });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#bar-next'); // asking again only scrolls back to it
+  assert.equal(await page.locator('#okudun').count(), 1);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#bar-quiz');
+  assert.equal(await stack(page), 'ders>soru');
+  assert.equal(await page.locator('.lesson-actions').count(), 0);
+});

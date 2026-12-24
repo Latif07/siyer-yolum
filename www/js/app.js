@@ -152,7 +152,14 @@
   // Lesson cards: small counter on each card and a progress bar in the header (UI only, marked data-chrome)
   const cardMark = (n, total) => `<span class="card-mark" data-chrome aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 4h12v12H4zM10 1.5 18.5 10 10 18.5 1.5 10z" fill="currentColor"/></svg>${n} / ${total}</span>`;
   const readingBar = () => `<div class="reading" data-chrome role="progressbar" aria-label="${T('Ders ilerlemesi', 'Lesson progress')}" aria-valuemin="0"><span class="track"><i></i></span><b></b></div>`;
+  // Long lessons: quiz and next stay one tap away; the bar steps aside while the page's own buttons are on screen
+  const actionBar = sn => `<nav class="lesson-actions" data-chrome aria-label="${T('Ders kısayolları', 'Lesson shortcuts')}"><button class="btn ikincil" id="bar-quiz">${T('Sınav', 'Quiz')}</button><button class="btn" id="bar-next">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button></nav>`;
+  function updateActionBar() {
+    const bar = app.querySelector('.lesson-actions'); if (!bar) return;
+    bar.hidden = [...app.querySelectorAll('#ileri, #okudun, #soru')].some(el => { const r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+  }
   function updateReadingBar() {
+    updateActionBar();
     const bar = app.querySelector('.reading'); if (!bar) return;
     // cards inside a closed <details> have no layout box and are not counted
     const cards = [...app.querySelectorAll('.story-card')].filter(c => c.getClientRects().length);
@@ -504,7 +511,7 @@
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
       ${cocuk() && SIRALI.includes(id) ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
       ${cocuk() && CIZIM_C[id] ? `<button class="btn ikincil" id="boya">🖍️ ${T('Resmi boya', 'Colour the picture')}</button>` : ''}
-      <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${!cocuk() && !yerliMi() ? `<button class="btn ikincil" id="yazdir">${T('Yazdır: özet ve soru kâğıdı', 'Print: summary and quiz sheet')}</button>` : ''}${kaynaklar(id)}</main>`;
+      <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${!cocuk() && !yerliMi() ? `<button class="btn ikincil" id="yazdir">${T('Yazdır: özet ve soru kâğıdı', 'Print: summary and quiz sheet')}</button>` : ''}${kaynaklar(id)}</main>${actionBar(sn)}`;
     // İleri: soruları beklemeden bir sonraki derse geçer; sorular isteğe bağlı.
     // Ders birkaç saniyede geçildiyse okunmuş sayılmaz, önce sorulur.
     if (OKUMA_BAS.id !== id) OKUMA_BAS = { id, t: Date.now() };
@@ -514,6 +521,11 @@
       const k = document.createElement('section'); k.className = 'kart nazik'; k.id = 'okudun'; k.setAttribute('role', 'group'); k.setAttribute('aria-label', T('Bu dersi okudun mu?', 'Did you read this lesson?'));
       k.innerHTML = `<h2>${T('Bu dersi okudun mu?', 'Did you read this lesson?')}</h2><button class="btn" id="okudum">${T('Evet, okudum', 'Yes, I read it')}</button><button class="btn ikincil" id="okumadim">${T('Hayır, sonra okurum', 'No, I’ll read it later')}</button>`;
       $('#ileri').replaceWith(k); $('#okudum').onclick = () => gec(true); $('#okumadim').onclick = () => gec(false); $('#okudum').focus();
+    };
+    $('#bar-quiz').onclick = () => $('#soru').click();
+    $('#bar-next').onclick = () => {
+      const own = $('#ileri'); if (own) own.click();
+      const ask = $('#okudun'); if (ask) ask.scrollIntoView({ block: 'center' });
     };
     okumaIzle(id);
     const info = $('#s-bilgi'); if (info) info.addEventListener('toggle', updateReadingBar);
