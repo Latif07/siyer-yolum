@@ -3,3 +3,5 @@ proje/
 android/
 *.apk
 www/img/atlas/
+tests/node_modules/
+tests/coverage/
