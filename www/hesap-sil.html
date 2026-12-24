@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hesap silme · Siyer Yolum</title>
+  <style>:root{color-scheme:light dark;--k:#b3261e}@media(prefers-color-scheme:dark){:root{--k:#ff8a80}}body{font:1rem/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:16px}h1{font-size:1.5rem;line-height:1.3}form,.kutu{border:1px solid #8886;border-radius:14px;padding:16px;margin:16px 0}label{display:block;margin:8px 0}input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #888;border-radius:10px}input[type=checkbox]{width:22px;height:22px;flex:none}.on{display:flex;gap:10px;align-items:center;min-height:48px}button{font:inherit;font-weight:600;min-height:48px;width:100%;margin-top:10px;border-radius:99px;border:2px solid #0f5a47;background:#0f5a47;color:#fff;cursor:pointer}button.i{background:none;color:inherit;border-color:#888}button.s{background:#b3261e;border-color:#b3261e}button:disabled{opacity:.5;cursor:default}.h{color:var(--k)}.dil{width:auto;padding:0 18px;float:right;margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<button class="i dil" id="dil" type="button"></button>
+<div id="s"><noscript>Hesap silmek için JavaScript gerekir. · Account deletion needs JavaScript.</noscript></div>
+<script>
+(function () {
+  var ist = new URLSearchParams(location.search).get('dil'); if (!ist) try { ist = JSON.parse(localStorage.getItem('siyer-yolum.v1') || '{}').dil; } catch (e) { }
+  window.DIL = ist === 'en' || ist === 'tr' ? ist : /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
+})();
+</script>
+<script type="module">
+// Hesabı webden silme (Google Play şartı). Uygulamadaki eşi: app.js EKRAN.hesapSil; silme işi bulut.js'dedir
+const EN = window.DIL === 'en', T = (a, b) => EN ? b : a, $ = q => document.querySelector(q), s = $('#s');
+const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.documentElement.lang = window.DIL; document.title = T('Hesap silme · Siyer Yolum', 'Account deletion · Seerah Path');
+$('#dil').textContent = T('English', 'Türkçe'); $('#dil').onclick = () => { location.search = '?dil=' + T('en', 'tr'); };
+s.innerHTML = `<h1>${T('Siyer Yolum: hesabını sil', 'Seerah Path (Siyer Yolum): delete your account')}</h1>
+<p><b>${T('Bu hesap Siyer Yolum ve Kur’an Yolum’da ortaktır. Silersen iki uygulamanın hesaptaki verileri de kalıcı olarak silinir ve geri getirilemez.', 'This account is shared by Seerah Path and Kur’an Yolum. If you delete it, the account data of both apps is deleted for good and cannot be restored.')}</b></p>
+<h2>${T('Ne silinir?', 'What is deleted?')}</h2><ul><li>${T('E-posta adresin ve giriş bilgilerin', 'Your email address and sign-in details')}</li><li>${T('Siyer Yolum: ilerleme, sınavlar, kaydedilen dersler, ayarlar', 'Seerah Path: progress, quizzes, saved lessons, settings')}</li><li>${T('Kur’an Yolum: bütün profillerin ilerlemesi ve notları, sınıf kayıtların ve gönderdiğin ses kayıtları', 'Kur’an Yolum: progress and notes of all profiles, your class entries and the recordings you sent')}</li></ul>
+<p>${T('Silme hemen yapılır. Telefonlarda kayıtlı ilerleme silinmez; onu uygulamadan veya uygulamayı kaldırarak silebilirsin.', 'Deletion happens right away. Progress stored on phones is not deleted; remove it in the app or by uninstalling the app.')}</p>
+<p>${T('Yalnız Siyer Yolum verisini silmek istersen hesabı silme; uygulamada “Ben” ekranındaki “Hesabımdaki Siyer Yolum verilerini sil” düğmesini kullan.', 'To delete only your Seerah Path data, do not delete the account; use “Delete my Seerah Path data from my account” on the “Me” screen of the app.')}</p>
+<p>${T('Sınıf hocasıysan: öğrencilerinin verisi korunsun diye önce <a href="https://latif07.github.io/tecvid-ogren/">Kur’an Yolum</a>’da sınıfını sil; sınıfın dururken hesap silinmez.', 'If you teach a class: to protect your students’ data, first delete the class in <a href="https://latif07.github.io/tecvid-ogren/">Kur’an Yolum</a>; the account cannot be deleted while you still teach it.')}</p>
+<div id="f"><p>${T('Yükleniyor…', 'Loading…')}</p></div>
+<p><small><a href="gizlilik.html">${T('Gizlilik', 'Privacy')}</a> · <a href="./">Siyer Yolum</a></small></p>`;
+const f = $('#f'), yaz = m => { const e = $('#hata'); if (e) e.textContent = m; };
+const SIL_K = 'siyer-yolum.v1.silme'; // uygulamayla aynı iz: yarım silmede eşitleme durur
+let sifre = '', mesgul = false, bitti = false, yarimdi = false;
+await import('./js/bulut.js').catch(() => { f.innerHTML = `<p class="h" role="alert">${T('Açılamadı. İnternet bağlantını kontrol edip sayfayı yenile.', 'Could not load. Check your connection and reload the page.')}</p>`; });
+const B = window.Bulut;
+function giris() {
+  f.innerHTML = `<form id="g"><h2>${T('1. Giriş yap', '1. Sign in')}</h2><label>${T('E-posta', 'Email')}<input id="e" type="email" autocomplete="email" required></label><label>${T('Şifre', 'Password')}<input id="p" type="password" autocomplete="current-password" required></label><p id="hata" class="h" role="alert"></p><button>${T('Giriş yap', 'Sign in')}</button><button type="button" class="i" id="goo">${T('Google ile devam et', 'Continue with Google')}</button><button type="button" class="i" id="un">${T('Şifremi unuttum', 'Forgot password')}</button></form>`;
+  $('#g').onsubmit = async ev => { ev.preventDefault(); yaz(''); sifre = $('#p').value; try { await B.giris($('#e').value, sifre); } catch (x) { sifre = ''; yaz(x.message); } };
+  $('#goo').onclick = async () => { yaz(''); try { await B.googleIle(); } catch (x) { yaz(x.message); } };
+  $('#un').onclick = async () => { if (!$('#e').value) return yaz(T('Önce e-posta adresini yaz.', 'Enter your email first.')); try { await B.sifreSifirla($('#e').value); yaz(T('Şifre sıfırlama e-postası gönderildi.', 'Password reset email sent.')); } catch (x) { yaz(x.message); } };
+}
+function onay(u) {
+  const sor = B.hesapTuru() === 'sifre' && !sifre;
+  f.innerHTML = `<form id="g"><h2>${T('2. Onayla', '2. Confirm')}</h2><p>${T('Hesap', 'Account')}: <b>${esc(u.email || '')}</b></p><p id="sinif" hidden></p>${sor ? `<label>${T('Onay için şifreni yaz', 'Enter your password to confirm')}<input id="p" type="password" autocomplete="current-password" required></label>` : B.hesapTuru() === 'sifre' ? '' : `<p>${T('Onay için Google hesabını bir kez daha seçmen istenecek.', 'You will be asked to choose your Google account once more to confirm.')}</p>`}<label class="on"><input type="checkbox" id="ok"> <span>${T('İki uygulamadaki verilerimin de silineceğini anladım', 'I understand that my data in both apps will be deleted')}</span></label><p id="hata" class="h" role="alert"></p><button class="s" id="sil" disabled>${T('Hesabımı kalıcı olarak sil', 'Delete my account for good')}</button><button type="button" class="i" id="vaz">${T('Vazgeç ve çıkış yap', 'Cancel and sign out')}</button></form>`;
+  let bilindi = false; const ok = $('#ok'), sil = $('#sil');
+  const bak = () => B.siniflarim().then(l => { if (!ok.isConnected) return; bilindi = !l.length; yaz(''); sil.disabled = !(ok.checked && bilindi); $('#sinif').hidden = !l.length; $('#sinif').innerHTML = l.length ? `<b class="h">${T('Hocası olduğun sınıf var: ', 'You still teach: ')}${esc(l.join(', '))}. ${T('Önce Kur’an Yolum’da sınıfını sil.', 'Delete the class in Kur’an Yolum first.')}</b>` : ''; }, e => yaz(e.message + ' ' + T('Tekrar denemek için kutuyu işaretle.', 'Tick the box to try again.')));
+  ok.onchange = () => { sil.disabled = !(ok.checked && bilindi); if (ok.checked && !bilindi) bak(); }; bak();
+  $('#vaz').onclick = () => { sifre = ''; B.cikis(); };
+  $('#g').onsubmit = async ev => {
+    ev.preventDefault(); if (mesgul || sil.disabled) return; const p = sor ? $('#p').value : sifre;
+    mesgul = true; const onceYarim = localStorage.getItem(SIL_K) === u.uid; f.querySelectorAll('button,input').forEach(x => { x.disabled = true; }); sil.textContent = T('Siliniyor… Sayfayı kapatma', 'Deleting… Do not close this page'); yaz('');
+    try { await B.hesapDogrula(p); localStorage.setItem(SIL_K, u.uid); await B.hesapSil(p); bitti = true; }
+    catch (x) {
+      mesgul = false; yarimdi = yarimdi || onceYarim || x.yarim; if (!yarimdi) localStorage.removeItem(SIL_K); f.querySelectorAll('button,input').forEach(y => { y.disabled = false; }); sil.textContent = T('Hesabımı kalıcı olarak sil', 'Delete my account for good');
+      return yaz(x.message + ' ' + (yarimdi ? T('Verilerinin bir kısmı silinmiş olabilir ama hesabın duruyor. Bitirmek için tekrar dene.', 'Some of your data may be gone but your account is still there. Try again to finish.') : T('Hesabın silinmedi; tekrar deneyebilirsin.', 'Your account was not deleted; you can try again.')));
+    }
+    try { localStorage.setItem('siyer-yolum.v1.bulut', '0'); localStorage.removeItem(SIL_K); } catch (e) { }
+    f.innerHTML = `<div class="kutu" role="status"><h2>${T('Hesabın silindi', 'Your account was deleted')}</h2><p>${T('Hesabın ve iki uygulamanın hesaptaki verileri silindi.', 'Your account and the account data of both apps were deleted.')}</p></div>`;
+  };
+}
+if (B) B.dinle(u => { if (mesgul || bitti) return; u ? onay(u) : giris(); });
+</script>
+</body>
+</html>

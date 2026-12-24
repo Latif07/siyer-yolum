@@ -58,6 +58,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 24px; }
 .btn.acik { background: #fff; color: var(--ana); }
 .btn.dar { width: auto; }
 .btn + .btn { margin-top: 10px; }
+#hs-sil:disabled { opacity: .45; }
 .chip { display: inline-block; background: color-mix(in srgb, var(--renk, var(--ana)) 72%, #000); color: #fff; border-radius: 99px; padding: 3px 12px; font-size: .85rem; font-weight: 600; }
 
 .bolumler { display: grid; gap: 8px; }
