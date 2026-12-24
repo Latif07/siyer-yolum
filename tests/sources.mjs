@@ -1,5 +1,5 @@
 // The app's own code that is measured. Lesson content (data*.js, content-en*.js, detay-ek.js, ayet.js,
-// kisi.js, sozluk.js, surum.js) is data; js/firebase/ is Google's SDK. Inline scripts of the pages count too.
+// kisi.js, sozluk.js, surum.js, siyer-tv.js) is data; js/firebase/ is Google's SDK. Inline scripts of the pages count too.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createInstrumenter } from 'istanbul-lib-instrument';
