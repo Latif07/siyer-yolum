@@ -62,6 +62,11 @@ async function sorguSil(kaynak, adim = 10) { // ses kayıtları büyük olabilir
     await sureli(Promise.all(l.map(d => deleteDoc(d.ref))));
   }
 }
+// true: hesap artık yok; false: duruyor; null: öğrenilemedi (ağ)
+async function silinmisMi(u) {
+  try { await sureli(reload(u)); return false; }
+  catch (e) { return /auth\/(user-not-found|user-token-expired)/.test(e && e.code) ? true : null; } // silinen hesapta SDK çoğunlukla token-expired verir
+}
 const siniflar = () => sureli(getDocsFromServer(query(collection(db, 'classes'), where('hocaUid', '==', kullanici.uid)))).then(q => q.docs);
 Object.assign(window.Bulut, {
   hesapTuru: () => kullanici && kullanici.providerData.some(p => p.providerId === 'password') ? 'sifre' : 'google',
@@ -73,19 +78,35 @@ Object.assign(window.Bulut, {
   },
   async siniflarim() { try { return (await siniflar()).map(d => d.data().ad || d.id); } catch (e) { throw agHata(e); } },
   // Silmeden önce kullanıcı kendini yeniden doğrular (Google penceresi yalnız dokunuştan hemen sonra açılabilir)
-  async hesapDogrula(sifre) {
+  async hesapDogrula(sifre, oncekiDeneme) {
+    const u = kullanici;
     try {
       if (this.hesapTuru() === 'sifre') await reauthenticateWithCredential(kullanici, EmailAuthProvider.credential(kullanici.email, sifre));
       else await reauthenticateWithPopup(kullanici, new GoogleAuthProvider(), browserPopupRedirectResolver);
-    } catch (e) { throw /invalid-credential|wrong-password/.test(e && e.code) ? new Error(yazi('Şifre hatalı.', 'Wrong password.')) : hata(e); }
+    } catch (e) {
+      // Yalnız yarım kalmış bir denemeden sonra: yoksa şifresi başka yerde değişen hesap “silinmiş” sanılır
+      if (oncekiDeneme && await silinmisMi(u)) { await signOut(auth); return 'silinmis'; }
+      throw /invalid-credential|wrong-password/.test(e && e.code) ? new Error(yazi('Şifre hatalı.', 'Wrong password.')) : hata(e);
+    }
   },
-  // Önce hesapDogrula çağrılmalı. Hatada .yarim = true ise verilerin bir kısmı silinmiştir
-  async hesapSil(sifre) {
+  // Önce hesapDogrula çağrılmalı. Hatada .yarim: verilerin bir kısmı silinmiş; .belirsiz: hesap silinmiş olabilir;
+  // .okunamadi: bazı kayıtlar okunamadı, hiçbir şey silinmedi (eksikTamam ile yine de silinir)
+  async hesapSil(sifre, eksikTamam) {
     const u = kullanici, kok = doc(db, 'users', u.uid), prof = collection(db, 'users', u.uid, 'profiller'); let yarim = false;
     try {
       const kayit = [await sureli(getDocFromServer(kok)), ...(await sureli(getDocsFromServer(prof))).docs], kod = new Set();
-      kayit.forEach(d => { try { const v = JSON.parse((d.data() || {}).veri || 'null') || {}; (v.joinedCodes || []).forEach(k => kod.add(k)); (v.siniflar || (v.sinif ? [v.sinif] : [])).forEach(c => c && c.kod && kod.add(c.kod)); } catch (e) { /* okunamayan kayıtta sınıf aranmaz */ } });
+      let okunamadi = false;
+      const topla = ham => {
+        try {
+          const v = JSON.parse(ham || 'null') || {};
+          [...(v.joinedCodes || []), ...(v.siniflar || (v.sinif ? [v.sinif] : [])).map(c => c && c.kod)].forEach(k => { if (typeof k === 'string' && k && !k.includes('/')) kod.add(k); });
+        } catch (e) { console.warn('class codes unreadable', e); okunamadi = true; }
+      };
+      kayit.forEach(d => { if (d.id !== 'siyer-yolum') topla((d.data() || {}).veri); });
+      // Webde Kur'an Yolum aynı adreste: telefondaki profil kayıtlarında buluta gitmemiş sınıf kodu olabilir
+      Object.keys(localStorage).filter(k => /^tecvid-ogren\.v1(\.|$)/.test(k)).forEach(k => topla(localStorage.getItem(k)));
       if ((await siniflar()).length) throw new Error(yazi('Hocası olduğun sınıf var. Önce Kur’an Yolum’da sınıfını sil.', 'You still teach a class. Delete the class in Kur’an Yolum first.'));
+      if (okunamadi && !eksikTamam) throw Object.assign(new Error(yazi('Bazı kayıtların okunamadı; katıldığın bir sınıfta adın ve ses kayıtların kalabilir. Yine de silmek için düğmeye tekrar dokun.', 'Some of your records could not be read; your name and recordings may stay in a class you joined. Tap the button again to delete anyway.')), { okunamadi: true });
       yarim = true;
       for (const k of kod) { // öğrenci olduğu sınıflar: ses kayıtları, sonra sınıf kaydı
         await sorguSil(query(collection(db, 'classes', k, 'dinletme'), where('ogrUid', '==', u.uid)), 1);
@@ -93,12 +114,19 @@ Object.assign(window.Bulut, {
       }
       await sorguSil(prof);
       await sureli(deleteDoc(kok));
-      try { await sureli(deleteUser(u)); }
-      catch (e) { // uzun silmede onayın süresi dolabilir
-        if (!(e && e.code === 'auth/requires-recent-login' && this.hesapTuru() === 'sifre')) throw e;
-        await this.hesapDogrula(sifre); await sureli(deleteUser(u));
+      try {
+        try { await sureli(deleteUser(u)); }
+        catch (e) { // uzun silmede onayın süresi dolabilir
+          if (!(e && e.code === 'auth/requires-recent-login' && this.hesapTuru() === 'sifre')) throw e;
+          await this.hesapDogrula(sifre); await sureli(deleteUser(u));
+        }
+      } catch (e) { // silme gerçekleşip yanıtı kaybolmuş olabilir
+        const gitti = await silinmisMi(u);
+        if (gitti) { await signOut(auth); return; }
+        if (gitti === null) throw Object.assign(new Error(yazi('Bağlantı koptu; hesabın silinmiş olabilir. İnternet gelince tekrar dene.', 'The connection dropped; your account may already be deleted. Try again when you are online.')), { belirsiz: true });
+        throw e;
       }
-    } catch (e) { const x = agHata(e); x.yarim = yarim; throw x; }
+    } catch (e) { const x = agHata(e); x.yarim = yarim; x.okunamadi = e.okunamadi; x.belirsiz = e.belirsiz; if (e.belirsiz || e.okunamadi) x.message = e.message; throw x; }
   }
 });
 window.dispatchEvent(new Event('bulut-hazir'));

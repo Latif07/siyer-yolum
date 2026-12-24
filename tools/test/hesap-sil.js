@@ -84,7 +84,43 @@ async function denetle(ad, k, silindi) {
     await p.click('#sil'); await p.waitForSelector('[role=status]'); await denetle('web', w, true); if (resim) await p.screenshot({ path: resim + '/web3.png', fullPage: true });
     const en = await cihaz(); await en.goto(url + 'hesap-sil.html?dil=en'); await en.waitForSelector('#e'); bekle('İngilizce sayfa', /delete your account/.test(await en.textContent('h1')) && !/[şğıİ]/.test((await en.textContent('#s')).replace(/Kur’an Yolum|Siyer Yolum/g, '')));
   };
-  for (const r of await Promise.allSettled([uygulama(), web()])) if (r.status === 'rejected') hatalar.push(String(r.reason.message).slice(0, 400));
+  // Açık kalan ikinci cihazda değişiklik yapılınca silinen kayıt yeniden oluşmaz
+  const acikCihaz = async () => {
+    const k = await kur('s', baska); await k.kapat(); const p = await cihaz(), p2 = await cihaz(); await gir(p, k.eposta); await gir(p2, k.eposta);
+    await p.click('#hesap-sil'); await p.fill('#hs-sifre', '123456'); await p.check('#hs-onay'); await p.click('#hs-sil'); await p.waitForSelector('#hesap-form'); await denetle('açık cihaz', k, true);
+    await p2.click('[data-y="120"]'); await p2.waitForSelector('#hesap-form'); await p2.waitForTimeout(2500); await denetle('açık cihazda değişiklik', k, true);
+  };
+  // Telefondaki Kur'an Yolum kodları; okunamayan kayıt; silme yanıtının kaybolması
+  const kodlar = async () => {
+    const k = await kur('k', baska); await k.kapat(); const Y = 'kYEREL';
+    await yaz(`classes/${Y}`, { hocaUid: baska, ad: 'x' }); await yaz(`classes/${Y}/ogrenciler/${k.u}`, { ad: 'x' }); await yaz(`classes/${Y}/dinletme/${k.u}9`, { ogrUid: k.u, ses: 'a' });
+    k.silinen.push(`classes/${Y}/ogrenciler/${k.u}`, `classes/${Y}/dinletme/${k.u}9`);
+    const p = await cihaz(); await gir(p, k.eposta);
+    await p.evaluate(y => { localStorage.setItem('tecvid-ogren.v1.p9', JSON.stringify({ joinedCodes: [y] })); localStorage.setItem('tecvid-ogren.v1', '{bozuk'); }, Y);
+    await p.click('#hesap-sil'); await p.fill('#hs-sifre', '123456'); await p.check('#hs-onay'); await p.click('#hs-sil');
+    await p.waitForFunction(() => /okunamadı.*silinmedi/.test(document.querySelector('#hs-hata').textContent)); await denetle('okunamayan kayıt', k, false);
+    await p.route('**/accounts:delete*', async r => { await r.fetch(); await r.abort(); });
+    await p.click('#hs-sil'); await p.waitForSelector('#hesap-form'); await p.waitForTimeout(3000); await denetle('yanıt kayboldu', k, true);
+    bekle('yanıt kayboldu: iz kaldı', await p.evaluate(() => localStorage.getItem('siyer-yolum.v1.silme') === null));
+  };
+  // Yanıt kayboldu ve o anda hesap da sorgulanamadı: "silinmiş olabilir" denir, sonraki deneme bunu anlar
+  const belirsiz = async () => {
+    const k = await kur('b', baska); await k.kapat(); const p = await cihaz(); await gir(p, k.eposta);
+    await p.click('#hesap-sil'); await p.fill('#hs-sifre', '123456'); await p.check('#hs-onay');
+    let kopuk = false;
+    await p.route('**/accounts:delete*', async r => { await r.fetch(); kopuk = true; await r.abort(); }); await p.route('**/accounts:lookup*', r => kopuk ? r.abort() : r.continue());
+    await p.click('#hs-sil'); await p.waitForFunction(() => /silinmiş olabilir/.test(document.querySelector('#hs-hata').textContent)); kopuk = false;
+    await p.click('#hs-sil'); await p.waitForSelector('#hesap-form'); await p.waitForTimeout(1000); await denetle('belirsiz', k, true);
+    bekle('belirsiz: iz kaldı', await p.evaluate(() => localStorage.getItem('siyer-yolum.v1.silme') === null));
+  };
+  // Web: yarım silmeden sonra "Vazgeç ve çıkış yap" izi kaldırır
+  const vazgec = async () => {
+    const k = await kur('v', baska); await k.kapat(); const p = await cihaz(); await p.goto(url + 'hesap-sil.html');
+    await p.evaluate(u => localStorage.setItem('siyer-yolum.v1.silme', u), k.u); await p.fill('#e', k.eposta); await p.fill('#p', '123456'); await p.click('#g button:not([type])');
+    await p.waitForSelector('#ok'); bekle('web: yarım uyarısı yok', /yarım kaldı/.test(await p.textContent('#hata'))); await p.click('#vaz'); await p.waitForSelector('#e');
+    bekle('web: vazgeçince iz kaldı', await p.evaluate(() => localStorage.getItem('siyer-yolum.v1.silme') === null)); await denetle('vazgeç', k, false);
+  };
+  for (const r of await Promise.allSettled([uygulama(), web(), acikCihaz(), kodlar(), vazgec(), belirsiz()])) if (r.status === 'rejected') hatalar.push(String(r.reason.message).slice(0, 400));
   bekle('başkasının hesabı', (await hesaplar()).includes('baska@test.tr'));
   console.log(`hesap silme: ${hatalar.length} hata`); hatalar.forEach(h => console.log('  ' + h)); await t.close(); sunucu.close(); process.exit(hatalar.length ? 1 : 0);
 })();

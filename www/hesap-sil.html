@@ -42,17 +42,19 @@ function giris() {
 function onay(u) {
   const sor = B.hesapTuru() === 'sifre' && !sifre;
   f.innerHTML = `<form id="g"><h2>${T('2. Onayla', '2. Confirm')}</h2><p>${T('Hesap', 'Account')}: <b>${esc(u.email || '')}</b></p><p id="sinif" hidden></p>${sor ? `<label>${T('Onay için şifreni yaz', 'Enter your password to confirm')}<input id="p" type="password" autocomplete="current-password" required></label>` : B.hesapTuru() === 'sifre' ? '' : `<p>${T('Onay için Google hesabını bir kez daha seçmen istenecek.', 'You will be asked to choose your Google account once more to confirm.')}</p>`}<label class="on"><input type="checkbox" id="ok"> <span>${T('İki uygulamadaki verilerimin de silineceğini anladım', 'I understand that my data in both apps will be deleted')}</span></label><p id="hata" class="h" role="alert"></p><button class="s" id="sil" disabled>${T('Hesabımı kalıcı olarak sil', 'Delete my account for good')}</button><button type="button" class="i" id="vaz">${T('Vazgeç ve çıkış yap', 'Cancel and sign out')}</button></form>`;
-  let bilindi = false; const ok = $('#ok'), sil = $('#sil');
-  const bak = () => B.siniflarim().then(l => { if (!ok.isConnected) return; bilindi = !l.length; yaz(''); sil.disabled = !(ok.checked && bilindi); $('#sinif').hidden = !l.length; $('#sinif').innerHTML = l.length ? `<b class="h">${T('Hocası olduğun sınıf var: ', 'You still teach: ')}${esc(l.join(', '))}. ${T('Önce Kur’an Yolum’da sınıfını sil.', 'Delete the class in Kur’an Yolum first.')}</b>` : ''; }, e => yaz(e.message + ' ' + T('Tekrar denemek için kutuyu işaretle.', 'Tick the box to try again.')));
+  let bilindi = false, eksikTamam = false; const ok = $('#ok'), sil = $('#sil');
+  if (localStorage.getItem(SIL_K) === u.uid) yaz(T('Silme yarım kaldı. Bitirmek için tekrar dene.', 'Deletion is unfinished. Try again to finish.'));
+  const bak = () => B.siniflarim().then(l => { if (!ok.isConnected) return; bilindi = !l.length; sil.disabled = !(ok.checked && bilindi); $('#sinif').hidden = !l.length; $('#sinif').innerHTML = l.length ? `<b class="h">${T('Hocası olduğun sınıf var: ', 'You still teach: ')}${esc(l.join(', '))}. ${T('Önce Kur’an Yolum’da sınıfını sil.', 'Delete the class in Kur’an Yolum first.')}</b>` : ''; }, e => yaz(e.message + ' ' + T('Tekrar denemek için kutuyu işaretle.', 'Tick the box to try again.')));
   ok.onchange = () => { sil.disabled = !(ok.checked && bilindi); if (ok.checked && !bilindi) bak(); }; bak();
-  $('#vaz').onclick = () => { sifre = ''; B.cikis(); };
+  // Uygulamadaki “Çıkış yap” gibi: kullanıcı hesabı tutmayı seçti, yarım silme izi kalkar ve sonraki girişte eşitleme sürer
+  $('#vaz').onclick = async () => { sifre = ''; try { await B.cikis(); localStorage.removeItem(SIL_K); yarimdi = false; } catch (x) { yaz(x.message); } };
   $('#g').onsubmit = async ev => {
     ev.preventDefault(); if (mesgul || sil.disabled) return; const p = sor ? $('#p').value : sifre;
     mesgul = true; const onceYarim = localStorage.getItem(SIL_K) === u.uid; f.querySelectorAll('button,input').forEach(x => { x.disabled = true; }); sil.textContent = T('Siliniyor… Sayfayı kapatma', 'Deleting… Do not close this page'); yaz('');
-    try { await B.hesapDogrula(p); localStorage.setItem(SIL_K, u.uid); await B.hesapSil(p); bitti = true; }
+    try { if (await B.hesapDogrula(p, onceYarim) !== 'silinmis') { localStorage.setItem(SIL_K, u.uid); await B.hesapSil(p, eksikTamam); } bitti = true; }
     catch (x) {
-      mesgul = false; yarimdi = yarimdi || onceYarim || x.yarim; if (!yarimdi) localStorage.removeItem(SIL_K); f.querySelectorAll('button,input').forEach(y => { y.disabled = false; }); sil.textContent = T('Hesabımı kalıcı olarak sil', 'Delete my account for good');
-      return yaz(x.message + ' ' + (yarimdi ? T('Verilerinin bir kısmı silinmiş olabilir ama hesabın duruyor. Bitirmek için tekrar dene.', 'Some of your data may be gone but your account is still there. Try again to finish.') : T('Hesabın silinmedi; tekrar deneyebilirsin.', 'Your account was not deleted; you can try again.')));
+      mesgul = false; eksikTamam = eksikTamam || !!x.okunamadi; yarimdi = yarimdi || onceYarim || x.yarim; if (!yarimdi) localStorage.removeItem(SIL_K); f.querySelectorAll('button,input').forEach(y => { y.disabled = false; }); sil.textContent = T('Hesabımı kalıcı olarak sil', 'Delete my account for good');
+      return yaz(x.message + ' ' + (x.belirsiz ? '' : yarimdi ? T('Verilerinin bir kısmı silinmiş olabilir ama hesabın duruyor. Bitirmek için tekrar dene.', 'Some of your data may be gone but your account is still there. Try again to finish.') : T('Hesabın silinmedi; tekrar deneyebilirsin.', 'Your account was not deleted; you can try again.')));
     }
     try { localStorage.setItem('siyer-yolum.v1.bulut', '0'); localStorage.removeItem(SIL_K); } catch (e) { }
     f.innerHTML = `<div class="kutu" role="status"><h2>${T('Hesabın silindi', 'Your account was deleted')}</h2><p>${T('Hesabın ve iki uygulamanın hesaptaki verileri silindi.', 'Your account and the account data of both apps were deleted.')}</p></div>`;

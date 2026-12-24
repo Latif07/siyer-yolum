@@ -66,8 +66,15 @@
   function bulutaYaz() {
     if (!HESAP.u || !window.Bulut || HESAP.siliniyor || silmeYarim(HESAP.u)) return;
     clearTimeout(HESAP.yazTimer);
-    HESAP.yazTimer = setTimeout(() => { window.Bulut.yukle(paket()).then(() => { HESAP.durum = 'tamam'; }, () => { HESAP.durum = 'hata'; }); }, 1500);
+    HESAP.yazTimer = setTimeout(() => { yukle(window.Bulut).then(() => { HESAP.durum = 'tamam'; }, () => { HESAP.durum = 'hata'; }); }, 1500);
   }
+  window.addEventListener('online', () => bulutaYaz());
+  // Hesap başka cihazda silinmiş olabilir: her yüklemeden önce sorulur, yoksa silinen kayıt yeniden oluşur
+  const kapandi = () => { silmeIzi(); toast(T('Oturum kapandı; hesabın silinmiş ya da şifren değişmiş olabilir', 'You are signed out; the account may be deleted or the password changed')); };
+  const yukle = B => B.hesapVarMi().then(v => {
+    if (!v) return kapandi();
+    if (HESAP.u && !HESAP.siliniyor && !silmeYarim(HESAP.u)) return B.yukle(paket());
+  });
   function hesapBaslat() {
     let girisli = false; try { girisli = localStorage.getItem(ANAHTAR + '.bulut') === '1'; } catch (e) { }
     if (!girisli) return;
@@ -75,8 +82,12 @@
     bulutYukle(B => { HESAP.birak = B.dinle(u => {
       const ilk = !HESAP.u && u; HESAP.u = u;
       try { localStorage.setItem(ANAHTAR + '.bulut', u ? '1' : '0'); } catch (e) { }
-      if (ilk && !silmeYarim(u)) B.hesapVarMi().then(v => { if (!v) { toast(T('Bu hesap silinmiş; çıkış yapıldı', 'This account was deleted; you are signed out')); throw 0; } return B.indir(); }).then(v => { birlestir(v); try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { } yerel(); return B.yukle(paket()); }).then(() => { HESAP.durum = 'tamam'; ciz(); }, () => { HESAP.durum = 'hata'; ciz(); });
-      else ciz();
+      if (!ilk || silmeYarim(u)) ciz();
+      if (ilk) B.hesapVarMi().then(v => {
+        if (!v) return kapandi();
+        if (silmeYarim(u)) return;
+        return B.indir().then(v2 => { birlestir(v2); try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { } yerel(); return yukle(B); }).then(() => { HESAP.durum = 'tamam'; ciz(); });
+      }).catch(() => { HESAP.durum = 'hata'; ciz(); });
     }); });
   }
   const gecti = id => !!S.biten[id];
@@ -748,6 +759,7 @@
       <button class="btn" type="submit" id="hs-sil" disabled style="background:var(--kotu);color:var(--on-ana)">${T('Hesabımı kalıcı olarak sil', 'Delete my account for good')}</button><button class="btn ikincil" type="button" id="hs-vaz">${T('Vazgeç', 'Cancel')}</button></form></main>`;
     const dug = $('#hs-sil'), onay = $('#hs-onay'), yaz = m => { const e = $('#hs-hata'); if (e) e.textContent = m; };
     $('#hs-vaz').onclick = geri;
+    let eksikTamam = false; // okunamayan kayıt uyarısı görüldü
     let bilindi = false; // hocalık durumu bilinmeden ve sınıfı varken düğme açılmaz
     const sinifBak = () => B.siniflarim().then(l => { bilindi = !l.length; const p = $('#hs-sinif'); if (p) { p.hidden = !l.length; p.style.color = 'var(--kotu)'; p.innerHTML = l.length ? `<b>${T('Hocası olduğun sınıf var: ', 'You still teach: ')}${esc(l.join(', '))}.</b> ${T('Öğrencilerinin verisi korunsun diye hesap şimdi silinemez. Önce <a href="https://latif07.github.io/tecvid-ogren/" target="_blank" rel="noopener">Kur’an Yolum</a>’da sınıfını açıp “Sınıfı sil”e dokun.', 'To protect your students’ data the account cannot be deleted yet. First open the class in <a href="https://latif07.github.io/tecvid-ogren/" target="_blank" rel="noopener">Kur’an Yolum</a> and delete it there.')}` : ''; } yaz(''); dug.disabled = !(onay.checked && bilindi); }, e => yaz(e.message + ' ' + T('Tekrar denemek için kutuyu işaretle.', 'Tick the box to try again.')));
     onay.onchange = () => { dug.disabled = !(onay.checked && bilindi); if (onay.checked && !bilindi) sinifBak(); };
@@ -759,10 +771,10 @@
       const o = document.createElement('div'); o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true'); o.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6)';
       o.innerHTML = `<div class="kart"><h2>${T('Hesabın siliniyor…', 'Deleting your account…')}</h2><p>${T('Uygulamayı kapatma.', 'Do not close the app.')}</p></div>`; document.body.appendChild(o);
       const yerel = $('#hs-yerel').checked, onceYarim = silmeYarim(HESAP.u), uid = HESAP.u.uid; HESAP.mesgul = HESAP.siliniyor = true; clearTimeout(HESAP.yazTimer);
-      try { await B.hesapDogrula(s); silmeIzi(uid); await B.hesapSil(s); }
+      try { if (await B.hesapDogrula(s, onceYarim) !== 'silinmis') { silmeIzi(uid); await B.hesapSil(s, eksikTamam); } }
       catch (x) {
-        const yarim = x.yarim || onceYarim; if (!yarim) silmeIzi(); HESAP.mesgul = HESAP.siliniyor = false; o.remove(); // yarım kaldıysa iz durur, silinen veriler yeniden yüklenmez
-        return yaz(x.message + ' ' + (yarim ? T('Verilerinin bir kısmı silinmiş olabilir ama hesabın duruyor. Bitirmek için tekrar dene.', 'Some of your data may be gone but your account is still there. Try again to finish.') : T('Hesabın silinmedi; tekrar deneyebilirsin.', 'Your account was not deleted; you can try again.')));
+        const yarim = x.yarim || onceYarim; eksikTamam = eksikTamam || !!x.okunamadi; if (!yarim) silmeIzi(); HESAP.mesgul = HESAP.siliniyor = false; o.remove(); // yarım kaldıysa iz durur, silinen veriler yeniden yüklenmez
+        return yaz(x.message + ' ' + (x.belirsiz ? '' : yarim ? T('Verilerinin bir kısmı silinmiş olabilir ama hesabın duruyor. Bitirmek için tekrar dene.', 'Some of your data may be gone but your account is still there. Try again to finish.') : T('Hesabın silinmedi; tekrar deneyebilirsin.', 'Your account was not deleted; you can try again.')));
       }
       HESAP.u = null; HESAP.mesgul = HESAP.siliniyor = false; silmeIzi(); try { localStorage.setItem(ANAHTAR + '.bulut', '0'); } catch (e) { }
       if (yerel) { ilerlemeSil(); S.favori = {}; S.favSil = {}; kaydetYerel(); }
