@@ -157,6 +157,7 @@
   function updateActionBar() {
     const bar = app.querySelector('.lesson-actions'); if (!bar) return;
     bar.hidden = [...app.querySelectorAll('#ileri, #okudun, #soru')].some(el => { const r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+    if (bar.hidden) OKUMA_BAS.end = true;
   }
   function updateReadingBar() {
     updateActionBar();
@@ -515,15 +516,17 @@
     // İleri: soruları beklemeden bir sonraki derse geçer; sorular isteğe bağlı.
     // Ders birkaç saniyede geçildiyse okunmuş sayılmaz, önce sorulur.
     if (OKUMA_BAS.id !== id) OKUMA_BAS = { id, t: Date.now() };
+    let skipped = false;   // "next" from the shortcut bar before the end was ever on screen
     $('#ileri').onclick = () => {
       const gec = okundu => { if (okundu) bitir(id); sonrakineGit(sn, sn ? 1 : 0); };
-      if (gecti(id) || Date.now() - OKUMA_BAS.t >= (cocuk() ? 10 : 20) * 1000) return gec(true);
+      if (gecti(id) || (!skipped && Date.now() - OKUMA_BAS.t >= (cocuk() ? 10 : 20) * 1000)) return gec(true);
       const k = document.createElement('section'); k.className = 'kart nazik'; k.id = 'okudun'; k.setAttribute('role', 'group'); k.setAttribute('aria-label', T('Bu dersi okudun mu?', 'Did you read this lesson?'));
       k.innerHTML = `<h2>${T('Bu dersi okudun mu?', 'Did you read this lesson?')}</h2><button class="btn" id="okudum">${T('Evet, okudum', 'Yes, I read it')}</button><button class="btn ikincil" id="okumadim">${T('Hayır, sonra okurum', 'No, I’ll read it later')}</button>`;
       $('#ileri').replaceWith(k); $('#okudum').onclick = () => gec(true); $('#okumadim').onclick = () => gec(false); $('#okudum').focus();
     };
     $('#bar-quiz').onclick = () => $('#soru').click();
     $('#bar-next').onclick = () => {
+      skipped = !OKUMA_BAS.end;
       const own = $('#ileri'); if (own) own.click();
       const ask = $('#okudun'); if (ask) ask.scrollIntoView({ block: 'center' });
     };

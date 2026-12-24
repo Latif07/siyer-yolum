@@ -377,3 +377,12 @@ test('a long lesson keeps quiz and next in reach without hiding the last lines',
   assert.equal(await stack(page), 'ders>soru');
   assert.equal(await page.locator('.lesson-actions').count(), 0);
 });
+
+test('the shortcut does not count an unread lesson as read, however long it was open', async () => {
+  const page = await visit({ state: {} });
+  await go(page, 'ders', 'hicret');
+  await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 60000; });
+  await page.click('#bar-next');
+  await page.waitForSelector('#okudum', { state: 'visible' });
+  assert.equal(await page.evaluate(() => window.SY.durum().at(-1)[0]), 'ders');
+});
