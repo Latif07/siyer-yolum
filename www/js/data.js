@@ -241,7 +241,7 @@ const DONEMLER=[
  L('veda','Veda Haccı','632',
   'Peygamberimiz (s.a.v.) son haccında insanlara büyük bir hutbe okudu.',
   [['🏔️','Arafat','Binlerce müslüman Arafat’ta toplandı.'],['🗣️','Veda Hutbesi','İnsan haklarını ve kardeşliği anlattı.'],['✅','Din tamamlandı','“Bugün dininizi tamamladım” âyeti indi.']],
-  'Hicretin 10. yılında (632) 26 Zilkade’de Medine’den çıkan Peygamber (s.a.v.), 9 Zilhicce / 7 Mart’ta Arafat’ta, sayıları 120.000’i aşan sahâbeye Veda Hutbesi’ni okudu.',
+  'Hicretin 10. yılında (632) 26 Zilkade’de Medine’den çıkan Peygamber (s.a.v.), 9 Zilhicce / 7 Mart’ta Arafat’ta, sayıları yüz bini bulan sahâbeye Veda Hutbesi’ni okudu.',
   [['Hac','Peygamber (s.a.v.) hac menâsikini öğretti: “Menâsikinizi benden alın.”','Müslim, Hac'],
    ['Veda Hutbesi','Aynı anne babadan türeyen bütün insanların eşit olduğunu söyleyerek başladığı hutbesinde genellikle insan hakları üzerinde durdu.','DİA, “Muhammed” md.'],
    ['Âyet','“Bugün size dininizi tamamladım” âyeti indi.','Mâide sûresi 3']],
@@ -482,7 +482,7 @@ const DETAY={
   ,dia:[DIA('uhud-gazvesi','Uhud Gazvesi')],sv:[SV_SAVAS]},
  hendek:{metin:[
   'Savaş, hicretin 5. yılı Şevval ayı sonlarında (Mart 627) başlayıp Zilkade’nin 23’ünde (15 Nisan) sona erdi. Şehrin savunması çevresine kazılan hendeklerle sağlandığı için Hendek denildi.',
-  'Saldıran tarafta Kureyşliler, Hayber yahudileri, Gatafânlılar, Fezâreliler, Esedoğulları, Süleymoğulları gibi birçok grup vardı; bu gruplar Kur’an’da “ahzâb” (hizipler) diye anıldığı için savaşa Ahzâb Gazvesi de denir. Ahzâb sûresi (33. sûre) 20 ve 22. âyetlerle bu kuşatmaya değinir. Hendek fikri Selmân-ı Fârisî’den gelir.']
+  'Saldıran tarafta Kureyşliler, Hayber yahudileri, Gatafânlılar, Fezâreliler, Esedoğulları, Süleymoğulları gibi birçok grup vardı; bu gruplar Kur’an’da “ahzâb” (hizipler) diye anıldığı için savaşa Ahzâb Gazvesi de denir. Ahzâb sûresinin (33. sûre) 9–25. âyetlerinde bu kuşatma anlatılır. Hendek fikri Selmân-ı Fârisî’den gelir.']
   ,dia:[DIA('hendek-gazvesi','Hendek Gazvesi'),DIA('selman-i-farisi','Selmân-ı Fârisî')],sv:[SV_SAVAS]},
  hudeybiye:{metin:[
   'Hudeybiye, Mekke’nin 17 km batısında, eski Cidde yolu üzerindedir. Adını, altında Bey‘atürrıdvân’ın yapıldığı ağaçtan (veya yanındaki kuyudan) alır.',
@@ -496,7 +496,7 @@ const DETAY={
   ,dia:[DIA('mekke','Mekke'),DIA('huneyn-gazvesi','Huneyn Gazvesi')],
   sv:[SV('farkli-yonleri-ile-mekkenin-fethi-prof-dr-unal-kilic','48yuJOdl44A','Farklı Yönleri İle Mekke’nin Fethi','Prof. Dr. Ünal Kılıç',IM+'ders-21-prof-dr-unal-kilic.pdf')]},
  veda:{metin:[
-  'Hz. Peygamber (s.a.v.) Veda Haccı için 26 Zilkade / 23 Şubat’ta Medine’den ayrıldı. 9 Zilhicce / 7 Mart 632’de Arafat vadisinde, sayıları 120.000’i aşan ashâbına Veda Hutbesi’ni okudu; 14 Zilhicce / 12 Mart’ta veda tavafını yaptı.',
+  'Hz. Peygamber (s.a.v.) Veda Haccı için 26 Zilkade / 23 Şubat’ta Medine’den ayrıldı. 9 Zilhicce / 7 Mart 632’de Arafat vadisinde, sayıları yüz bini bulan ashâbına Veda Hutbesi’ni okudu; 14 Zilhicce / 12 Mart’ta veda tavafını yaptı.',
   'Hutbeye “aynı anne ve babadan türeyen bütün insanlar eşittir” sözüyle başlandı ve genellikle insan hakları üzerinde duruldu. Hutbenin ardından, dinin kemale erdiğini bildiren Mâide 5/3. âyeti indi. Haccı tamamlayan Peygamber (s.a.v.) Medine’ye döndü.']
   ,dia:[DIA('veda-hacci','Vedâ Haccı'),DIA('veda-hutbesi','Vedâ Hutbesi')],sv:[SV_MEDINE_KRON]},
  hastalik:{metin:[
