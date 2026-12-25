@@ -172,3 +172,33 @@ test('Android: the hardware back button minimises on home; no printing or Google
   await go(page, 'ben');
   assert.equal(await page.locator('#google').count(), 0);
 });
+
+test('faceless drawings are off by default, hide every animal face when on, and are remembered', async () => {
+  const page = await settings({ state: {} });
+  assert.equal(await page.getAttribute('[data-yz="0"]', 'aria-pressed'), 'true');
+  // every drawing of both sets: face parts that are on screen, and dark pupils whether marked or not
+  const faces = () => page.evaluate(() => {
+    const box = document.body.appendChild(document.createElement('div'));
+    const originals = Object.values(CIZIM).map((c) => c.svg()), kids = Object.values(CIZIM_C).map((c) => c());
+    box.innerHTML = originals.concat(kids).join('');
+    const shown = (e) => getComputedStyle(e).display !== 'none';
+    const out = { marked: box.querySelectorAll('.yuz').length, visible: [...box.querySelectorAll('.yuz')].filter(shown).length,
+      pupils: [...box.querySelectorAll('circle[fill="#2b2b2b"], circle[fill="#222"]')].filter(shown).length };
+    box.remove();
+    return out;
+  });
+  const before = await faces();
+  assert.ok(before.marked > 0 && before.visible === before.marked && before.pupils > 0, JSON.stringify(before));
+  await page.click('[data-yz="1"]');
+  assert.equal((await S(page)).yuzsuz, 1);
+  assert.deepEqual(await faces(), { marked: before.marked, visible: 0, pupils: 0 });
+  await page.reload();
+  assert.deepEqual(await faces(), { marked: before.marked, visible: 0, pupils: 0 });
+  await go(page, 'ben');
+  await openGroups(page);
+  await page.click('[data-dil="en"]');
+  await openGroups(page);
+  assert.match(await text(page), /Faceless/);
+  await page.click('[data-yz="0"]');
+  assert.deepEqual(await faces(), before);
+});

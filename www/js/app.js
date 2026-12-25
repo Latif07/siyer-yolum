@@ -14,7 +14,7 @@
   const aktifP = PROFIL.l.find(p => p.id === PROFIL.aktif) || null; // null: asıl profil
   const pAnahtar = id => id ? KOK + '.p.' + id : KOK;
   const ANAHTAR = pAnahtar(aktifP && aktifP.id);
-  const S = { mod: 'buyuk', tema: 'oto', renk: 'zumrut', yazi: 100, limit: 3, hedef: 1, favori: {}, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
+  const S = { mod: 'buyuk', tema: 'oto', renk: 'zumrut', yazi: 100, limit: 3, hedef: 1, favori: {}, gecmis: {}, yildiz: {}, enSeri: 0, okuma: null, biten: {}, sinav: {}, seri: { gun: 0, son: '' }, yuzsuz: 0, tekrar: {}, gunluk: { tarih: '', n: 0, devam: 0 } };
   let KAYITLI = false;
   try { KAYITLI = !!localStorage.getItem(ANAHTAR); Object.assign(S, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) { }
   if (aktifP) { S.mod = 'cocuk'; S.hosgeldin = 1; } // çocuk profili hep çocuk modundadır
@@ -26,8 +26,8 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'renk', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
-  const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], renk: ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak', 'yesil'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
+  const EŞ = ['mod', 'tema', 'renk', 'yuzsuz', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
+  const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], renk: ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak', 'yesil'], yuzsuz: [0, 1], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
     if (!u) return;
@@ -98,6 +98,7 @@
     const k = document.documentElement; if (S.tema === 'oto') k.removeAttribute('data-tema'); else k.dataset.tema = S.tema;
     // Colour theme: the default ('zumrut' is the stored key) is the night journey for adults and orange for kids; others are [data-renk] palettes in app.css
     if (!AYAR.renk.includes(S.renk) || S.renk === 'zumrut') k.removeAttribute('data-renk'); else k.dataset.renk = S.renk;
+    k.toggleAttribute('data-yuzsuz', !!S.yuzsuz); // hides the .yuz parts of the drawings (app.css)
     document.body.dataset.mod = S.mod; k.lang = S.dil; k.style.fontSize = (S.yazi || 100) + '%';
   }
 
@@ -917,7 +918,7 @@
     app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const id = b.dataset.p; if (id === (aktifP ? aktifP.id : '')) return; if (aktifP && !id) git('kapi', () => ac('')); else ac(id); });
     app.querySelectorAll('[data-psil]').forEach(b => b.onclick = () => { const id = b.dataset.psil; if (sil !== id) { EKRAN.profil._sil = id; return ciz(); } EKRAN.profil._sil = ''; const l = PROFIL.l.filter(p => p.id !== id); if (yaz({ aktif: '', l })) { PROFIL.l = l; try { localStorage.removeItem(pAnahtar(id)); } catch (e) { } ciz(); toast(T('Profil silindi', 'Profile deleted')); } });
     const f = $('#pro-form'); if (f) f.onsubmit = e => { e.preventDefault(); const ad = $('#pro-ad').value.trim(); if (!ad) return; const id = Date.now().toString(36);
-      try { localStorage.setItem(pAnahtar(id), JSON.stringify({ mod: 'cocuk', dil: S.dil, tema: S.tema, yazi: S.yazi, limit: S.limit, hosgeldin: 1 })); } catch (x) { }
+      try { localStorage.setItem(pAnahtar(id), JSON.stringify({ mod: 'cocuk', dil: S.dil, tema: S.tema, yuzsuz: S.yuzsuz, yazi: S.yazi, limit: S.limit, hosgeldin: 1 })); } catch (x) { }
       PROFIL.l.push({ id, ad }); ac(id); };
   };
   // "Ben" ekranında katlanan bölümler: kapalı başlar, açılan bölüm ekran yenilenince açık kalır
@@ -955,6 +956,9 @@
       ${renkSecimi()}
       <p class="baslik">${T('Tema', 'Theme')}</p>
       <div class="secim" role="group" aria-label="${T('Tema', 'Theme')}"><button data-t="oto" class="${S.tema === 'oto' ? 'on' : ''}">${T('Otomatik', 'Auto')}</button><button data-t="acik" class="${S.tema === 'acik' ? 'on' : ''}">${T('Açık', 'Light')}</button><button data-t="koyu" class="${S.tema === 'koyu' ? 'on' : ''}">${T('Koyu', 'Dark')}</button></div>
+      <p class="baslik">${T('Çizimlerde hayvan yüzleri', 'Animal faces in drawings')}</p>
+      <div class="secim" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="${T('Hayvan yüzleri', 'Animal faces')}">${[[0, 'Yüzlü', 'With faces'], [1, 'Yüzsüz', 'Faceless']].map(([v, a, e]) => `<button data-yz="${v}" class="${(S.yuzsuz || 0) === v ? 'on' : ''}" aria-pressed="${(S.yuzsuz || 0) === v}">${T(a, e)}</button>`).join('')}</div>
+      <p class="soluk kucukyazi">${T('Yüzsüz seçilince çocuk modundaki çizimlerde hayvanların gözü, ağzı ve gagası çizilmez.', 'Faceless hides animals’ eyes, mouths and beaks in the kids mode drawings.')}</p>
 `)}
       ${grup('hedef', T('Günlük hedef ve çocuk sınırı', 'Daily goal and kids limit'), T('Hedef ' + (S.hedef || 1) + ' ders · çocukta en çok ' + (S.limit || 3), 'Goal ' + (S.hedef || 1) + ' · kids up to ' + (S.limit || 3)), `      <p class="baslik">${T('Günlük hedefin', 'Your daily goal')}</p>
       <div class="secim" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="${T('Günlük hedef', 'Daily goal')}">${[1, 2, 3].map(v => `<button data-hed="${v}" class="${(S.hedef || 1) === v ? 'on' : ''}">${v} ${T('ders', v > 1 ? 'lessons' : 'lesson')}</button>`).join('')}</div>
@@ -976,6 +980,7 @@
     app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mod = b.dataset.m; kaydet(); ciz(); });
     renkBagla(); hatirBagla();
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tema = b.dataset.t; kaydet(); ciz(); });
+    app.querySelectorAll('[data-yz]').forEach(b => b.onclick = () => { S.yuzsuz = +b.dataset.yz; kaydet(); ciz(); });
     app.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { S.yazi = +b.dataset.y; kaydet(); ciz(); });
     app.querySelectorAll('[data-hed]').forEach(b => b.onclick = () => { S.hedef = +b.dataset.hed; kaydet(); ciz(); });
     app.querySelectorAll('[data-lim]').forEach(b => b.onclick = () => { S.limit = +b.dataset.lim; kaydet(); ciz(); });

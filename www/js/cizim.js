@@ -4,7 +4,7 @@
 (function () {
   const palm = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0q3-18 1-36" stroke="#7a5230" stroke-width="3.2" fill="none" stroke-linecap="round"/><g stroke="#2f7d4f" stroke-width="3" fill="none" stroke-linecap="round"><path d="M1-36q-14-2-22 10"/><path d="M1-36q14-2 22 10"/><path d="M1-36q-10-12-18-10"/><path d="M1-36q10-12 18-10"/><path d="M1-36q0-10 0-16"/></g></g>`;
   // yüzü sağa dönük deve (yükü isteğe bağlı)
-  const deve = (x, y, s = 1, yuk = '') => `<g transform="translate(${x} ${y}) scale(${s})" fill="#b98550"><path d="M-12-20L-14 0M-5-20L-6 0M6-20L7 0M13-20L15 0" stroke="#9a6a3c" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="0" cy="-26" rx="19" ry="9"/><ellipse cx="-3" cy="-37" rx="6" ry="6.5"/><path d="M14-30l9-15" stroke="#b98550" stroke-width="6" stroke-linecap="round"/><ellipse cx="28" cy="-48" rx="6.5" ry="3.6" transform="rotate(-15 28 -48)"/><circle cx="29.5" cy="-49.5" r=".9" fill="#2b2b2b"/><path d="M-19-28q-6 2-6 10" stroke="#9a6a3c" stroke-width="2" fill="none"/>${yuk}</g>`;
+  const deve = (x, y, s = 1, yuk = '') => `<g transform="translate(${x} ${y}) scale(${s})" fill="#b98550"><path d="M-12-20L-14 0M-5-20L-6 0M6-20L7 0M13-20L15 0" stroke="#9a6a3c" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="0" cy="-26" rx="19" ry="9"/><ellipse cx="-3" cy="-37" rx="6" ry="6.5"/><path d="M14-30l9-15" stroke="#b98550" stroke-width="6" stroke-linecap="round"/><ellipse cx="28" cy="-48" rx="6.5" ry="3.6" transform="rotate(-15 28 -48)"/><circle class="yuz" cx="29.5" cy="-49.5" r=".9" fill="#2b2b2b"/><path d="M-19-28q-6 2-6 10" stroke="#9a6a3c" stroke-width="2" fill="none"/>${yuk}</g>`;
   const kabe = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><polygon points="0,0 12,-6 52,-6 40,0" fill="#3a3a3a"/><polygon points="40,0 52,-6 52,30 40,36" fill="#262626"/><rect width="40" height="36" fill="#171717"/><rect y="7" width="40" height="4" fill="#d9aa3e"/><polygon points="40,7 52,1 52,5 40,11" fill="#b8892f"/><rect x="24" y="16" width="8" height="20" rx="1.5" fill="#d9aa3e"/></g>`;
   const kus = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0q4-6 8 0q4-6 8 0" stroke="#3b3b3b" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="8" cy="7" r="1.8" fill="#6f6f6f"/></g>`;
   const bayrak = (x, y, c) => `<g><path d="M${x} ${y}v-26" stroke="#5b4630" stroke-width="2"/><path d="M${x} ${y - 26}h16l-4 6 4 6h-16z" fill="${c}"/></g>`;
@@ -24,7 +24,7 @@
       <rect x="-14" y="-66" width="32" height="14" rx="3" fill="#a3322a"/><rect x="-14" y="-52" width="32" height="3" fill="#d9aa3e"/><path d="M2-66v-12" stroke="#5b4630" stroke-width="2"/><path d="M2-78h12l-3 5 3 5H2z" fill="#d9aa3e"/>
       <circle cx="-36" cy="-42" r="16" fill="#8c8f98"/><ellipse cx="-24" cy="-42" rx="8" ry="12" fill="#767a83"/>
       <path d="M-47-34q-12 12-7 28q2 7 8 4" stroke="#8c8f98" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <path d="M-46-30q-10 4-14 12" stroke="#f6f1e6" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-41" cy="-46" r="1.6" fill="#222"/>
+      <path d="M-46-30q-10 4-14 12" stroke="#f6f1e6" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="yuz" cx="-41" cy="-46" r="1.6" fill="#222"/>
     </g>
     ${kus(150, 34)}${kus(176, 22, 1.1)}${kus(198, 40)}${kus(128, 52, .9)}${kus(214, 58, .9)}
     <g fill="#6f6f6f"><circle cx="155" cy="64" r="1.6"/><circle cx="180" cy="52" r="1.6"/><circle cx="200" cy="72" r="1.6"/><circle cx="135" cy="84" r="1.4"/></g>`);
