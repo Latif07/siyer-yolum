@@ -1,6 +1,6 @@
 {
   "name": "siyer-yolum",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "description": "Peygamberimizin hayatını ve dört halife dönemini adım adım anlatan uygulama",
   "dependencies": {
