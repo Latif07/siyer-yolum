@@ -1,7 +1,11 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.0';
+  const SURUM = '0.4.1';
   const LISTE = [
+    { s: '0.4.1', t: '2026-12-26', l: [
+      'Sekiz derse eksik olaylar eklendi (İlk Vahiy, Açık Davet, Tâif, Hicret, Hudeybiye, Recî‘, Huneyn, Veda)',
+      'Bazı bilgi ve yazım hataları düzeltildi',
+    ] },
     { s: '0.4.0', t: '2026-12-22', l: [
       'Üç yeni ders: Hz. Hamza’nın Müslüman oluşu, Peygamberimizin ahlâkı, Hz. Hasan ve birlik yılı',
       'Çocuk profilleri: her çocuğun ilerlemesi ayrı',

@@ -1,6 +1,6 @@
 # Oturum Devir Notu — Siyer Yolum
 
-> Son güncelleme: 2026-12-22 · Son commit: bkz. `git log` (ekran sadeleştirme dahil) (main) · Her hafta güncellenir (aşağıdaki "Haftalık güncelleme" bölümüne bak).
+> Son güncelleme: 2026-12-26 · Son commit: bkz. `git log` (ekran sadeleştirme dahil) (main) · Her hafta güncellenir (aşağıdaki "Haftalık güncelleme" bölümüne bak).
 > Yeni oturumda önce bu dosyayı oku, sonra `CLAUDE.md`'yi.
 
 ## 01 · Hedef
@@ -9,7 +9,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 ## 02 · Son durum
 - **Canlı:** Pages https://latif07.github.io/siyer-yolum/ · Repo https://github.com/Latif07/siyer-yolum
-- **Sürüm 0.4.0:** 55 ders, 9 bölüm sınavı; her derste âyet kartı (32 derste) ve "Bugün bize ne diyor?" kutusu; tekrar kutusu (1-3-7-21 gün); nazik geri bildirim; çocuk modunda hüzünlü derslerde uyarı kapısı (17 ders) ve günde 3 dersten sonra mola; seri bir dinlenme gününü tolere eder; Kaynaklar bölümü + tahmini/kesin tarih etiketi.
+- **Sürüm 0.4.1:** 55 ders, 9 bölüm sınavı; her derste âyet kartı (32 derste) ve "Bugün bize ne diyor?" kutusu; tekrar kutusu (1-3-7-21 gün); nazik geri bildirim; çocuk modunda hüzünlü derslerde uyarı kapısı (17 ders) ve günde 3 dersten sonra mola; seri bir dinlenme gününü tolere eder; Kaynaklar bölümü + tahmini/kesin tarih etiketi.
 - **Hesap girişi:** Kur'an Yolum ile aynı Firebase projesi (`tecvid-ogren`). İlerleme `users/{uid}/profiller/siyer-yolum` belgesine yazılır; girişte yerel+bulut birleştirilir. Site adresi Firebase’de yetkili, giriş sunucusu yanıt veriyor, `profiller` kuralı tecvid-ogren/firestore.rules’ta var; **gerçek hesapla denenmedi**. Sahte bulutla iki cihaz testi: `npm run test:esitleme`. APK’da Google düğmesi gizli (Firebase’de Android uygulaması kayıtlı değil).
 - **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 308 ekran, 55/55 ders, 0 hata. Ayrıca `tools/test/esitleme.js`, `tools/test/cevrimdisi.js`; üçü de Pages yayınından önce çalışır.
 - **Tüm testler + satır kapsaması:** `cd tests && npm ci && npm test` (yukarıdaki üç betik + `tests/*.test.mjs`, sahte Firebase SDK; %90 altında başarısız; CI `.github/workflows/test.yml`). `tools/test/hesap-sil.js` (emülatör) buna dahil değil.
@@ -59,7 +59,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 18. «Gece yolculuğu» tasarımı (`claude/yeni-tasarim` dalı): ana ekranda gökyüzünden kuma geçiş, sıradaki 2 ders + dönem sınavı; yeni varsayılan renk «Gece ve kum», eski zümrüt ayrı seçenek (`yesil`).
 19. 23 Aralık: hesabı tamamen silme (**yayınlanmadı**). `Bulut.hesapSil` (bulut.js), `EKRAN.hesapSil`, `www/hesap-sil.html`; Kur'an Yolum verileri de silinir (orada yeni veri türü eklenirse burayı da güncelle). Sınıf hocası silemez: önce sınıfını Kur'an Yolum'da siler (öğrenci verisi korunur). Yarım silme `siyer-yolum.v1.silme` ile hatırlanır, eşitleme durur. Test: `tools/test/hesap-sil.js`, yerel Firebase emülatörü + Kur'an Yolum'un `firestore.rules` dosyası (firebase-tools@14, Java 21). Google ile onay penceresi ve gerçek sunucu denenmedi.
 20. 24 Aralık: yetişkin derslerine «Siyer TV’den izle» bağlantıları (`siyer-tv.js`, 42 ders; yayında). Çocuk modunda ve çocuk profilinde hiç görünmez (test: `tests/siyertv.test.mjs`). Eşleştirme yalnız video başlığına göre; videolar izlenmedi.
-21. 25 Aralık (`claude/ders-icerik`, **yayınlanmadı**): içerik incelemesindeki açık hatalar düzeltildi; 8 derste eksik olaylar tamamlandı (veda, reci, huneyn, vahiy, acik, hudeybiye, taif, hicret). Kaynak: Diyanet «Hadislerle İslâm» (PDF, hadislerleislam.diyanet.gov.tr; DİA sayfaları bu ortamda 403). Hoca incelemesi bekliyor; Hudeybiye–Ümmü Habîbe tarihi sorusu açık.
+21. 26 Aralık, **0.4.1 olarak yayınlandı** (`claude/ders-icerik`): içerik incelemesindeki açık hatalar düzeltildi; 8 derste eksik olaylar tamamlandı (veda, reci, huneyn, vahiy, acik, hudeybiye, taif, hicret). Kaynak: Diyanet «Hadislerle İslâm» (PDF, hadislerleislam.diyanet.gov.tr; DİA sayfaları bu ortamda 403). Hudeybiye–Ümmü Habîbe evliliğinde rivayet farkı (6./7. yıl) metne yazıldı. Hoca incelemesi hâlâ bekliyor.
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
