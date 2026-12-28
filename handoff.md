@@ -62,6 +62,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 21. 26 Aralık, **0.4.1 olarak yayınlandı** (`claude/ders-icerik`): içerik incelemesindeki açık hatalar düzeltildi; 8 derste eksik olaylar tamamlandı (veda, reci, huneyn, vahiy, acik, hudeybiye, taif, hicret). Kaynak: Diyanet «Hadislerle İslâm» (PDF, hadislerleislam.diyanet.gov.tr; DİA sayfaları bu ortamda 403). Hudeybiye–Ümmü Habîbe evliliğinde rivayet farkı (6./7. yıl) metne yazıldı. Hoca incelemesi hâlâ bekliyor.
 22. 26 Aralık (`claude/cocuk-hikaye`, **0.4.2 olarak yayınlandı**): beş çocuk dersi (fil, fudul, hacer, hira, gizli) 120-180 kelimelik hikâyeye çevrildi (TR+EN); kaynak Diyanet «Hadislerle İslâm». Yetişkin metni ve sorular aynı. Sahip onayı ve hoca incelemesi bekliyor.
 23. 28 Aralık (0.4.3): kısa geçilen 17 derse "olayın hikâyesi" (`www/js/kissa.js`), iki dil. Çocuk metni zaten hikâye olan beş derste (`b: 1`) yalnız yetişkinde görünür. Kaynak İbn Hişâm (1955 Kahire baskısının OpenITI metni, sayfa numaralı; çeviri bizim); Hz. Hasan Siyer Vakfı yazılarından. Hoca incelemesi bekliyor.
+24. 28 Aralık (0.4.4): 31 derse daha "olayın hikâyesi" (toplam 48) ve **Benî Kaynukâ dersi** (`data-ek3.js`, kaynak İbn Hişâm II, 47-49). Hikâyesi olmayanlar: siyer-ilmi, mekke-toplum, kurayza, esler, cocuklar, iliskiler, ahlak (konu dersleri) ve ridde (kaynak bulunamadı). Hz. Ömer/Osman/Ali Siyer Vakfı yazılarından. Hoca incelemesi bekliyor.
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
@@ -91,7 +92,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 
 **C. Görsel açıkları:** fotoğrafı olmayan 7 ders: siyer-ilmi, amine, boykot, reci, hamza, ahlak, huneyn (24 Aralık: omer-islam, hasan eklendi; çocuk çizimi 55/55 tam. Commons API ve araması 429/«too busy» iken kategori ve dosya sayfaları + 45 sn aralık işe yaradı. 22 Aralık: Commons API 429, Openverse günlük sınır, Met API 410). Commons sakinleşince kategori adlarıyla dene (Al-Masjid an-Nabawi alt kategorileri, Views of Mecca, Buildings in Mecca, Great Mosque of Kufa, Amr ibn al-As Mosque). Bedir'in ikinci fotoğrafı (`General view of the battlefield … Badr … (1).jpg`, Richard Mortel) lisansı doğrulanamadığı için eklenmedi. Siyer Atlası izin talebi kullanıcıda bekliyor.
 
-**D. Ertelenenler:** Benî Kaynukâ dersi (kaynak gerekir); boşluk doldurma tipi soru; çocuk için 'Daha çok öğren' sade metinleri (şimdilik ebeveyn kapısı arkasında); Siyer Vakfı başlıklarının İngilizcesi; ders başına fotoğraf (15 ders hâlâ fotoğrafsız, Commons denemesi 2/3 planlı).
+**D. Ertelenenler:** boşluk doldurma tipi soru; çocuk için 'Daha çok öğren' sade metinleri (şimdilik ebeveyn kapısı arkasında); Siyer Vakfı başlıklarının İngilizcesi; ders başına fotoğraf (15 ders hâlâ fotoğrafsız, Commons denemesi 2/3 planlı).
 
 ## Haftalık güncelleme
 Her hafta bu dosyada: tarih + son commit satırını, 02/04/05/06 bölümlerini güncelle; bitenleri 06'dan 04'e taşı, yeni hata/ders çıkar. Commit mesajı: `handoff: haftalık güncelleme`.

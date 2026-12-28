@@ -34,7 +34,7 @@ Cevap:
 
 Cevap:
 
-**6. Hassas dersler.** Çocuk modunda şu derslerden önce "Bir büyüğünle birlikte oku" uyarısı çıkıyor: Annesi ve Dedesinin Vefatı, Açık Davet ve Eziyetler, Boykot Yılları, Hüzün Yılı, Tâif Yolculuğu, Bedir Savaşı, Uhud Savaşı, Recî‘ ve Bi’rimaûne Olayları, Nadîroğulları’nın Medine’den Çıkarılması, İfk Hadisesi, Hendek Savaşı, Benî Kurayza, Mûte Savaşı, Son Hastalık ve Vefat, Ridde Savaşları, Hz. Osman, Hz. Ali. Liste uygun mu?
+**6. Hassas dersler.** Çocuk modunda şu derslerden önce "Bir büyüğünle birlikte oku" uyarısı çıkıyor: Annesi ve Dedesinin Vefatı, Açık Davet ve Eziyetler, Boykot Yılları, Hüzün Yılı, Tâif Yolculuğu, Bedir Savaşı, Benî Kaynukâ Olayı, Uhud Savaşı, Recî‘ ve Bi’rimaûne Olayları, Nadîroğulları’nın Medine’den Çıkarılması, İfk Hadisesi, Hendek Savaşı, Benî Kurayza, Mûte Savaşı, Son Hastalık ve Vefat, Ridde Savaşları, Hz. Osman, Hz. Ali. Liste uygun mu?
 
 Cevap:
 
@@ -100,6 +100,8 @@ Aşağıdaki seçenekler sorulara **yanlış cevap** olarak yazıldı. İçlerin
 | Kıblenin Kâbe’ye Çevrilmesi | Kıble Kâbe’ye çevrilmeden önce müslümanlar hangi yöne dönüp namaz kıldı? | Kudüs’teki Mescid-i Aksâ’ya | Medine’deki Mescid-i Nebevî’ye |
 | Kıblenin Kâbe’ye Çevrilmesi | Genel kabule göre kıble, hicretten kaç ay sonra çevrildi? | 16 veya 17 ay | Yaklaşık 2 ay / Yaklaşık 5 yıl |
 | Suffe ve Ezan | Ashâb-ı Suffe kimlerdir? | Evi olmayıp Mescid-i Nebevî’nin Suffe bölümünde kalan sahâbîler | Hac mevsiminde Mekke’ye gelen hacılara su dağıtmakla görevli kişiler |
+| Benî Kaynukâ Olayı | Kaynukâoğulları hangi işle tanınırdı? | Kuyumculuk | Gemicilik / Çobanlık |
+| Benî Kaynukâ Olayı | Benî Kaynukâ olayı hangi iki savaşın arasında oldu? | Bedir ile Uhud | Uhud ile Hendek / Hayber ile Mûte |
 | Uhud Savaşı | Uhud’da okçular hangi tepeye yerleştirilmişti? | Aynâyn | Ebûkubeys |
 | Nadîroğulları’nın Medine’den Çıkarılması | Benî Nadîr neden Medine’den çıkarıldı? | Mekkelilerle gizli anlaşma yaptığı için | Müslümanlarla birlikte savaşa katılmadığı için |
 | Hendek Savaşı | Hendek fikrini kim verdi? | Selmân-ı Fârisî | Abdullah b. Mes‘ûd |
@@ -129,6 +131,10 @@ Aşağıdaki seçenekler sorulara **yanlış cevap** olarak yazıldı. İçlerin
 
 Cevap:
 
-**2.** Benî Kaynukâ dersi, sebebini anlatan bir kaynağa erişilemediği için yazılmadı. Hangi kaynağı önerirsiniz? Başka eksik gördüğünüz konu var mı?
+**2.** Benî Kaynukâ dersinin sebebi ve seyri İbn Hişâm'dan (es-Sîre, II, 47-49) yazıldı; çarşıdaki olay çocuklara yumuşatılarak anlatıldı. Anlatım uygun mu? Başka eksik gördüğünüz konu var mı?
+
+Cevap:
+
+**3.** 48 derse "olayın hikâyesi" bölümü eklendi. Çoğu İbn Hişâm'dan, sayfa numarasıyla ve kendi çevirimizle; Hz. Ömer, Hz. Osman ve Hz. Ali Siyer Vakfı yazılarından. Çeviri ve seçilen rivayetler uygun mu?
 
 Cevap:
