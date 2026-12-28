@@ -15,7 +15,7 @@ const MIN = 90;
 rmSync(OUT, { recursive: true, force: true });
 const env = { ...process.env, NODE_PATH: [join(HERE, 'node_modules'), process.env.NODE_PATH].filter(Boolean).join(delimiter) };
 const node = (args) => { if (spawnSync(process.execPath, args, { stdio: 'inherit', cwd: ROOT, env }).status !== 0) process.exit(1); };
-for (const script of ['smoke', 'esitleme', 'cevrimdisi']) node([`tools/test/${script}.js`]);
+for (const script of ['smoke', 'esitleme', 'cevrimdisi', 'play']) node([`tools/test/${script}.js`]);
 node(['--test', '--test-reporter=spec', ...readdirSync(HERE).filter((f) => f.endsWith('.test.mjs')).map((f) => join(HERE, f))]);
 
 const map = libCoverage.createCoverageMap({}), empty = {};

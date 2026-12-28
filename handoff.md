@@ -13,6 +13,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 - **Hesap girişi:** Kur'an Yolum ile aynı Firebase projesi (`tecvid-ogren`). İlerleme `users/{uid}/profiller/siyer-yolum` belgesine yazılır; girişte yerel+bulut birleştirilir. Site adresi Firebase’de yetkili, giriş sunucusu yanıt veriyor, `profiller` kuralı tecvid-ogren/firestore.rules’ta var; **gerçek hesapla denenmedi**. Sahte bulutla iki cihaz testi: `npm run test:esitleme`. APK’da Google düğmesi gizli (Firebase’de Android uygulaması kayıtlı değil).
 - **Test:** `NODE_PATH=$(npm root -g) npm run test:smoke` → 308 ekran, 55/55 ders, 0 hata. Ayrıca `tools/test/esitleme.js`, `tools/test/cevrimdisi.js`; üçü de Pages yayınından önce çalışır.
 - **Tüm testler + satır kapsaması:** `cd tests && npm ci && npm test` (yukarıdaki üç betik + `tests/*.test.mjs`, sahte Firebase SDK; %90 altında başarısız; CI `.github/workflows/test.yml`). `tools/test/hesap-sil.js` (emülatör) buna dahil değil.
+- **Play sürümü (AAB):** girişsiz; `tools/make-play-edition.js` `www/` kopyasını dönüştürür (`apk.yml` AAB adımı). Test: `npm run test:play`. Gizlilik metni değişirse betikteki eşleşmeleri de güncelle. Mağaza metni ve form cevapları (`docs/magaza/`) hâlâ girişli sürümü anlatıyor.
 - APK yalnız commit mesajında `[apk]` varsa derlenir (0.2.0 commit'inde vardı).
 
 ## 03 · İlgili dosyalar

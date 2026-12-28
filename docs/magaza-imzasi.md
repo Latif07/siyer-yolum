@@ -13,6 +13,7 @@
 5. "APK derle" iş akışını elle başlat. `play-store-aab` adlı çıktı, Play Console'a yüklenecek imzalı pakettir.
 
 Notlar
-- Deneme APK'sı ile mağaza sürümünün imzası farklıdır: mağaza sürümünü kurmadan önce deneme sürümünü kaldırmak gerekir. Önce giriş yapılırsa ilerleme hesaptan geri gelir.
+- AAB, girişsiz «Play sürümü»dür (`tools/make-play-edition.js`): hesap, eşitleme ve Firebase yoktur. Web ve deneme APK'sı değişmez.
+- Deneme APK'sı ile mağaza sürümünün imzası farklıdır: mağaza sürümünü kurmadan önce deneme sürümünü kaldırmak gerekir; Play sürümünde giriş olmadığı için telefondaki ilerleme taşınmaz.
 - Mağaza gizlilik adresi ister: https://latif07.github.io/siyer-yolum/gizlilik.html
-- Android'de Google ile giriş için `com.latif07.siyeryolum` uygulaması Firebase konsolunda ayrıca eklenmelidir; o zamana kadar uygulamada yalnız e-posta ile giriş vardır.
+- Android'de Google ile giriş yalnız deneme APK'sını ilgilendirir (orada yalnız e-posta ile giriş vardır).

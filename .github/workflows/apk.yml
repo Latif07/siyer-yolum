@@ -25,6 +25,7 @@ jobs:
           npx playwright install --with-deps chromium
           node tools/test/smoke.js
           node tools/test/esitleme.js
+          node tools/test/play.js
 
       - name: Uygulama dosyalarını hazırla
         run: mkdir -p proje && cp -r www android-res package.json capacitor.config.json proje/
@@ -74,8 +75,11 @@ jobs:
         working-directory: proje/android
         run: |
           if [ -z "$ANAHTAR" ]; then echo "Mağaza anahtarı yok, AAB atlandı"; exit 0; fi
+          # Play edition (no sign-in, no Firebase); the trial APK above is already built from the unchanged files
+          (cd .. && node ../tools/make-play-edition.js www && npx cap sync android)
           echo "$ANAHTAR" | base64 -d > "$RUNNER_TEMP/magaza.jks"
           ./gradlew bundleRelease --no-daemon -q
+          if unzip -Z1 app/build/outputs/bundle/release/app-release.aab | grep -E 'assets/public/(js/(bulut|firebase)|hesap-sil)'; then echo "Play paketinde giriş dosyası var"; exit 1; fi
           jarsigner -keystore "$RUNNER_TEMP/magaza.jks" -storepass:env SIFRE -keypass:env SIFRE app/build/outputs/bundle/release/app-release.aab "$TAKMA_AD" > /dev/null
           jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified"
           rm "$RUNNER_TEMP/magaza.jks"

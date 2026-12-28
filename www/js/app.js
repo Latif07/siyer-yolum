@@ -26,6 +26,7 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
+  const ACCOUNTS = window.EDITION !== 'play'; // the Play build has no sign-in (tools/make-play-edition.js)
   const EŞ = ['mod', 'tema', 'renk', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
   const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], renk: ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak', 'yesil'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
@@ -77,7 +78,7 @@
   });
   function hesapBaslat() {
     let girisli = false; try { girisli = localStorage.getItem(ANAHTAR + '.bulut') === '1'; } catch (e) { }
-    if (!girisli) return;
+    if (!girisli || !ACCOUNTS) return;
     if (HESAP.birak) HESAP.birak();
     bulutYukle(B => { HESAP.birak = B.dinle(u => {
       const ilk = !HESAP.u && u; HESAP.u = u;
@@ -396,7 +397,7 @@
   // Ana ekran: girişsiz yetişkine giriş daveti (kapatılırsa 7 gün sonra tekrar çıkar)
   function girisDavet() {
     // nothing to lose yet: do not ask a first-day user to sign in before the first finished lesson
-    if (HESAP.u || cocuk() || !Object.keys(S.biten).length) return '';
+    if (!ACCOUNTS || HESAP.u || cocuk() || !Object.keys(S.biten).length) return '';
     const g = S.girisGizle ? new Date(S.girisGizle) : null; if (g && Date.now() - g.getTime() < 7 * 864e5) return '';
     return `<section class="kart giris-davet"><h2>${T('İlerlemen kaybolmasın', 'Keep your progress safe')}</h2><p class="soluk" style="margin:0 0 12px">${T('Giriş yap; derslerin, yıldızların ve serin her cihazında seninle olsun.', 'Sign in so your lessons, stars and streak follow you on every device.')}</p><button class="btn" id="giris-ac">${T('Giriş yap', 'Sign in')}</button><button class="btn ikincil" id="giris-gizle">${T('Şimdi değil', 'Not now')}</button></section>`;
   }
@@ -916,9 +917,9 @@
   EKRAN.profil = function () {
     const sil = EKRAN.profil._sil, yaz = p => { try { localStorage.setItem(PROFIL_K, JSON.stringify(p)); return true; } catch (e) { toast(T('Telefona kaydedilemedi', 'Could not save on this phone')); return false; } };
     const satir = (id, ad, alt) => { const on = id === (aktifP ? aktifP.id : ''); return `<div class="pro"><button class="bolum" data-p="${esc(id)}" ${on ? 'aria-current="true"' : ''}><span class="ikon">${id ? IKON.cocuk : IKON.ben}</span><span class="bad">${esc(ad)}<small>${on ? T('Şu an açık', 'Open now') : alt}</small></span>${on ? IKON.tik : ''}</button>${id && !aktifP ? `<button class="psil" data-psil="${esc(id)}" aria-label="${T(esc(ad) + ' profilini sil', 'Delete profile ' + esc(ad))}">${sil === id ? T('Emin misin?', 'Sure?') : IKON.sil}</button>` : ''}</div>`; };
-    app.innerHTML = `${ust(T('Kim öğreniyor?', 'Who is learning?'), true)}<main>${satir('', T('Asıl profil', 'Main profile'), T('Yetişkin; hesaba bağlanabilir', 'Adult; can be linked to an account'))}${PROFIL.l.map(p => satir(p.id, p.ad, T('Çocuk profili', 'Child profile'))).join('')}
+    app.innerHTML = `${ust(T('Kim öğreniyor?', 'Who is learning?'), true)}<main>${satir('', T('Asıl profil', 'Main profile'), ACCOUNTS ? T('Yetişkin; hesaba bağlanabilir', 'Adult; can be linked to an account') : T('Yetişkin', 'Adult'))}${PROFIL.l.map(p => satir(p.id, p.ad, T('Çocuk profili', 'Child profile'))).join('')}
       ${aktifP ? '' : PROFIL.l.length < 6 ? `<form class="kart" id="pro-form" style="margin-top:16px"><h2>${T('Çocuk ekle', 'Add a child')}</h2><label for="pro-ad" class="soluk">${T('Takma ad', 'Nickname')}</label><input id="pro-ad" class="alan" maxlength="16" required autocomplete="off" style="margin:6px 0 10px"><button class="btn" type="submit">${T('Ekle ve aç', 'Add and open')}</button></form>` : ''}
-      <p class="soluk kucukyazi">${T('Çocuk profilleri yalnız bu telefonda durur; hesaba eşitlenmez. Uygulama kaldırılırsa silinir.', 'Child profiles stay only on this phone and are not synced to the account. They are deleted if the app is removed.')}</p></main>`;
+      <p class="soluk kucukyazi">${ACCOUNTS ? T('Çocuk profilleri yalnız bu telefonda durur; hesaba eşitlenmez. Uygulama kaldırılırsa silinir.', 'Child profiles stay only on this phone and are not synced to the account. They are deleted if the app is removed.') : T('Çocuk profilleri yalnız bu telefonda durur. Uygulama kaldırılırsa silinir.', 'Child profiles stay only on this phone. They are deleted if the app is removed.')}</p></main>`;
     const ac = id => { kaydetYerel(); if (yaz({ aktif: id, l: PROFIL.l })) location.reload(); };
     app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const id = b.dataset.p; if (id === (aktifP ? aktifP.id : '')) return; if (aktifP && !id) git('kapi', () => ac('')); else ac(id); });
     app.querySelectorAll('[data-psil]').forEach(b => b.onclick = () => { const id = b.dataset.psil; if (sil !== id) { EKRAN.profil._sil = id; return ciz(); } EKRAN.profil._sil = ''; const l = PROFIL.l.filter(p => p.id !== id); if (yaz({ aktif: '', l })) { PROFIL.l = l; try { localStorage.removeItem(pAnahtar(id)); } catch (e) { } ciz(); toast(T('Profil silindi', 'Profile deleted')); } });
@@ -937,7 +938,7 @@
   EKRAN.ben = function () {
     const sifirlaOnay = EKRAN.ben._onay;
     if (cocuk() && !EBV) {
-      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}${favoriKarti()}<section class="kart"><h2>${T('Rengini seç', 'Pick your colour')}</h2>${renkSecimi()}</section>${rozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
+      app.innerHTML = `${ust(T('Ben', 'Me'), false)}<main>${ozetKarti()}${favoriKarti()}<section class="kart"><h2>${T('Rengini seç', 'Pick your colour')}</h2>${renkSecimi()}</section>${rozetKarti()}<button class="bolum" id="ebv"><span class="ikon">${IKON.degis}</span><span class="bad">${T('Ebeveyn bölümü 🔒', 'Parent area 🔒')}</span></button><p class="soluk kucukyazi">${ACCOUNTS ? T('Dil, mod, hesap, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, account, lesson limit and progress summary are here; a quick sum is asked to open it.') : T('Dil, mod, ders süresi ve ilerleme özeti burada; açmak için işlem sorulur.', 'Language, mode, lesson limit and progress summary are here; a quick sum is asked to open it.')}</p></main>`;
       renkBagla();
       $('#ebv').onclick = () => git('kapi', () => { EBV = true; ciz(); });
       app.querySelectorAll('[data-ders]').forEach(b => b.onclick = () => git('ders', b.dataset.ders));
@@ -951,7 +952,7 @@
       <p class="baslik">${T('Yazı boyutu', 'Text size')}</p>
       <div class="secim" role="group" aria-label="${T('Yazı boyutu', 'Text size')}">${[[100, 'Normal', 'Normal'], [120, 'Büyük', 'Large'], [140, 'Çok büyük', 'Extra large']].map(([v, a, e]) => `<button data-y="${v}" class="${(S.yazi || 100) === v ? 'on' : ''}" style="font-size:${v / 100}rem">${T(a, e)}</button>`).join('')}</div>
       <div style="height:18px"></div>
-      ${aktifP ? '' : hesapKarti()}
+      ${aktifP || !ACCOUNTS ? '' : hesapKarti()}
       <button class="bolum" data-git="profil" style="margin-bottom:14px"><span class="ikon">${IKON.cocuk}</span><span class="bad">${T('Çocuk profilleri', 'Child profiles')}<small>${PROFIL.l.length ? esc(PROFIL.l.map(p => p.ad).join(', ')) : T('Her çocuğun ilerlemesi ayrı tutulsun', 'Keep each child’s progress separate')}</small></span></button>
       ${favoriKarti()}
       ${grup('gorunum', T('Mod ve tema', 'Mode and theme'), T(cocuk() ? 'Çocuk modu' : 'Yetişkin modu', cocuk() ? 'Kids mode' : 'Adult mode'), `${aktifP ? '' : `      <p class="baslik">${T('Görünüm modu', 'Display mode')}</p>
