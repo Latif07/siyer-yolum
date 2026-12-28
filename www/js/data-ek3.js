@@ -1,6 +1,6 @@
-/* ===== EK DERSLER 3: Hz. Hamza, Peygamberimizin ahlâkı, Hz. Hasan (TR + EN) =====
+/* ===== EK DERSLER 3: Hz. Hamza, Benî Kaynukâ, Peygamberimizin ahlâkı, Hz. Hasan (TR + EN) =====
  Kaynaklar: DİA «Muhammed» maddesi kronolojisi ve Siyer Vakfı yazıları (22 Aralık 2026'da okundu); cümleler bizim.
- Benî Kaynukâ yazılmadı: erişilebilen kaynaklarda sebebi ve seyri yok. detay-ek.js'den sonra, app.js'den önce yüklenir. */
+ detay-ek.js'den sonra, app.js'den önce yüklenir. */
 (function () {
   const sonra = (donemId, oncekiId, ders) => { const d = DONEMLER.find(q => q.id === donemId), i = d.dersler.findIndex(x => x.id === oncekiId); d.dersler.splice(i + 1, 0, ders); };
   const SVY = (yol, baslik) => ({ baslik, kisi: 'Siyer Vakfı', sayfa: 'https://siyervakfi.org/' + yol + '/' });
@@ -12,6 +12,15 @@
     'DİA kronolojisi Hz. Hamza’nın müslüman olmasını 616’ya, Hz. Ömer’inkiyle aynı yıla koyar; 615 tarihini veren çalışmalar da vardır.',
     [['Avdan dönüş', 'Hz. Peygamber’in (s.a.v.) amcası Hamza avdan dönerken, Abdullah b. Cüd‘ân’ın âzatlı câriyesi ona Ebû Cehil’in yeğenine hakaret ettiğini haber verdi. Hamza öfkeyle Kâbe’ye gitti, Ebû Cehil’in başına yayıyla vurdu ve onun dininden olduğunu ilân etti.', 'İbn Hişâm, es-Sîre, I, 291-292'], ['Ne duymuştu?', 'Rivayetler ayrıntıda ayrılır: İbn Hişâm’da haberi, hakareti evinden duyan bir câriye verir; bir başka rivayette olay Hz. Ebû Bekir’in dövüldüğü güne bağlanır.', 'DİA; ' + S_MEKKE], ['Tarih', 'DİA kronolojisi Hz. Hamza ile Hz. Ömer’in müslüman olmasını 616 yılında art arda kaydeder.', KRO]],
     [['Hz. Hamza, Peygamberimizin (s.a.v.) nesiydi?', ['Amcası', 'Dedesi', 'Sütbabası'], 0, 'Amcasıydı.'], ['Hz. Hamza, Ebû Cehil’in yaptığını nereden dönerken öğrendi?', ['Avdan', 'Suriye’ye yaptığı ticaretten', 'Habeşistan’dan'], 0, 'Avdan dönerken öğrendi.']]));
+
+  // Benî Kaynukâ: sebep ve seyir İbn Hişâm, II, 47-49 (28 Aralık 2026'da okundu); şehirden çıkarılması DİA ve Siyer Vakfı.
+  const IH_KAY = 'İbn Hişâm, es-Sîre, II, 47-49';
+  sonra('medine', 'bedir', L('kaynuka', 'Benî Kaynukâ Olayı', '624',
+    'Medine’de birlikte yaşamak için söz verilmişti. Benî Kaynukâ kabilesi bu sözü bozunca aralarında kavga çıktı ve sonunda şehirden ayrıldılar.',
+    [['🛍️', 'Kaynukâ çarşısı', 'Kaynukâoğulları kuyumculuk yapardı. Medine’de kendi çarşıları vardı.'], ['⚖️', 'Bozulan söz', 'Çarşıda bir hanıma kötü davranıldı. Bu yüzden büyük bir kavga çıktı.'], ['🏰', 'Kuşatma', 'Müslümanlar kalelerini on beş gün kuşattı. Sonra canları bağışlandı.']],
+    'Benî Kaynukâ, Medine’deki üç büyük yahudi kabilesinden biriydi. Bedir ile Uhud arasında antlaşmayı bozdu; on beş gece süren kuşatmanın ardından teslim oldu ve Medine’den çıkarıldı.',
+    [['Çarşıdaki uyarı', 'Hz. Peygamber (s.a.v.) Bedir’den sonra onları kendi çarşılarında topladı ve İslâm’a çağırdı. Bedir’i küçümseyip savaşa hazır olduklarını söylediler. İbn İshak’ın naklettiğine göre antlaşmayı ilk bozan yahudi kabilesi onlardı.', IH_KAY], ['Kuyumcu dükkânındaki olay', 'Çarşıya mal getiren bir hanım, bir kuyumcunun yanında otururken çirkin bir hakarete uğradı. Yardıma koşan bir müslüman kuyumcuyu öldürdü, oradakiler de onu öldürdü; çatışma böyle başladı.', IH_KAY], ['Kuşatma ve sonuç', 'Kuşatma on beş gece sürdü. Teslim olduklarında müttefikleri Abdullah b. Übey ısrarla bağışlanmalarını istedi; Hz. Peygamber (s.a.v.) canlarını bağışladı.', IH_KAY], ['Tarih', 'Kronolojide Benî Kaynukâ Gazvesi hicretin 2. yılı Şevval ayına (Nisan 624) konur.', KRO]],
+    [['Kaynukâoğulları hangi işle tanınırdı?', ['Kuyumculuk', 'Gemicilik', 'Çobanlık'], 0, 'Kuyumculuk yapar, Medine’de kendi çarşılarını işletirlerdi.'], ['Benî Kaynukâ olayı hangi iki savaşın arasında oldu?', ['Bedir ile Uhud', 'Uhud ile Hendek', 'Hayber ile Mûte'], 0, 'Bedir ile Uhud arasında oldu.']]));
 
   sonra('aile', 'iliskiler', L('ahlak', 'Peygamberimizin Ahlâkı ve Günlük Hayatı', 'Konu',
     'Peygamberimiz (s.a.v.) güler yüzlü ve nazikti. Evinde kendi işini kendisi yapardı.',
@@ -27,11 +36,12 @@
     [['Doğumu', 'Hicretin 3. yılında doğdu; DİA kronolojisi Şâban ile 15 Ramazan (1 Mart 625) tarihlerini birlikte verir. Adını Hz. Peygamber (s.a.v.) koymuştur.', KRO + '; ' + S_HASAN], ['Halife seçilmesi', 'Hz. Ali’den sonra Kûfe’de ona ilk biat eden Kays b. Sa‘d oldu; birkaç gün içinde binlerce kişi biat etti.', S_HASAN], ['Antlaşma', 'Cemâziyelevvel 41’de (Eylül 661) hilâfeti Hz. Muâviye’ye bıraktı. Kardeşi Hz. Hüseyin’in de aralarında olduğu yakınları buna karşı çıktı, fakat o kararından dönmedi.', S_HASAN]],
     [['Hz. Hasan’ın hilâfeti bıraktığı hicrî 41. yıla ne ad verilir?', ['Birlik yılı', 'Hüzün yılı', 'Heyetler yılı'], 0, '“Âmü’l-cemâa”, yani birlik yılı.'], ['Hz. Hasan hilâfeti neden bıraktı?', ['Müslümanların kanı dökülmesin diye', 'Ticaretle uğraşmak istediği için', 'Habeşistan’a hicret edeceği için'], 0, 'Müslümanlar arasında daha fazla kan dökülmemesi için.']]));
 
-  Object.assign(BOLUM_NO, { hamza: 6, ahlak: 0, hasan: 0 });
+  Object.assign(BOLUM_NO, { hamza: 6, kaynuka: 10, ahlak: 0, hasan: 0 });
   DONEMLER.forEach(d => d.dersler.forEach(x => { if (BOLUM_NO[x.id]) x.bolum = BOLUM_NO[x.id]; }));
-  Object.assign(HARITA, { hamza: { yer: ['mekke'] }, hasan: { yer: ['medine', 'kufe'].filter(y => YERLER[y]) } });
+  Object.assign(HARITA, { hamza: { yer: ['mekke'] }, kaynuka: { yer: ['medine'] }, hasan: { yer: ['medine', 'kufe'].filter(y => YERLER[y]) } });
   Object.assign(DUSUN, {
     hamza: ['Haksızlığa uğrayan birinin yanında durmak neden önemlidir?', 'Why does it matter to stand beside someone who is wronged?'],
+    kaynuka: ['Bir tartışma çıktığında kavgayı büyütmemek için ne yapabiliriz?', 'When an argument starts, what can we do so that it does not grow?'],
     ahlak: ['Bugün evde kendi başına yapabileceğin bir iş var mı?', 'Is there a chore at home you could do by yourself today?'],
     hasan: ['Barış için bir hakkından vazgeçmek sence neden zordur?', 'Why might it be hard to give up a right for the sake of peace?']
   });
@@ -41,6 +51,12 @@
       'Hamza’nın müslüman oluşu, Hz. Ömer’inkiyle birlikte müslümanların durumunu değiştirdi. DİA, Kureyş’in boykot kararını bu iki olaydan sonraki bir gelişme olarak anlatır. DİA kronolojisi ikisini de 616’ya koyar; Siyer Vakfı’nda yayımlanan bir kronoloji çalışması ise Hamza için 615 yılını verir.',
       'Hicretten sonra ilk askerî birliklerden biri onun komutasında yola çıktı (Îs / Sîfülbahr Seriyyesi, Ramazan 1 / Mart 623). Bedir’de Hz. Ali ve Ubeyde b. Hâris’le birlikte teke tek dövüşenlerdendi. Uhud’da şehit düştü (625).'],
       dia: [DIA('muhammed', 'Muhammed')], sv: [SVY('nubuvvetten-sonra-mekke-donemi-ii', 'Nübüvvetten Sonra Mekke Dönemi -II-'), SVY('hz-peygamberin-sas-akrabalari-ve-bu-baglarin-islami-davete-etkisi', 'Hz. Peygamber’in Akrabaları ve Bu Bağların İslamî Davete Etkisi')] },
+    kaynuka: { metin: [
+      'Medine’de Benî Kaynukâ, Benî Nadîr ve Benî Kurayza adlı üç büyük yahudi kabilesi yaşıyordu. Kaynukâoğulları kuyumculukla uğraşır, kendi pazarlarını işletirdi; Araplardan Hazrec kabilesiyle ittifak hâlindeydiler.',
+      'Medine sözleşmesinde dış saldırıya karşı yardımlaşma, birbirine ihanet etmeme ve herkesin kendi dinini yaşaması gibi hükümler vardı. İbn İshak, Benî Kaynukâ’nın bu düzeni bozan ilk yahudi kabilesi olduğunu ve olayın Bedir ile Uhud arasında yaşandığını nakleder.',
+      'Kuşatmadan sonra Hazrecli Abdullah b. Übey, eski müttefikleri için Hz. Peygamber’in (s.a.v.) zırhının yakasını tutup ısrar etti. Yine Hazrec’ten Ubâde b. Sâmit ise onlarla ittifakını bıraktığını açıkladı. Hz. Peygamber (s.a.v.) sonunda onları bağışladı. İbn Hişâm’ın metninde yerleşecekleri yer anlatılmaz; DİA ve Siyer Vakfı yazıları Medine’den çıkarıldıklarını belirtir.',
+      'Bu olay bir kabilenin antlaşmayı bozmasıyla ilgilidir; bir dinin bütün mensuplarına mal edilemez. Kur’an, Ehl-i kitap için “Hepsi bir değildir” buyurur (Âl-i İmrân 3/113). O sırada Medine’deki öteki yahudi kabileleri yerlerinde kalmıştı.'],
+      dia: [DIA('muhammed', 'Muhammed')], sv: [SVY('hz-peygamber-sas-doneminde-yahudiler', 'Hz. Peygamber Döneminde Yahudiler'), SVY('medine-doneminin-genel-bir-degerlendirmesi-muhammed-emin-yildirim', 'Medine Döneminin Genel Bir Değerlendirmesi')] },
     ahlak: { metin: [
       'Kur’an, Hz. Peygamber’in (s.a.v.) büyük bir ahlâka sahip olduğunu (Kalem 68/4) ve onda müminler için güzel bir örnek bulunduğunu (Ahzâb 33/21) bildirir. Hz. Âişe, ahlâkının Kur’an olduğunu söylemiştir (Müslim, “Müsâfirîn”, 139). Peygamberlikten önce de Mekkeliler ona güvenir, değerli eşyalarını ona emanet ederdi; bu yüzden “el-Emîn” diye tanındı.',
       'İki iş arasında seçim yapması gerektiğinde günah olmadıkça kolay olanı seçerdi (Müslim, “Fedâil”, 77). Çocuğa verilen sözün tutulmasına önem verirdi: bir annenin çocuğunu “Gel, sana bir şey vereceğim” diye çağırdığını duyunca ne vereceğini sormuş, hiçbir şey vermeseydi bunun yalan yazılacağını söylemiştir (Ebû Dâvûd, “Edeb”, 80).',
@@ -64,6 +80,16 @@
       ['Four of the Prophet’s (pbuh) uncles lived to see his prophethood: Abu Lahab, Abu Talib, Hamza and ‘Abbas. The first two did not believe; the last two became Muslims.',
         'Together with ‘Umar’s, Hamza’s acceptance of Islam changed the Muslims’ situation. DİA describes the boycott decision of Quraysh as a development that followed these two events. The DİA chronology places both in 616, while a chronology study published by the Siyer Foundation gives 615 for Hamza.',
         'After the Hijra, one of the first military units set out under his command (the expedition of al-‘Is / Sif al-Bahr, Ramadan 1 / March 623). At Badr he was one of those who fought the duels, together with ‘Ali and ‘Ubayda ibn al-Harith. He was martyred at Uhud (625).']],
+    kaynuka: ['The Banu Qaynuqa Incident',
+      'People in Medina had promised to live together. When the tribe of Banu Qaynuqa broke this promise, a fight broke out, and in the end they left the city.',
+      [['The Qaynuqa market', 'The people of Qaynuqa were goldsmiths. They had their own market in Medina.'], ['A broken promise', 'A woman was treated badly in the market. This led to a big fight.'], ['The siege', 'The Muslims besieged their fort for fifteen days. Then their lives were spared.']],
+      'Banu Qaynuqa was one of the three large Jewish tribes of Medina. They broke the treaty between Badr and Uhud; after a siege of fifteen nights they surrendered and were made to leave Medina.',
+      [['The warning in the market', 'After Badr the Prophet (pbuh) gathered them in their own market and invited them to Islam. They made light of Badr and said they were ready to fight. According to Ibn Ishaq they were the first Jewish tribe to break the treaty.'], ['What happened at the goldsmith’s', 'A woman who had brought goods to the market was subjected to an ugly insult while sitting by a goldsmith. A Muslim who ran to help killed the goldsmith, and those present killed him; so the conflict began.'], ['The siege and its outcome', 'The siege lasted fifteen nights. When they surrendered, their ally ‘Abdullah ibn Ubayy insisted that they be pardoned, and the Prophet (pbuh) spared their lives.'], ['Date', 'The chronology places the expedition against Banu Qaynuqa in Shawwal of the 2nd year of the Hijra (April 624).']],
+      [['What work were the Banu Qaynuqa known for?', ['Goldsmithing', 'Sailing', 'Herding'], 0, 'They were goldsmiths and ran their own market in Medina.'], ['Between which two battles did the Banu Qaynuqa incident happen?', ['Badr and Uhud', 'Uhud and the Trench', 'Khaybar and Mu’ta'], 0, 'It happened between Badr and Uhud.']],
+      ['Three large Jewish tribes lived in Medina: Banu Qaynuqa, Banu al-Nadir and Banu Qurayza. The people of Qaynuqa were goldsmiths and ran their own market; among the Arabs they were allied with the Khazraj.',
+        'The Medina charter included provisions such as helping one another against outside attack, not betraying one another and each group practising its own religion. Ibn Ishaq reports that Banu Qaynuqa were the first Jewish tribe to break this order and that it happened between Badr and Uhud.',
+        'After the siege ‘Abdullah ibn Ubayy of the Khazraj took hold of the collar of the Prophet’s (pbuh) armour and pleaded for his old allies. ‘Ubada ibn al-Samit, also of the Khazraj, declared that he had given up his alliance with them. In the end the Prophet (pbuh) pardoned them. Ibn Hisham’s text does not say where they settled; DİA and articles by the Siyer Foundation state that they were made to leave Medina.',
+        'This incident is about one tribe breaking a treaty; it cannot be blamed on all the followers of a religion. The Qur’an says of the People of the Book, “They are not all the same” (3:113). The other Jewish tribes of Medina stayed where they were at that time.']],
     ahlak: ['The Prophet’s Character and Daily Life',
       'The Prophet (pbuh) was cheerful and kind. At home he did his own work himself.',
       [['A cheerful face', 'He treated everyone with a smile and gentle words.'], ['At home', 'He cleaned his clothes and milked his sheep.'], ['At the table', 'He never found fault with food, and he thanked God after eating.']],

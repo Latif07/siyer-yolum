@@ -1,6 +1,6 @@
 # Hocaya sorulacaklar
 
-Siyer Yolum, Peygamberimizin (s.a.v.) hayatını ve dört halife dönemini 55 kısa derste anlatan ücretsiz bir uygulamadır; çocuk ve yetişkin modu vardır. Metinler TDV İslâm Ansiklopedisi'ne (DİA) göre yazıldı, ancak **bir ilim ehlinin kontrolünden henüz geçmedi**. Uygulama: https://latif07.github.io/siyer-yolum/
+Siyer Yolum, Peygamberimizin (s.a.v.) hayatını ve dört halife dönemini 56 kısa derste anlatan ücretsiz bir uygulamadır; çocuk ve yetişkin modu vardır. Metinler TDV İslâm Ansiklopedisi'ne (DİA) göre yazıldı, ancak **bir ilim ehlinin kontrolünden henüz geçmedi**. Uygulama: https://latif07.github.io/siyer-yolum/
 
 Her maddenin altına kısa bir cevap yeterlidir: **uygun**, **değişsin** (nasıl) ya da **çıkarılsın**.
 

@@ -80,7 +80,8 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   const bozuk = await sayfa.evaluate(() => window.SY.TUM.filter(e => e.x.cocuk.olaylar.some(o => !o.b || !o.m || !/\p{Extended_Pictographic}/u.test(o.e || ''))).map(e => e.x.id));
   if (bozuk.length) hatalar.push('çocuk olay kartı eksik: ' + bozuk.join(','));
   // Hassas ders çocuk modunda kapıyla açılır; "Birlikte okuyalım" içeriği açar
-  await sayfa.evaluate(() => { window.SY.S.mod = 'cocuk'; window.SY.sekme('ana'); window.SY.git('ders', 'uhud'); });
+  // (kurayza: hikâyesi olmayan hassas ders; hikâye denetimi ötekilerin kapısını açmış olur)
+  await sayfa.evaluate(() => { window.SY.S.mod = 'cocuk'; window.SY.sekme('ana'); window.SY.git('ders', 'kurayza'); });
   if (!(await sayfa.$('#birlikte'))) hatalar.push('hassas ders kapısı yok');
   else { await sayfa.click('#birlikte'); if (!(await sayfa.$('#ileri'))) hatalar.push('birlikte okuyalım dersi açmadı'); }
   // Yanlış cevap sonrası tekrar kutusu dolar ve tekrar ekranı çalışır

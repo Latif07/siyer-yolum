@@ -114,7 +114,7 @@ test('at most six child profiles; storage that refuses is reported', async () =>
 
 test('damaged stored data does not stop the app', async () => {
   const page = await visit({ storage: { 'siyer-yolum.v1': '{broken', 'siyer-yolum.profiller': '{broken', 'siyer-yolum.hatir': '{broken' } });
-  assert.match(await text(page), /0\/55 ders/, 'starts with empty progress');
+  assert.match(await text(page), /\b0\/\d+ ders/, 'starts with empty progress');
 });
 
 test('privacy page is shown in the chosen language, or says it cannot', async () => {

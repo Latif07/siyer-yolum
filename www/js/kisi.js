@@ -70,7 +70,7 @@ const KRONO = [
   ['624', 'Ramazan orucunun farz kılınması', 'Fasting in Ramadan becomes obligatory', ''],
   ['624', 'Bedir Gazvesi', 'The Battle of Badr', 'bedir'],
   ['624', 'İlk ramazan bayramı', 'The first Eid al-Fitr', ''],
-  ['624', 'Benî Kaynukā‘ Gazvesi', 'The expedition against Banu Qaynuqa', ''],
+  ['624', 'Benî Kaynukā‘ Gazvesi', 'The expedition against Banu Qaynuqa', 'kaynuka'],
   ['624', 'Hz. Ali ile Hz. Fâtıma’nın evlenmesi', '‘Ali and Fatima marry', 'cocuklar'],
   ['625', 'Hz. Hasan’ın doğumu', 'Birth of Hasan', 'hasan'],
   ['625', 'Uhud Gazvesi; Hz. Hamza’nın şehit düşmesi', 'The Battle of Uhud; martyrdom of Hamza', 'uhud'],
