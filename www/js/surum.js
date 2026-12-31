@@ -1,7 +1,10 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.4';
+  const SURUM = '0.4.5';
   const LISTE = [
+    { s: '0.4.5', t: '2026-12-31', l: [
+      'Ben sekmesinde «Yorum yaz»: görüşünü ve isteğini bize gönder',
+    ] },
     { s: '0.4.4', t: '2026-12-28', l: [
       'Medine dönemi ve dört halife dersleriyle birlikte 31 derse daha «olayın hikâyesi» eklendi; artık 48 derste var',
       'Yeni ders: Benî Kaynukâ Olayı',
