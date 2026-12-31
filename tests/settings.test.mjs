@@ -172,3 +172,24 @@ test('Android: the hardware back button minimises on home; no printing or Google
   await go(page, 'ben');
   assert.equal(await page.locator('#google').count(), 0);
 });
+
+test('comments: an empty one is refused, a failed one is kept, a sent one names the app', async () => {
+  const page = await settings({ state: {} });
+  const sent = []; let status = 403;
+  await page.route('https://firestore.googleapis.com/**', (r) => { sent.push(r.request().postDataJSON().writes[0].update.fields); return r.fulfill({ status, json: {}, headers: { 'access-control-allow-origin': '*' } }); });
+  await page.click('#yorumYaz');
+  await page.click('.lt-fb .fb-go');
+  assert.match(await page.textContent('.lt-fb .fb-say'), /Önce/);
+  assert.equal(sent.length, 0);
+  await page.fill('.lt-fb textarea', 'Deneme yorumu');
+  await page.click('.lt-fb .fb-go');
+  await page.waitForSelector('.lt-fb .fb-say.bad');
+  assert.equal(await page.inputValue('.lt-fb textarea'), 'Deneme yorumu'); // kept when sending fails
+  status = 200;
+  await page.click('.lt-fb .fb-go');
+  await page.waitForSelector('.lt-fb .fb-say.good');
+  assert.deepEqual([sent.at(-1).app.stringValue, sent.at(-1).text.stringValue], ['Siyer Yolum', 'Deneme yorumu']);
+  await page.click('.lt-fb .fb-x');
+  assert.equal(await page.locator('.lt-fb').count(), 0);
+  assert.match(sent.at(-1).info.stringValue, /^\d+\.\d+/, 'the version is sent');
+});
