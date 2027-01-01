@@ -1,5 +1,6 @@
 // "Yorum yaz" window, the same file in every LT Digital app.
 // <script src="feedback.js" data-app="App name" data-version="1.0"></script>, then any element with [data-feedback] opens it.
+// window.ltFeedback({ about, title, intro }): a window for one subject; about is written above the sent message.
 // data-adult: a sum is asked first (apps for children). The comment is only sent to the developer; nobody can read it from the app.
 (function () {
   'use strict';
@@ -50,6 +51,8 @@
   }
   function open(options = {}) {
     if (document.querySelector('dialog.lt-fb')) return;
+    const about = options.about || '';
+    if ((draft.about || '') !== about) draft = { text: '', name: draft.name, about };   // an unsent text stays with its own subject
     style();
     const T = language(options.lang), box = el('dialog', { className: 'lt-fb' }), shut = () => { box.close(); box.remove(); };
     const say = el('p', { className: 'fb-say' }); say.setAttribute('role', 'status');
@@ -59,7 +62,7 @@
     box.setAttribute('aria-labelledby', 'lt-fb-title');
 
     const form = () => {
-      const text = el('textarea', { maxLength: 1500, value: draft.text, oninput: () => { draft.text = text.value; tell(''); } });
+      const text = el('textarea', { maxLength: 1500 - (about ? about.length + 1 : 0), value: draft.text, oninput: () => { draft.text = text.value; tell(''); } });
       const name = el('input', { maxLength: 60, value: draft.name, autocomplete: 'name', oninput: () => { draft.name = name.value; } });
       const go = el('button', { type: 'submit', className: 'fb-go', textContent: T.send });
       const f = el('form', { noValidate: true, onsubmit: async e => {
@@ -67,11 +70,11 @@
         if (!text.value.trim()) { tell(T.empty, 'bad'); return text.focus(); }
         if (!navigator.onLine) return tell(T.offline, 'bad');
         go.disabled = true; go.textContent = T.sending; tell('');
-        try { await send({ text: text.value.trim(), name: name.value.trim(), app: options.app, version: options.version }); draft = { text: '', name: name.value }; text.value = ''; tell(T.done, 'good'); }
+        try { await send({ text: (about ? about + '\n' : '') + text.value.trim(), name: name.value.trim(), app: options.app, version: options.version }); draft = { text: '', name: name.value, about }; text.value = ''; tell(T.done, 'good'); }
         catch (err) { tell(T.failed, 'bad'); }
         go.disabled = false; go.textContent = T.send;
       } }, el('label', {}, T.message, text), el('label', {}, T.name, name), go, say, el('p', { className: 'fb-note', textContent: T.note }));
-      box.replaceChildren(head(T.title), el('p', { textContent: T.intro }), f); text.focus();
+      box.replaceChildren(head(options.title || T.title), el('p', { textContent: options.intro || T.intro }), f); text.focus();
     };
     const gate = () => {
       const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
