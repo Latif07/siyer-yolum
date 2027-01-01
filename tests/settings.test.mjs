@@ -193,3 +193,25 @@ test('comments: an empty one is refused, a failed one is kept, a sent one names 
   assert.equal(await page.locator('.lt-fb').count(), 0);
   assert.match(sent.at(-1).info.stringValue, /^\d+\.\d+/, 'the version is sent');
 });
+
+test('a mistake in a lesson is reported with the lesson name; the kids mode does not offer it', async () => {
+  const page = await settings({ state: {} });
+  const sent = [];
+  await page.route('https://firestore.googleapis.com/**', (r) => { sent.push(r.request().postDataJSON().writes[0].update.fields); return r.fulfill({ status: 200, json: {}, headers: { 'access-control-allow-origin': '*' } }); });
+  await page.click('#yorumYaz');
+  await page.fill('.lt-fb textarea', 'Genel yorum');
+  await page.click('.lt-fb .fb-x');
+  await push(page, 'ders', 'fil');
+  await page.click('#reportError');
+  assert.match(await page.textContent('.lt-fb h2'), /yanlış/);
+  assert.equal(await page.inputValue('.lt-fb textarea'), ''); // the general comment does not slip into the report
+  await page.fill('.lt-fb textarea', 'Tarih yanlış');
+  await page.click('.lt-fb .fb-go');
+  await page.waitForSelector('.lt-fb .fb-say.good');
+  const title = await page.textContent('.ders-baslik');
+  assert.equal(sent.at(-1).text.stringValue, `[fil] ${title}\nTarih yanlış`);
+  await page.click('.lt-fb .fb-x');
+  const kids = await visit({ state: { mod: 'cocuk' } });
+  await push(kids, 'ders', 'fil');
+  assert.equal(await kids.locator('#reportError').count(), 0);
+});

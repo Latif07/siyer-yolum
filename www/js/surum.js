@@ -1,7 +1,11 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.5';
+  const SURUM = '0.4.6';
   const LISTE = [
+    { s: '0.4.6', t: '2027-01-01', l: [
+      'Her dersin sonunda «Bu derste yanlış var»: gördüğün yanlışı ders adıyla birlikte bize gönder',
+      'Âyet başlığına dokunmak kolaylaştı',
+    ] },
     { s: '0.4.5', t: '2026-12-31', l: [
       'Ben sekmesinde «Yorum yaz»: görüşünü ve isteğini bize gönder',
     ] },

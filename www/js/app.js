@@ -525,7 +525,7 @@
       <button class="btn" id="ileri">${T(sn ? 'İleri' : 'Bitir', sn ? 'Next' : 'Finish')} ${ik('ileri')}</button>
       ${cocuk() && SIRALI.includes(id) ? `<button class="btn ikincil" id="oyun">🎮 ${T('Olayları sırala', 'Put the events in order')}</button>` : ''}
       ${cocuk() && CIZIM_C[id] ? `<button class="btn ikincil" id="boya">🖍️ ${T('Resmi boya', 'Colour the picture')}</button>` : ''}
-      <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${!cocuk() && !yerliMi() ? `<button class="btn ikincil" id="yazdir">${T('Yazdır: özet ve soru kâğıdı', 'Print: summary and quiz sheet')}</button>` : ''}${kaynaklar(id)}</main>${actionBar(sn)}`;
+      <button class="btn ikincil" id="soru">${T(cocuk() ? 'Soruları çözelim' : 'Kısa soruları çöz', cocuk() ? 'Let’s solve the questions' : 'Take the short quiz')}</button>${!cocuk() && !yerliMi() ? `<button class="btn ikincil" id="yazdir">${T('Yazdır: özet ve soru kâğıdı', 'Print: summary and quiz sheet')}</button>` : ''}${kaynaklar(id)}${cocuk() ? '' : `<button class="report-error" id="reportError">${T('Bu derste yanlış var', 'Report a mistake in this lesson')}</button>`}</main>${actionBar(sn)}`;
     // İleri: soruları beklemeden bir sonraki derse geçer; sorular isteğe bağlı.
     // Ders birkaç saniyede geçildiyse okunmuş sayılmaz, önce sorulur.
     if (OKUMA_BAS.id !== id) OKUMA_BAS = { id, t: Date.now() };
@@ -547,6 +547,8 @@
     const info = $('#s-bilgi'); if (info) info.addEventListener('toggle', updateReadingBar);
     updateReadingBar();
     if ($('#ayet-ses')) $('#ayet-ses').onclick = () => sesCal(id);
+    if ($('#reportError')) $('#reportError').onclick = () => window.ltFeedback({ version: SURUM_BILGI.SURUM, adult: !!aktifP, about: `[${id}] ${x.baslik}`,
+      title: T('Bu derste yanlış var', 'Report a mistake'), intro: x.baslik + ': ' + T('yanlış olan cümleyi ve biliyorsan doğrusunu yaz.', 'write the wrong sentence and, if you know it, the correct one.') });
     if ($('#boya')) $('#boya').onclick = () => git('boyama', id);
     if ($('#yazdir')) $('#yazdir').onclick = () => git('yazdir', id);
     const oy = $('#oyun'); if (oy) oy.onclick = () => git('oyun', id);

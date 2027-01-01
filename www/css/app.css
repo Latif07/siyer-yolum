@@ -58,6 +58,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 24px; }
 .btn.acik { background: #fff; color: var(--ana); }
 .btn.dar { width: auto; }
 .btn + .btn { margin-top: 10px; }
+.report-error { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 12px; border: 0; background: none; color: var(--soluk); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 #hs-sil:disabled { opacity: .45; }
 .chip { display: inline-block; background: color-mix(in srgb, var(--renk, var(--ana)) 72%, #000); color: #fff; border-radius: 99px; padding: 3px 12px; font-size: .85rem; font-weight: 600; }
 
@@ -155,6 +156,7 @@ body[data-mod="cocuk"] .dugum .no { width: 44px; height: 44px; font-size: 1.1rem
 .donem > summary h2 { position: relative; padding-right: 42px; } .donem > summary h2::after { content: '▾'; position: absolute; right: 16px; top: 12px; opacity: .85; } .donem:not([open]) > summary h2::after { content: '▸'; }
 .sinav-dugum button { border-style: dashed; }
 .ayet > summary, .kaynaklar > summary { cursor: pointer; }
+.ayet > summary { min-height: 44px; line-height: 28px; padding: 8px 0; }
 
 /* ---- Erişilebilirlik (toplantı bulguları): kontrast, dokunma hedefi, okunaklı küçük yazı ---- */
 .ayet h3, .dusun h3 { color: color-mix(in srgb, var(--renk, var(--soluk)) 55%, var(--metin)); }
