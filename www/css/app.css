@@ -367,3 +367,14 @@ body[data-mod="cocuk"] .stops > svg path { stroke: #9a5a1a; }
 :root[data-tema="koyu"] .stops > svg path, :root[data-tema="koyu"] body[data-mod="cocuk"] .stops > svg path { stroke: #c29a5c; }
 :root[data-tema="koyu"] body[data-mod="cocuk"] .ust.home, :root[data-tema="koyu"] body[data-mod="cocuk"] .sky, :root[data-tema="koyu"] body[data-mod="cocuk"] .sky .selam { color: #f5ecd7; }
 :root[data-tema="koyu"] body[data-mod="cocuk"] .ust.home .sag { color: #f5ecd7; background: rgba(255,255,255,.14); }
+
+/* Ramadan plan */
+.ram-card p { margin: 0 0 12px; }
+.ram-all { display: block; width: 100%; min-height: 44px; margin: 8px 0 -8px; border: 0; background: none; color: var(--metin); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.ram-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.ram-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--cizgi); background: none; color: var(--metin); text-align: left; }
+.ram-list .stop-no { background: none; color: var(--ana); border: 2px solid var(--ana); } .ram-list .done .stop-no { background: var(--ana); color: var(--tab-on); }
+.ram-list .stop-text b { font-size: 1rem; } .ram-list .stop-text small { font-size: .85rem; }
+.ram-list .now { border-radius: var(--r); background: var(--kart); box-shadow: 0 0 0 2px var(--ana); padding-inline: 10px; }
+.ram-list .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bugun:has(.ram-all) { margin-bottom: 18px; }

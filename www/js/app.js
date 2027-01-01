@@ -26,7 +26,7 @@
 
   // ------------------------------------------------------------ hesap ve bulut eşitleme (Kur'an Yolum ile aynı giriş)
   const HESAP = { u: null, durum: '', yazTimer: 0 };
-  const EŞ = ['mod', 'tema', 'renk', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT'];
+  const EŞ = ['mod', 'tema', 'renk', 'yazi', 'limit', 'hedef', 'favori', 'gecmis', 'yildiz', 'enSeri', 'dil', 'biten', 'sinav', 'seri', 'tekrar', 'gunluk', 'favSil', 'sifirT', 'ramazan'];
   const AYAR = { mod: ['buyuk', 'cocuk'], tema: ['oto', 'acik', 'koyu'], renk: ['zumrut', 'firuze', 'mavi', 'lavanta', 'gul', 'toprak', 'yesil'], yazi: [100, 120, 140], limit: [1, 2, 3, 5], hedef: [1, 2, 3], dil: ['tr', 'en'] };
   const paket = () => Object.fromEntries(EŞ.map(k => [k, S[k]]));
   function birlestir(u) { // uzaktaki ve yerel ilerleme birleşir; hiçbir şey kaybolmaz
@@ -44,6 +44,7 @@
     const ys = S.sifirT || 0, uzs = u.sifirT || 0;
     if (ys > uzs) return;
     if (uzs > ys) { ilerlemeSil(); S.sifirT = uzs; }
+    ramMerge(u.ramazan);
     Object.assign(S.biten, u.biten || {}, S.biten);
     Object.entries(u.sinav || {}).forEach(([k, v]) => { S.sinav[k] = Math.max(S.sinav[k] || 0, v); });
     if (u.seri && (u.seri.son || '') > (S.seri.son || '')) S.seri = u.seri;
@@ -53,7 +54,7 @@
     Object.entries(u.gecmis || {}).forEach(([k, v]) => { S.gecmis[k] = Math.max(S.gecmis[k] || 0, v); });
     if (u.gunluk && u.gunluk.tarih === gunBugun() && S.gunluk.tarih !== gunBugun()) S.gunluk = u.gunluk;
   }
-  function ilerlemeSil() { S.biten = {}; S.sinav = {}; S.yildiz = {}; S.tekrar = {}; S.gecmis = {}; S.enSeri = 0; S.okuma = null; S.gunluk = { tarih: '', n: 0, devam: 0 }; S.seri = { gun: 0, son: '' }; }
+  function ilerlemeSil() { S.biten = {}; S.sinav = {}; S.yildiz = {}; S.tekrar = {}; S.gecmis = {}; S.enSeri = 0; S.okuma = null; S.gunluk = { tarih: '', n: 0, devam: 0 }; S.seri = { gun: 0, son: '' }; if (S.ramazan) S.ramazan.ok = {}; }
   function bulutYukle(cb) {
     if (window.Bulut) return cb(window.Bulut);
     window.addEventListener('bulut-hazir', () => cb(window.Bulut), { once: true });
@@ -240,7 +241,7 @@
 
   // ------------------------------------------------------------ alt sekme çubuğu
   const SEKME = [['ana', 'bugun', 'Bugün', 'Today'], ['yol', 'yol', 'Yol', 'Path'], ['ben', 'ben', 'Ben', 'Me']];
-  const SEKME_EKRAN = { ana: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', hesapSil: 'ben', gizlilik: 'ben', profil: 'ben', kisiler: 'yol', cizgi: 'yol', boyama: 'yol', yazdir: 'yol' };
+  const SEKME_EKRAN = { ana: 'ana', ramazan: 'ana', yol: 'yol', ders: 'yol', sinav: 'yol', tekrar: 'ana', ben: 'ben', hesapSil: 'ben', gizlilik: 'ben', profil: 'ben', kisiler: 'yol', cizgi: 'yol', boyama: 'yol', yazdir: 'yol' };
   const TAM_EKRAN = ['ders', 'soru', 'ilk'];
   function altMenu(ad) {
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
@@ -441,13 +442,54 @@
     return `<nav class="stops" aria-label="${T('Sıradaki duraklar', 'Next stops')}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M15 0C15 24 82 10 76 40S12 50 20 70s56 12 60 30"/></svg><ol>${list.map(row).join('')}</ol></nav>`;
   }
 
+  // ------------------------------------------------------------ Ramadan plan (ramadan.js): one lesson a day, opt-in
+  // S.ramazan = { y, on, t, ok: { lessonId: 1 } }; lessons finished before the plan are counted only when read again
+  const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  /** The plan as seen on a day: day is 1-30 (0 or less: before Ramadan). Null outside the season: ten days before until two days after the 30th lesson. */
+  function ramadan(date = gunBugun()) {
+    for (const r of RAMADANS) { const day = daysBetween(r.from, date) + 1; if (day > -10 && day <= RAMADAN_PLAN.length + 2) return Object.assign({ day }, r); }
+    return null;
+  }
+  const ramOn = () => { const r = ramadan(); return r && S.ramazan && S.ramazan.on && S.ramazan.y === r.y ? r : null; };
+  const ramRead = id => { const r = ramadan(); return !!(r && S.ramazan && S.ramazan.y === r.y && S.ramazan.ok[id]); };
+  /** First plan lesson that is due but unread: today's before the missed ones. */
+  function ramDue(day, except) {
+    const due = RAMADAN_PLAN.slice(0, Math.max(0, day)).filter(id => id !== except && !ramRead(id)), today = RAMADAN_PLAN[day - 1];
+    return due.includes(today) ? today : due[0] || null;
+  }
+  const ramDayName = (r, n) => n <= r.days ? T('Ramazan’ın ' + n + '. günü', 'Day ' + n + ' of Ramadan') : T('Ramazan Bayramı', 'Eid al-Fitr');
+  const ramNote = id => RAMADAN_NOTE[id] ? T(RAMADAN_NOTE[id][0], RAMADAN_NOTE[id][1]) : '';
+  function ramJoin(on) {
+    const r = ramadan(), old = S.ramazan && S.ramazan.y === r.y ? S.ramazan : { ok: {} };
+    S.ramazan = { y: r.y, on, t: Date.now(), ok: old.ok }; kaydet(); if (HATIR.acik && !aktifP) hatirKur(false);
+  }
+  function ramMerge(u) { // other device: what was read adds up, the last join or leave counts
+    if (!u || typeof u !== 'object' || !u.y || !u.ok) return;
+    const m = S.ramazan;
+    if (!m || u.y > m.y) S.ramazan = u;
+    else if (u.y === m.y) S.ramazan = { y: m.y, on: (u.t || 0) > (m.t || 0) ? !!u.on : m.on, t: Math.max(u.t || 0, m.t || 0), ok: Object.assign({}, u.ok, m.ok) };
+  }
+  function ramHero(r) {
+    const n = Math.min(r.day, RAMADAN_PLAN.length), today = RAMADAN_PLAN[n - 1], id = ramDue(n), done = RAMADAN_PLAN.filter(ramRead).length, missed = RAMADAN_PLAN.slice(0, n - 1).filter(i => !ramRead(i)).length;
+    const next = RAMADAN_PLAN[n], left = missed ? T(missed + ' ders seni bekliyor; acelesi yok.', (missed > 1 ? missed + ' lessons are' : 'One lesson is') + ' waiting for you; no hurry.') : '';
+    const title = id === today ? ders(id).x.baslik : id ? T('Bugünün dersi tamam', 'Today’s lesson is done') : done === RAMADAN_PLAN.length ? T('30 dersi de bitirdin, maşallah!', 'You finished all 30 lessons, well done!') : T('Bugünün dersi tamam', 'Today’s lesson is done');
+    const line = id === today ? ramNote(id) || left || T('Bugünkü siyer dersin', 'Your seerah lesson for today') : left || (next ? T('Yarın: ', 'Tomorrow: ') + ders(next).x.baslik : '');
+    return `<section class="bugun"><small class="kicker">${ramDayName(r, n)}</small><h2>${esc(title)}</h2><p>${line ? esc(line) + '<br>' : ''}${done}/${RAMADAN_PLAN.length} ${T('ders okundu', 'lessons read')}</p><div class="ilerle" role="progressbar" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${RAMADAN_PLAN.length}"><i style="width:${done / RAMADAN_PLAN.length * 100}%"></i></div>${id ? `<button class="btn" data-ders="${id}">${id === today ? T('Bugünün dersini oku', 'Read today’s lesson') : esc(ders(id).x.baslik)} ${ik('ileri')}</button>` : ''}<button class="ram-all" data-git="ramazan">${T('30 günün hepsi', 'All 30 days')}</button></section>`;
+  }
+  function ramCard(r) {
+    const wait = 1 - r.day, when = wait > 0 ? T('Ramazan’a ' + wait + ' gün kaldı.', wait + (wait > 1 ? ' days' : ' day') + ' until Ramadan.') : '', on = !!ramOn();
+    return `<section class="kart ram-card"><h2>${T('Ramazan’da siyer: 30 gün, 30 ders', 'Seerah in Ramadan: 30 days, 30 lessons')}</h2><p class="soluk">${when} ${on ? T('Plana katıldın; ilk ders o gün burada olacak.', 'You have joined; the first lesson will be here that day.') : T('Her gün bir ders, doğumdan dört halifeye.', 'One lesson a day, from the birth to the four caliphs.')}</p><button class="btn${on ? ' ikincil' : ''}" data-git="ramazan">${on ? T('Plana bak', 'See the plan') : T('Planı gör', 'See the plan')}</button></section>`;
+  }
+
   // ------------------------------------------------------------ ekranlar
   EKRAN.ana = function () {
+    const ram = ramadan(), ramDays = ramOn() && ram.day >= 1;
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length, sira0 = siradaki(), yarim = S.okuma && ders(S.okuma.id) && !gecti(S.okuma.id) ? ders(S.okuma.id) : null, sira = yarim || sira0;
     const havuzG = TUM.filter(e => gecti(e.x.id) || (sira && e.x.id === sira.x.id)), gun = (havuzG.length ? havuzG : TUM)[Math.floor(Date.parse(gunBugun()) / 864e5) % (havuzG.length || TUM.length)], v = gun.x[S.mod] || gun.x.buyuk, o = v && v.olaylar[0];
     app.innerHTML = `<div class="journey"><header class="ust home"><h1>${T('Siyer Yolum', 'Seerah Path')}</h1>${aktifP ? profilDugme() : modDugme()}</header>
       <div class="sky">${greeting()}<div class="sahne">${bugunSahne()}</div></div><main>
-      ${sira ? bugunHero(sira, yarim, bitti, tum) + nextStops(sira) : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
+      ${ramDays ? ramHero(ram) : sira ? bugunHero(sira, yarim, bitti, tum) + nextStops(sira) : `<section class="kart"><h2>${T('Maşallah!', 'Well done!')}</h2><p class="soluk" style="margin:0">${T('Bütün dersleri bitirdin. Bölüm sınavlarıyla tekrar yapabilirsin.', 'You finished all the lessons. You can review with the section quizzes.')}</p></section>`}
+      ${ram && !ramDays ? ramCard(ram) : ''}
       ${tekrarSorulari().length ? `<section class="kart tekrar-kart"><h2>${T(cocuk() ? 'Dünden hatırlıyor musun?' : 'Tekrar zamanı', cocuk() ? 'Do you remember from before?' : 'Time to review')}</h2><p class="soluk" style="margin:0 0 12px">${T(tekrarSorulari().length + ' kısa soru', tekrarSorulari().length + ' short questions')}</p><button class="btn" id="tekrar-ac">${T('Başla', 'Start')} ${ik('ileri')}</button></section>` : ''}
       ${hedefKarti()}
       ${cocuk() ? cocukSayac() : girisDavet()}
@@ -500,7 +542,7 @@
     return `<details class="detay deck" id="s-kissa" ${cocuk() ? '' : 'open'}><summary>${ik('kitap')} ${T('Daha fazla bilgi: olayın hikâyesi', 'More information: the story')}</summary>${L.map((m, i) => `<p class="page-card story-card">${cardMark(i + 1, L.length)}${esc(m)}</p>`).join('')}<div class="kaynak">${T('Kaynak', 'Source')}: ${esc(k.k[S.dil === 'en' ? 1 : 0])}</div></details>`; };
   EKRAN.ders = function (id) {
     const e = ders(id); if (!e) return geri();
-    const { d, x } = e, v = x[S.mod] || x.buyuk, dt = (typeof DET !== 'undefined' && DET[id]) || {}, sn = sonraki(id);
+    const { d, x } = e, v = x[S.mod] || x.buyuk, dt = (typeof DET !== 'undefined' && DET[id]) || {}, plan = ramOn(), inPlan = plan && plan.day >= 1 && RAMADAN_PLAN.includes(id), due = inPlan && ramDue(plan.day, id), sn = inPlan ? due ? ders(due) : null : sonraki(id);
     if (cocuk() && typeof HASSAS !== 'undefined' && HASSAS.includes(id) && !HASSAS_ONAY[id]) {
       app.innerHTML = `${ust(d.ad, true)}<main style="--renk:${d.renk}"><span class="chip">${esc(TRK(x.yil))}</span><h2 class="ders-baslik">${esc(x.baslik)}</h2>
         <section class="kart nazik"><h2>${T('Bu ders biraz hüzünlü 🤍', 'This lesson is a little sad 🤍')}</h2><p class="soluk">${T('Bir büyüğünle birlikte okumak istersin belki. İstersen sonraki derse geçebilirsin.', 'You may want to read it together with a grown-up. You can also move on to the next lesson.')}</p></section>
@@ -563,7 +605,7 @@
     $('#fav').onclick = () => { if (S.favori[id]) { delete S.favori[id]; (S.favSil = S.favSil || {})[id] = Date.now(); } else S.favori[id] = Date.now(); kaydet(); ciz(); };
     const bo = $('#buyukoku'); if (bo) bo.onclick = () => git('kapi', () => { DET_ACIK[id] = 1; ciz(); });
     app.querySelectorAll('[data-git-s]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.gitS); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); } });
-    $('#soru').onclick = () => { Q = { S: karistir(x.sorular), anahtar: id, ileri: sn, baslik: '', renk: d.renk, k: 0, puan: 0 }; git('soru'); };
+    $('#soru').onclick = () => { Q = { S: karistir(x.sorular), anahtar: id, ileri: sn, home: inPlan, baslik: '', renk: d.renk, k: 0, puan: 0 }; git('soru'); };
   };
 
   // ------------------------------------------------------------ sorular (ders sonu ve bölüm sınavı)
@@ -575,13 +617,15 @@
   function yildizYaz(id, puan, toplam) { const n = puan >= toplam ? 3 : puan > toplam / 2 ? 2 : 1; if (n > (S.yildiz[id] || 0)) S.yildiz[id] = n; }
   function bitir(id) {
     if (!S.biten[id]) { if (S.gunluk.tarih !== gunBugun()) S.gunluk = { tarih: gunBugun(), n: 0, devam: 0 }; S.gunluk.n++; S.gecmis[gunBugun()] = (S.gecmis[gunBugun()] || 0) + 1; }
+    if (ramOn() && RAMADAN_PLAN.includes(id)) S.ramazan.ok[id] = 1;
     S.biten[id] = 1; if (S.okuma && S.okuma.id === id) S.okuma = null; if (!S.yildiz[id]) S.yildiz[id] = 1; serisiYaz(); kaydet(); if (HATIR.acik && !aktifP) hatirKur(false);
   }
   // çocuk modunda günde 3 dersten sonra nazik mola
   const molaMi = () => cocuk() && S.gunluk.tarih === gunBugun() && S.gunluk.n >= (S.limit || 3) && !S.gunluk.devam;
   function sonrakineGit(sn, pop) {
     for (let i = 0; i < pop; i++) yigin.pop();
-    if (sn) git('ders', sn.x.id); else { toast(T('Bütün dersleri bitirdin', 'You finished all the lessons')); sekme('yol'); }
+    const r = ramOn();
+    if (sn) git('ders', sn.x.id); else if (r && r.day >= 1) { if (!ramDue(r.day)) toast(T('Bugünün dersi tamam', 'Today’s lesson is done')); sekme('ana'); } else { toast(T('Bütün dersleri bitirdin', 'You finished all the lessons')); sekme('yol'); }
   }
   function tekrarYaz(q, dogru) {
     if (!q._k) return;
@@ -613,11 +657,11 @@
         ${Q.ileri && (sinavMi || tekrarMi || Q.puan >= 1) ? `<button class="btn" id="sonraki">${T('Sonraki ders', 'Next lesson')}: ${esc(Q.ileri.x.baslik)} ${ik('ileri')}</button>` : ''}
         ${Q.ileri && !sinavMi && !tekrarMi && Q.puan < 1 ? `<button class="btn ikincil" id="sonraki">${T('Şimdilik geç: sonraki ders', 'Skip for now: next lesson')}</button>` : ''}
         ${(sinavMi || Q.puan >= 1) && !tekrarMi ? `<button class="btn ikincil" id="tekrar">${T('Yeniden dene', 'Try again')}</button>` : ''}
-        <button class="btn ikincil" id="yola">${tekrarMi ? T('Ana ekrana dön', 'Back to home') : T('Yola dön', 'Back to the path')}</button></main>`;
+        <button class="btn ikincil" id="yola">${tekrarMi || Q.home ? T('Ana ekrana dön', 'Back to home') : T('Yola dön', 'Back to the path')}</button></main>`;
       const sn = $('#sonraki'); if (sn) sn.onclick = () => sonrakineGit(Q.ileri, 2);
       const tk = $('#tekrar'); if (tk) tk.onclick = () => { Q = Object.assign({}, Q, { S: karistir(Q.S), k: 0, puan: 0, yanlis: [] }); ciz(); window.scrollTo(0, 0); };
       const ok = $('#oku'); if (ok) ok.onclick = () => { geri(); };
-      $('#yola').onclick = () => sekme(tekrarMi ? 'ana' : 'yol');
+      $('#yola').onclick = () => sekme(tekrarMi || Q.home ? 'ana' : 'yol');
       return;
     }
     const q = Q.S[Q.k];
@@ -728,7 +772,8 @@
       for (let g = 0; g < 14; g++) {
         const at = new Date(); at.setDate(at.getDate() + g); at.setHours(sa, dk, 0, 0);
         if (at.getTime() <= Date.now() + 60000 || (g === 0 && S.gecmis[gunBugun()])) continue;
-        l.push({ id: HATIR_ID[g], title: T('Siyer Yolum', 'Seerah Path'), body: metin[g % metin.length], schedule: { at, allowWhileIdle: true }, isExactNotification: false });
+        const r = ramOn() && ramadan(gunYaz(at)), id = r && RAMADAN_PLAN[r.day - 1];
+        l.push({ id: HATIR_ID[g], title: T('Siyer Yolum', 'Seerah Path'), body: id ? ramDayName(r, r.day) + ': ' + ders(id).x.baslik : metin[g % metin.length], schedule: { at, allowWhileIdle: true }, isExactNotification: false });
       }
       if (l.length) await ln.schedule({ notifications: l });
       return true;
@@ -904,6 +949,20 @@
     $('#kara').oninput = e => { const q = nrm(e.target.value.trim()); let n = 0; app.querySelectorAll('.kisi').forEach(k => { const v = k.dataset.ara.includes(q); k.hidden = !v; if (v) n++; }); app.querySelectorAll('.kgrup').forEach(g => { g.hidden = !g.querySelector('.kisi:not([hidden])'); }); $('#kyok').hidden = n > 0; };
     dersBagla();
   };
+  // The whole Ramadan plan; any day can be opened at any time
+  EKRAN.ramazan = function () {
+    const r = ramadan() || Object.assign({ day: 0 }, RAMADANS[RAMADANS.length - 1]), on = !!ramOn(), done = RAMADAN_PLAN.filter(ramRead).length;
+    const date = i => { const d = new Date(r.from + 'T12:00:00'); d.setDate(d.getDate() + i); return d.toLocaleDateString(T('tr-TR', 'en-GB'), { day: 'numeric', month: 'long', weekday: 'short' }); };
+    app.innerHTML = `${ust(T('30 günde siyer', 'Seerah in 30 days'), true)}<main><section class="kart"><p>${T('Her gün bir ders, olayların sırasıyla. Bir gün kaçırırsan sorun değil; ders burada seni bekler.', 'One lesson a day, in the order of events. If you miss a day, that is fine; the lesson waits for you here.')}</p>
+      ${on ? `<b>${done} / ${RAMADAN_PLAN.length}</b> ${T('ders okundu', 'lessons read')}<div class="ilerle" style="margin-bottom:0"><i style="width:${done / RAMADAN_PLAN.length * 100}%"></i></div>` : ramadan() ? `<button class="btn" id="ramJoin">${T('Plana katıl', 'Join the plan')}</button>` : ''}</section>
+      <ol class="ram-list">${RAMADAN_PLAN.map((id, i) => { const ok = ramRead(id), now = r.day === i + 1;
+        return `<li><button data-ders="${id}" class="${ok ? 'done' : ''}${now ? ' now' : ''}" ${now ? 'aria-current="date"' : ''}><span class="stop-no">${ok ? IKON.tik : i + 1}</span><span class="stop-text"><b>${esc(ders(id).x.baslik)}</b><small>${now ? T('Bugün', 'Today') : date(i)}${i >= r.days ? ' · ' + T('Bayram', 'Eid') : ''}${ramNote(id) ? ' · ' + esc(ramNote(id)) : ''}</small>${ok ? `<span class="sr">${T('okundu', 'read')}</span>` : ''}</span></button></li>`; }).join('')}</ol>
+      <p class="soluk kucukyazi">${T('Günler Diyanet takvimine göredir.', 'Days follow the Diyanet calendar; your mosque may start on another day.')}${r.days < 30 ? T(' Bu yıl Ramazan 29 gün; son ders bayramın ilk gününe gelir.', ' Ramadan has 29 days this year, so the last lesson is on the first day of Eid.') : ''}</p>
+      ${on ? `<button class="btn ikincil" id="ramLeave">${T('Plandan ayrıl', 'Leave the plan')}</button>` : ''}</main>`;
+    if ($('#ramJoin')) $('#ramJoin').onclick = () => { ramJoin(true); toast(T('Plana katıldın', 'You joined the plan')); sekme('ana'); };
+    if ($('#ramLeave')) $('#ramLeave').onclick = () => { ramJoin(false); toast(T('Plandan ayrıldın; okudukların duruyor', 'You left the plan; what you read is kept')); ciz(); };
+    dersBagla();
+  };
   // Zaman çizgisi: doğumdan dört halife döneminin sonuna tek liste
   EKRAN.cizgi = function () {
     const DN = [[0, 'Mekke’de çocukluk ve gençlik', 'Childhood and youth in Mecca'], [610, 'Mekke dönemi', 'The Meccan period'], [622, 'Medine dönemi', 'The Medinan period'], [632, 'Dört halife dönemi', 'The four caliphs']];
@@ -998,6 +1057,6 @@
     $('#sifirla').onclick = () => { if (!EKRAN.ben._onay) { EKRAN.ben._onay = 1; ciz(); return; } EKRAN.ben._onay = 0; ilerlemeSil(); S.sifirT = Date.now(); kaydet(); ciz(); toast(T('İlerleme sıfırlandı', 'Progress was reset')); };
   };
 
-  window.SY = { EKRAN, git, sekme, geri, S, get TUM() { return TUM; }, ciz, dilAyarla, durum: () => yigin.slice() };
+  window.SY = { EKRAN, ramMerge, git, sekme, geri, S, get TUM() { return TUM; }, ciz, dilAyarla, durum: () => yigin.slice() };
   temaUygula(); ciz(); hesapBaslat(); if (HATIR.acik && !aktifP) hatirKur(false);
 })();

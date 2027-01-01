@@ -63,6 +63,7 @@ Kural özeti: kaynak/video adresi uydurma; yalnız özgür lisanslı Commons fot
 22. 26 Aralık (`claude/cocuk-hikaye`, **0.4.2 olarak yayınlandı**): beş çocuk dersi (fil, fudul, hacer, hira, gizli) 120-180 kelimelik hikâyeye çevrildi (TR+EN); kaynak Diyanet «Hadislerle İslâm». Yetişkin metni ve sorular aynı. Sahip onayı ve hoca incelemesi bekliyor.
 23. 28 Aralık (0.4.3): kısa geçilen 17 derse "olayın hikâyesi" (`www/js/kissa.js`), iki dil. Çocuk metni zaten hikâye olan beş derste (`b: 1`) yalnız yetişkinde görünür. Kaynak İbn Hişâm (1955 Kahire baskısının OpenITI metni, sayfa numaralı; çeviri bizim); Hz. Hasan Siyer Vakfı yazılarından. Hoca incelemesi bekliyor.
 24. 28 Aralık (0.4.4): 31 derse daha "olayın hikâyesi" (toplam 48) ve **Benî Kaynukâ dersi** (`data-ek3.js`, kaynak İbn Hişâm II, 47-49). Hikâyesi olmayanlar: siyer-ilmi, mekke-toplum, kurayza, esler, cocuklar, iliskiler, ahlak (konu dersleri) ve ridde (kaynak bulunamadı). Hz. Ömer/Osman/Ali Siyer Vakfı yazılarından. Hoca incelemesi bekliyor.
+24. 1 Ocak 2027 (0.4.7, `claude/ramazan-plani`): Ramazan planı. `www/js/ramadan.js` (30 ders, olay sırası; Bedir 17., Fetih 20. gün; her yıl `RAMADANS`'a Diyanet takviminden yeni yıl ekle), `EKRAN.ramazan`, `ramHero`, `S.ramazan` (hesaba eşitlenir). Ana ekranda 10 gün önceden bayrama kadar görünür, katılmak isteğe bağlı; yeni ders metni yok. Test: `tests/ramadan.test.mjs`.
 
 ## 05 · Neleri yanlış yaptık / nerede sıkıntı yaşadık
 | Ne tutmadı | Neden yanlış varsayım |
