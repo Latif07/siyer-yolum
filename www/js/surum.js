@@ -1,7 +1,10 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.6';
+  const SURUM = '0.4.7';
   const LISTE = [
+    { s: '0.4.7', t: '2027-01-01', l: [
+      'Ramazan planı: 30 günde siyer, her gün bir ders. 29 Ocak’ta ana ekranda görünür; istersen katılırsın',
+    ] },
     { s: '0.4.6', t: '2027-01-01', l: [
       'Her dersin sonunda «Bu derste yanlış var»: gördüğün yanlışı ders adıyla birlikte bize gönder',
       'Âyet başlığına dokunmak kolaylaştı',
