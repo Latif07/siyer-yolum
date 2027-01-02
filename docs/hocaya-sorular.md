@@ -2,11 +2,21 @@
 
 Siyer Yolum, Peygamberimizin (s.a.v.) hayatını ve dört halife dönemini 56 kısa derste anlatan ücretsiz bir uygulamadır; çocuk ve yetişkin modu vardır. Metinler TDV İslâm Ansiklopedisi'ne (DİA) göre yazıldı, ancak **bir ilim ehlinin kontrolünden henüz geçmedi**. Uygulama: https://latif07.github.io/siyer-yolum/
 
+**"Kaynakta bulunan"** satırları 2 Ocak 2027'de Diyanet ve DİA yayınları taranarak yazıldı. Bunlar kaynak notudur, bir ilim ehlinin onayı değildir.
+
 Her maddenin altına kısa bir cevap yeterlidir: **uygun**, **değişsin** (nasıl) ya da **çıkarılsın**.
 
 ## A. Öncelikli sorular
 
 **1. "Tala'al-bedru" karşılaması.** Hicret dersinde Medinelilerin Peygamberimizi bu ilâhiyle karşıladığı yazıyor. Bu rivayetin Hicret'e mi, Tebük dönüşüne mi ait olduğu ve sıhhati tartışılır. Metin böyle kalsın mı, "rivayete göre" mi denmeli?
+
+Kaynakta bulunan:
+
+- *Hz. Muhammed’in Hayatı* (Casim Avcı, Mevlâna İdris; DİB Yayınları, Çocuk Kitapları 302, 16. baskı 2025), s. 130-131: mısraları Hicret'te Medine'ye girişte verir, şüphe belirtmez.
+- *Hadislerle İslâm*, c. 7, s. 31: kadın ve çocukların bu şiiri Hicret'te okuduğunu yazar; kaynağı Beyhakî, *Delâilü’n-nübüvve*, V, 266.
+- *Hadislerle İslâm*, c. 4, s. 516: Tebük dönüşünde çocukların Veda Tepesi'nde karşıladığını yazar (Buhârî, Cihâd, 196), şiirden söz etmez.
+- Sıhhat tartışmasını anlatan bir Diyanet/DİA metni bulunamadı. DİA sayfaları açılmadı, yalnız arama özetleri görüldü.
+- **Öneri:** Hicret'te kalsın, yetişkin metninde "rivayete göre" densin. 0.4.10'da böyle yazıldı.
 
 Cevap:
 
@@ -14,31 +24,69 @@ Cevap:
 
 > DİA’ya göre Benî Kurayza, Medine’de kalan son yahudi kabilesiydi ve antlaşmaya göre şehrin savunmasına katılmakla yükümlüydü. Hendek Gazvesi sırasında bu şartı ihlâl etti. Hendek’in ardından kabile kendi topraklarına çekildi; Hz. Peygamber (s.a.v.) onları önce İslâm’a çağırdı, kabul etmeyince teslim olmalarını istedi. Bu teklif de kabul görmeyince kuşatma başladı.
 >
-> Kuşatma kaynaklarda on beş veya yirmi beş gün sürdü denir. Sonunda Kurayzalılar, eski müttefikleri Evs kabilesinden Sa‘d b. Muâz’ın vereceği hükme razı oldular. Sa‘d, savaşabilecek durumdakilerin öldürülmesine, kadın ve çocukların esir edilmesine, mallarının ganimet sayılmasına karar verdi. DİA bu kararın yahudilerin kutsal kitabındaki hükme (Tesniye 20/10-15) uygun düştüğünü, Hz. Peygamber’in (s.a.v.) de onu uyguladığını belirtir; ölenlerin sayısı 600-700 olarak rivayet edilir.
+> Kuşatma kaynaklarda on beş veya yirmi beş gün sürdü denir. Sonunda Kurayzalılar, eski müttefikleri Evs kabilesinden Sa‘d b. Muâz’ın vereceği hükme razı oldular. Sa‘d, savaşabilecek durumdakilerin öldürülmesine, kadın ve çocukların esir edilmesine, mallarının ganimet sayılmasına karar verdi. DİA bu kararın yahudilerin kutsal kitabındaki hükme (Tesniye 20/10-15) uygun düştüğünü, Hz. Peygamber’in (s.a.v.) de onu uyguladığını belirtir. Diyanet’in “Hz. Muhammed’in Hayatı” kitabına göre Benî Kurayza savaşçıları 600-700 civarındaydı.
 
 Çocuk metni: "Kurayza kabilesi, Medine’yi birlikte savunma sözünü tutmadı. Hendek’ten sonra müslümanlar onları kuşattı."
 
 Dil ve ölçü uygun mu? Çocuk modunda bu ders yer almalı mı?
 
+Kaynakta bulunan:
+
+- *Hz. Muhammed’in Hayatı* (Casim Avcı, Mevlâna İdris; DİB Yayınları, Çocuk Kitapları 302, 16. baskı 2025), s. 214-217: ihlali, kuşatmayı ve hakemin hükmünü (erkeklerin idamı, kadın ve çocukların esareti) anlatır. Yetişkin metnimiz bununla uyumlu.
+- *Hadislerle İslâm*, c. 3, s. 587-588: aynı olayı ve Tesniye 20/10-14 bağlantısını verir.
+- DİB 7-10 Yaş Grubu Kur’an Kursları Öğretim Programı (2024), s. 15: 7-10 yaşta "detaylı bilgiler yerine O’nun örnek kişiliği ve güzel ahlakı üzerinde durulur" der. Siyer konuları arasında Kurayza ya da başka bir savaş yoktur.
+- **Öneri:** Yetişkin metni kalsın; ders çocuk modundan çıkarılsın. Uygulama sahibi 2 Ocak 2027'de dersin çocuk modunda uyarıyla kalmasına karar verdi.
+
 Cevap:
 
 **3. Doğum yılı.** 571 esas alındı, DİA kronoloji tablosundaki 569 not olarak yazıldı. Diğer erken yıllar yaşa göre "yaklaşık" verildi. Uygun mu?
+
+Kaynakta bulunan:
+
+- *Hz. Muhammed’in Hayatı* (Casim Avcı, Mevlâna İdris; DİB Yayınları, Çocuk Kitapları 302, 16. baskı 2025), s. 21: "genel kabule göre" 12 Rebîülevvel Pazartesi, 20 Nisan 571.
+- DİA "Muhammed" maddesinin kronoloji tablosu (arama özetinden): 17 Haziran 569.
+- **Öneri:** Olduğu gibi kalsın.
 
 Cevap:
 
 **4. Âyet meâlleri.** Diyanet İşleri Başkanlığı meâli (Tanzil.net üzerinden) kullanılıyor. Çocuklar için bu dil ağır mı? Hangi meâl önerilir?
 
+Kaynakta bulunan:
+
+- DİB'in çocuklara özel bir meâli aramada bulunamadı. Çocuklar için *Kur’an Terimleri Sözlüğü (10+)* var, meâl değil.
+- Çocuk modunda âyet zaten kapalı gelir, isteyen açar.
+- **Öneri:** Aynı meâl kalsın; meâli kendimiz sadeleştirmeyelim.
+
 Cevap:
 
 **5. Salavat.** Türkçede her geçişte "(s.a.v.)", İngilizcede "(pbuh)" yazılıyor. Yeterli mi?
 
+Kaynakta bulunan:
+
+- DİB 7-10 Yaş Grubu Kur’an Kursları Öğretim Programı (2024) "(s.a.s)", *Hadislerle İslâm* "(sav)" yazar; DİA "Salâtüselâm" maddesi (arama özetinden) "s.a.v." kısaltmasının Türkçede kullanıldığını belirtir.
+- Aynı program, s. 15: çocuklar isim anılınca salavat getirmeye teşvik edilir.
+- İngilizce "(pbuh)" için Diyanet kaynağı bulunamadı.
+- **Öneri:** Yeterli, kalsın.
+
 Cevap:
 
-**6. Hassas dersler.** Çocuk modunda şu derslerden önce "Bir büyüğünle birlikte oku" uyarısı çıkıyor: Annesi ve Dedesinin Vefatı, Açık Davet ve Eziyetler, Boykot Yılları, Hüzün Yılı, Tâif Yolculuğu, Bedir Savaşı, Benî Kaynukâ Olayı, Uhud Savaşı, Recî‘ ve Bi’rimaûne Olayları, Nadîroğulları’nın Medine’den Çıkarılması, İfk Hadisesi, Hendek Savaşı, Benî Kurayza, Mûte Savaşı, Son Hastalık ve Vefat, Ridde Savaşları, Hz. Osman, Hz. Ali. Liste uygun mu?
+**6. Hassas dersler.** Çocuk modunda şu derslerden önce "Bir büyüğünle birlikte oku" uyarısı çıkıyor: Annesi ve Dedesinin Vefatı, Açık Davet ve Eziyetler, Boykot Yılları, Hüzün Yılı, Tâif Yolculuğu, Bedir Savaşı, Benî Kaynukâ Olayı, Uhud Savaşı, Recî‘ ve Bi’rimaûne Olayları, Nadîroğulları’nın Medine’den Çıkarılması, İfk Hadisesi, Hendek Savaşı, Benî Kurayza, Hayber’in Fethi, Mûte Savaşı, Huneyn Gazvesi ve Tâif Kuşatması, Son Hastalık ve Vefat, Ridde Savaşları, Hz. Osman, Hz. Ali. Liste uygun mu?
+
+Kaynakta bulunan:
+
+- Böyle bir liste veren kaynak yok; DİB 7-10 Yaş Grubu Kur’an Kursları Öğretim Programı (2024) yalnız anlatımın yaşa uygun olmasını ister.
+- Öteki savaş derslerinde uyarı varken Hayber'in Fethi ile Huneyn Gazvesi ve Tâif Kuşatması'nda yoktu.
+- **Öneri:** Bu ikisi listeye eklensin (18 → 20). 0.4.10'da eklendi.
 
 Cevap:
 
 **7. Çizimler.** Çocuk çizimlerinde insan figürü yok; Kâbe, mescit, mushaf, deve ve kuş gibi çizimler var. Boyama sayfası olarak da kullanılıyor. Sakınca var mı?
+
+Kaynakta bulunan:
+
+- Din İşleri Yüksek Kurulu, "İçinde resim bulunan evde namaz kılınır mı?" (9.8.2019): tapınma ve tazim amacı olmayan, genel ahlaka aykırı düşmeyen canlı resimlerini bazı âlimlerin caiz gördüğünü aktarır. Resmin namaz kılanın görüş alanında olması mekruhtur. https://kurul.diyanet.gov.tr/tr/fetva/icinde-resim-bulunan-evde-namaz-kilinir-mi-/0193c42d-9e16-7250-08c2-0a7c3c30df06
+- Çocuk kitabı ya da boyama sayfası hakkında ayrı bir fetva bulunamadı.
+- **Öneri:** Kalsın; insan figürü yasağımız zaten bundan daha ihtiyatlı.
 
 Cevap:
 

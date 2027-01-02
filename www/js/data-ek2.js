@@ -50,7 +50,7 @@
   });
 
   // Hüzünlü / zor konular: çocuk modunda nazik uyarı ve "atla" seçeneği
-  window.HASSAS = ['amine', 'acik', 'boykot', 'huzun', 'taif', 'bedir', 'kaynuka', 'uhud', 'reci', 'nadir', 'ifk', 'hendek', 'kurayza', 'mute', 'hastalik', 'ridde', 'osman', 'ali'];
+  window.HASSAS = ['amine', 'acik', 'boykot', 'huzun', 'taif', 'bedir', 'kaynuka', 'uhud', 'reci', 'nadir', 'ifk', 'hendek', 'kurayza', 'hayber', 'mute', 'huneyn', 'hastalik', 'ridde', 'osman', 'ali'];
 
   // Bugün bize ne diyor? — soru/gözlem biçiminde, vaaz tonu ve emir kipi yok. [TR, EN]
   window.DUSUN = {

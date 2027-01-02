@@ -1,7 +1,11 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.9';
+  const SURUM = '0.4.10';
   const LISTE = [
+    { s: '0.4.10', t: '2027-01-02', l: [
+      'Hicret dersine, Medine’deki karşılama için kaynaklı bir satır eklendi',
+      'Çocuk modunda Hayber ve Huneyn derslerinden önce de “Bir büyüğünle birlikte oku” uyarısı çıkıyor',
+    ] },
     { s: '0.4.9', t: '2027-01-02', l: [
       'Telefonun geri tuşu açık “Hata bildir” ve “Yorum yaz” penceresini kapatıyor; arkadaki ders yerinde kalıyor',
       'Oyun, mola ve ebeveyn kapısında da alttaki sekme yanık görünüyor'
