@@ -65,6 +65,16 @@ test('the streak survives one missed day but not two', async () => {
   }
 });
 
+test('a streak that is over is not shown as running', async () => {
+  for (const [last, shown] of [[day(0), true], [day(-2), true], [day(-3), false], [day(-20), false]]) {
+    for (const mod of ['buyuk', 'cocuk']) {
+      const page = await visit({ state: { mod, biten: { fil: 1 }, seri: { gun: 7, son: last } } });
+      const seen = await page.evaluate(() => ['yol', 'ben'].map(k => { SY.sekme(k); return [...document.querySelectorAll('h2, p.soluk, .sayac')].map(e => e.textContent).join(' '); }).join(" "));
+      assert.equal(/🔥 7|7 günlük seri/.test(seen), shown, [mod, last, seen].join());
+    }
+  }
+});
+
 test('finishing the last lesson returns to the path', async () => {
   const page = await visit({ state: {} });
   const ids = await lessonIds(page);
