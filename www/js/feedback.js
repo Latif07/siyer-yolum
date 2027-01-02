@@ -54,7 +54,7 @@
     const about = options.about || '';
     if ((draft.about || '') !== about) draft = { text: '', name: draft.name, about };   // an unsent text stays with its own subject
     style();
-    const T = language(options.lang), box = el('dialog', { className: 'lt-fb' }), shut = () => box.close();
+    const T = language(options.lang), box = el('dialog', { className: 'lt-fb' }), shut = () => { box.close(); box.remove(); };
     const say = el('p', { className: 'fb-say' }); say.setAttribute('role', 'status');
     const tell = (text, kind) => { say.textContent = text; say.className = 'fb-say ' + (kind || ''); };
     const close = el('button', { type: 'button', className: 'fb-x', textContent: '✕', onclick: () => shut() }); close.setAttribute('aria-label', T.close);
