@@ -16,7 +16,7 @@ Kaynakta bulunan:
 - *Hadislerle İslâm*, c. 7, s. 31: kadın ve çocukların bu şiiri Hicret'te okuduğunu yazar; kaynağı Beyhakî, *Delâilü’n-nübüvve*, V, 266.
 - *Hadislerle İslâm*, c. 4, s. 516: Tebük dönüşünde çocukların Veda Tepesi'nde karşıladığını yazar (Buhârî, Cihâd, 196), şiirden söz etmez.
 - Sıhhat tartışmasını anlatan bir Diyanet/DİA metni bulunamadı. DİA sayfaları açılmadı, yalnız arama özetleri görüldü.
-- **Öneri:** Hicret'te kalsın, yetişkin metninde "rivayete göre" densin. Taslakta böyle yazıldı.
+- **Öneri:** Hicret'te kalsın, yetişkin metninde "rivayete göre" densin. 0.4.10'da böyle yazıldı.
 
 Cevap:
 
@@ -35,7 +35,7 @@ Kaynakta bulunan:
 - *Hz. Muhammed’in Hayatı* (Casim Avcı, Mevlâna İdris; DİB Yayınları, Çocuk Kitapları 302, 16. baskı 2025), s. 214-217: ihlali, kuşatmayı ve hakemin hükmünü (erkeklerin idamı, kadın ve çocukların esareti) anlatır. Yetişkin metnimiz bununla uyumlu.
 - *Hadislerle İslâm*, c. 3, s. 587-588: aynı olayı ve Tesniye 20/10-14 bağlantısını verir.
 - DİB 7-10 Yaş Grubu Kur’an Kursları Öğretim Programı (2024), s. 15: 7-10 yaşta "detaylı bilgiler yerine O’nun örnek kişiliği ve güzel ahlakı üzerinde durulur" der. Siyer konuları arasında Kurayza ya da başka bir savaş yoktur.
-- **Öneri:** Yetişkin metni kalsın; ders çocuk modundan çıkarılsın. Karar uygulama sahibinin, henüz bir şey değişmedi.
+- **Öneri:** Yetişkin metni kalsın; ders çocuk modundan çıkarılsın. Uygulama sahibi 2 Ocak 2027'de dersin çocuk modunda uyarıyla kalmasına karar verdi.
 
 Cevap:
 
@@ -70,13 +70,13 @@ Kaynakta bulunan:
 
 Cevap:
 
-**6. Hassas dersler.** Çocuk modunda şu derslerden önce "Bir büyüğünle birlikte oku" uyarısı çıkıyor: Annesi ve Dedesinin Vefatı, Açık Davet ve Eziyetler, Boykot Yılları, Hüzün Yılı, Tâif Yolculuğu, Bedir Savaşı, Benî Kaynukâ Olayı, Uhud Savaşı, Recî‘ ve Bi’rimaûne Olayları, Nadîroğulları’nın Medine’den Çıkarılması, İfk Hadisesi, Hendek Savaşı, Benî Kurayza, Mûte Savaşı, Son Hastalık ve Vefat, Ridde Savaşları, Hz. Osman, Hz. Ali. Liste uygun mu?
+**6. Hassas dersler.** Çocuk modunda şu derslerden önce "Bir büyüğünle birlikte oku" uyarısı çıkıyor: Annesi ve Dedesinin Vefatı, Açık Davet ve Eziyetler, Boykot Yılları, Hüzün Yılı, Tâif Yolculuğu, Bedir Savaşı, Benî Kaynukâ Olayı, Uhud Savaşı, Recî‘ ve Bi’rimaûne Olayları, Nadîroğulları’nın Medine’den Çıkarılması, İfk Hadisesi, Hendek Savaşı, Benî Kurayza, Hayber’in Fethi, Mûte Savaşı, Huneyn Gazvesi ve Tâif Kuşatması, Son Hastalık ve Vefat, Ridde Savaşları, Hz. Osman, Hz. Ali. Liste uygun mu?
 
 Kaynakta bulunan:
 
 - Böyle bir liste veren kaynak yok; DİB 7-10 Yaş Grubu Kur’an Kursları Öğretim Programı (2024) yalnız anlatımın yaşa uygun olmasını ister.
 - Öteki savaş derslerinde uyarı varken Hayber'in Fethi ile Huneyn Gazvesi ve Tâif Kuşatması'nda yoktu.
-- **Öneri:** Bu ikisi listeye eklensin (18 → 20). Taslakta eklendi.
+- **Öneri:** Bu ikisi listeye eklensin (18 → 20). 0.4.10'da eklendi.
 
 Cevap:
 
