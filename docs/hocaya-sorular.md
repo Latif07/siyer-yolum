@@ -80,7 +80,7 @@ Kaynakta bulunan:
 
 Cevap:
 
-**7. Çizimler.** Çocuk çizimlerinde insan figürü yok; Kâbe, mescit, mushaf, deve ve kuş gibi çizimler var. Boyama sayfası olarak da kullanılıyor. Sakınca var mı?
+**7. Çizimler.** Çocuk çizimlerinde insan figürü yok; Kâbe, mescit, mushaf, deve ve kuş gibi çizimler var. Boyama sayfası olarak da kullanılıyor. Hayvanların gözü ve ağzı ayarlardan kapatılabiliyor (Yüzsüz). Sakınca var mı?
 
 Kaynakta bulunan:
 

@@ -1,7 +1,10 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.10';
+  const SURUM = '0.4.11';
   const LISTE = [
+    { s: '0.4.11', t: '2027-01-02', l: [
+      'Yeni ayar: çocuk çizimlerinde hayvanlar yüzsüz olabilir (Ben › Mod ve tema). Boyama sayfalarında da geçerli',
+    ] },
     { s: '0.4.10', t: '2027-01-02', l: [
       'Hicret dersine, Medine’deki karşılama için kaynaklı bir satır eklendi',
       'Çocuk modunda Hayber ve Huneyn derslerinden önce de “Bir büyüğünle birlikte oku” uyarısı çıkıyor',
