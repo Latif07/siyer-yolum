@@ -215,3 +215,36 @@ test('a mistake in a lesson is reported with the lesson name; the kids mode does
   await push(kids, 'ders', 'fil');
   assert.equal(await kids.locator('#reportError').count(), 0);
 });
+
+test('animal faces can be left out of the drawings and the colouring page', async () => {
+  const page = await settings({ state: {} });
+  const faces = () => page.evaluate(() => [...document.querySelectorAll('svg .yuz')].map((g) => getComputedStyle(g).visibility));
+  await page.click('[data-yz="yok"]');
+  assert.equal((await S(page)).yuz, 'yok');
+  await openGroups(page);
+  await page.click('[data-m="cocuk"]');
+  for (const id of ['fil', 'sut', 'hicret', 'hasan']) {
+    await go(page, 'ders', id);
+    const list = await faces();
+    assert.ok(list.length && list.every((v) => v === 'hidden'), id);
+  }
+  await go(page, 'boyama', 'fil');
+  assert.ok((await faces()).every((v) => v === 'hidden'));
+  await page.evaluate(() => { document.documentElement.removeAttribute('data-yuz'); });
+  assert.ok((await faces()).every((v) => v === 'visible'));
+});
+
+test('every animal eye in the drawings sits in a face group', async () => {
+  const page = await visit({ state: {} });
+  const loose = await page.evaluate(() => Object.entries(window.CIZIM_C).flatMap(([id, f]) => {
+    const box = document.createElement('div'); box.innerHTML = f();
+    return [...box.querySelectorAll('circle[fill="#2b2b2b"]')].filter((c) => !c.closest('.yuz')).map(() => id);
+  }));
+  assert.deepEqual(loose, []);
+});
+
+test('only the birds of the Elephant incident carry a stone', async () => {
+  const page = await visit({ state: {} });
+  const withStone = await page.evaluate(() => Object.keys(window.CIZIM_C).filter((id) => window.CIZIM_C[id]().includes('r="3.6" fill="#9aa0a6"')));
+  assert.deepEqual(withStone, ['fil']);
+});

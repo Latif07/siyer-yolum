@@ -378,3 +378,6 @@ body[data-mod="cocuk"] .stops > svg path { stroke: #9a5a1a; }
 .ram-list .now { border-radius: var(--r); background: var(--kart); box-shadow: 0 0 0 2px var(--ana); padding-inline: 10px; }
 .ram-list .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .bugun:has(.ram-all) { margin-bottom: 18px; }
+
+/* "Yüzsüz" setting: hide the eyes and mouths of animals in our drawings (visibility keeps getBBox working on the colouring page) */
+[data-yuz="yok"] svg .yuz { visibility: hidden; }
