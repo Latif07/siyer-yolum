@@ -54,7 +54,7 @@
     const about = options.about || '';
     if ((draft.about || '') !== about) draft = { text: '', name: draft.name, about };   // an unsent text stays with its own subject
     style();
-    const T = language(options.lang), box = el('dialog', { className: 'lt-fb' }), shut = () => { box.close(); box.remove(); };
+    const T = language(options.lang), box = el('dialog', { className: 'lt-fb' }), shut = () => box.close();
     const say = el('p', { className: 'fb-say' }); say.setAttribute('role', 'status');
     const tell = (text, kind) => { say.textContent = text; say.className = 'fb-say ' + (kind || ''); };
     const close = el('button', { type: 'button', className: 'fb-x', textContent: '✕', onclick: () => shut() }); close.setAttribute('aria-label', T.close);
@@ -86,8 +86,12 @@
     // The page behind must not react to keys and taps meant for this window (games, shortcuts, swipes)
     for (const type of ['keydown', 'keyup', 'pointerdown', 'pointermove', 'touchstart', 'touchmove', 'click']) box.addEventListener(type, e => e.stopPropagation());
     box.addEventListener('click', e => { if (e.target === box) shut(); });
-    box.addEventListener('close', () => box.remove());   // Escape and the phone's Back
+    // The phone's Back closes this window only: it takes this history entry, and the page behind never hears of it
+    let entry = true;
+    const back = e => { e.stopImmediatePropagation(); removeEventListener('popstate', back, true); entry = false; if (box.open) box.close(); };
+    box.addEventListener('close', () => { box.remove(); if (entry) history.back(); });   // ✕, a tap outside, Escape
     document.body.append(box); box.showModal();
+    try { history.pushState(Object.assign({}, history.state, { ltFeedback: 1 }), ''); addEventListener('popstate', back, true); } catch (e) { entry = false; }
     if (conf.adult !== undefined || options.adult) gate(); else form();
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-feedback]'); if (b) { e.preventDefault(); open(); } });

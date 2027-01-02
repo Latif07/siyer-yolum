@@ -231,7 +231,7 @@
   });
   // Android uygulaması: ana ekranda geri tuşu uygulamayı arka plana alır
   const AppE = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-  if (AppE && AppE.addListener) AppE.addListener('backButton', () => { if (kokMu()) AppE.minimizeApp(); else history.back(); });
+  if (AppE && AppE.addListener) AppE.addListener('backButton', () => { if (kokMu() && !document.querySelector('dialog[open]')) AppE.minimizeApp(); else history.back(); });
   function toast(m) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
   const ust = (baslik, geriVar, sag) => `<header class="ust">${geriVar ? `<button class="geri" data-geri aria-label="${T('Geri', 'Back')}">${IKON.geri}</button>` : `<span class="logo">${IKON.ay}</span>`}<h1>${esc(baslik)}</h1>${sag || ''}</header>`;
@@ -247,8 +247,9 @@
     document.querySelectorAll('.altmenu').forEach(x => x.remove());
     document.body.classList.toggle('tam', TAM_EKRAN.includes(ad));
     if (TAM_EKRAN.includes(ad)) return;
+    let on = ''; for (let i = yigin.length - 1; i >= 0 && !on; i--) on = SEKME_EKRAN[yigin[i][0]] || '';   // parent gate, break, game: the tab it was opened from
     const n = document.createElement('nav'); n.className = 'altmenu'; n.setAttribute('aria-label', T('Ana menü', 'Main menu'));
-    n.innerHTML = SEKME.map(([e, i, y, z]) => `<button data-sek="${e}" class="${SEKME_EKRAN[ad] === e ? 'on' : ''}" ${SEKME_EKRAN[ad] === e ? 'aria-current="page"' : ''}>${IKON[i]}<span>${T(y, z)}</span></button>`).join('');
+    n.innerHTML = SEKME.map(([e, i, y, z]) => `<button data-sek="${e}" class="${on === e ? 'on' : ''}" ${on === e ? 'aria-current="page"' : ''}>${IKON[i]}<span>${T(y, z)}</span></button>`).join('');
     document.body.appendChild(n);
     n.querySelectorAll('[data-sek]').forEach(b => b.onclick = () => sekme(b.dataset.sek));
   }

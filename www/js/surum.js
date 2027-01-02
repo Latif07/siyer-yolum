@@ -1,7 +1,11 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.8';
+  const SURUM = '0.4.9';
   const LISTE = [
+    { s: '0.4.9', t: '2027-01-02', l: [
+      'Telefonun geri tuşu açık “Hata bildir” ve “Yorum yaz” penceresini kapatıyor; arkadaki ders yerinde kalıyor',
+      'Oyun, mola ve ebeveyn kapısında da alttaki sekme yanık görünüyor'
+    ] },
     { s: '0.4.8', t: '2027-01-01', l: [
       'Ben sekmesinin altında «Uygulama olarak ekle»: simgesi ana ekranına gelir',
     ] },
