@@ -1,7 +1,10 @@
 // Sürüm ve yenilikler. Yeni sürümde: SURUM'u artır, LISTE'nin başına ekle (APK notu buradan alınır).
 (function () {
-  const SURUM = '0.4.11';
+  const SURUM = '0.4.12';
   const LISTE = [
+    { s: '0.4.12', t: '2027-01-02', l: [
+      'Ara verilince biten “gün üst üste” serisi artık sürüyormuş gibi görünmüyor',
+    ] },
     { s: '0.4.11', t: '2027-01-02', l: [
       'Yeni ayar: çocuk çizimlerinde hayvanlar yüzsüz olabilir (Ben › Mod ve tema). Boyama sayfalarında da geçerli',
       'Fil Olayı dışındaki çizimlerde kuşlar artık taş taşımıyor',

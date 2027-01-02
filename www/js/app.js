@@ -405,7 +405,7 @@
   }
   // Çocuk ana ekranı: yıldız, seri ve rozet sayaçları
   function cocukSayac() {
-    const y = Object.values(S.yildiz).reduce((a, b) => a + b, 0), g = S.seri.gun || 0, R = rozetler(), r = R.filter(z => z.ok).length;
+    const y = Object.values(S.yildiz).reduce((a, b) => a + b, 0), g = currentStreak(), R = rozetler(), r = R.filter(z => z.ok).length;
     return `<div class="sayac" role="list"><div class="kutu" role="listitem"><b>⭐ ${y}</b><span>${T('yıldız', 'stars')}</span></div><div class="kutu" role="listitem"><b>🔥 ${g}</b><span>${T('gün üst üste', 'days in a row')}</span></div><div class="kutu" role="listitem"><b>🏅 ${r}</b><span>${T('rozet', 'badges')} (${r}/${R.length})</span></div></div>`;
   }
   // Ana ekran: tek büyük "Bugünkü adım" kartı (kendi SVG sahnemiz; insan figürü yok)
@@ -639,6 +639,8 @@
     Object.entries(S.tekrar).forEach(([k, r]) => { if (r.due <= b) { const [id, i] = k.split('#'), e = ders(id), q = e && e.x.sorular && e.x.sorular[+i]; if (q) l.push(q); } });
     return l.slice(0, 3);
   }
+  // Ekranda görünen seri: kayıttaki sayı ancak yeni derste düzelir, seri bozulduysa burada 0 olur
+  const currentStreak = () => (S.seri.son || '') >= gunEkle(-2) ? S.seri.gun || 0 : 0;
   function serisiYaz() {
     const b = gunBugun(); if (S.seri.son === b) return;
     // bir gün ara verilse de seri sürer (dünden veya evvelsi günden)
@@ -743,7 +745,7 @@
   function hedefKarti() {
     const h = S.hedef || 1, n = S.gecmis[gunBugun()] || 0, o = Math.min(1, n / h), C = 2 * Math.PI * 26;
     return `<section class="kart hedef"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${T('Bugünkü hedef: ' + n + ' / ' + h, 'Today’s goal: ' + n + ' / ' + h)}"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--cizgi)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ana)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C * o).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${n >= h ? '✓' : n + '/' + h}</text></svg>
-      <div><b>${n >= h ? T('Bugünkü hedefi tamamladın!', 'Today’s goal is done!') : T('Bugünkü hedef', 'Today’s goal')}</b><p class="soluk" style="margin:2px 0 0">${n >= h ? T('Yarın da devam edelim.', 'Let’s continue tomorrow.') : T('Günde ' + h + ' ders', h + ' lesson' + (h > 1 ? 's' : '') + ' a day')}${S.seri.gun ? ' · 🔥 ' + S.seri.gun : ''}</p></div></section>`;
+      <div><b>${n >= h ? T('Bugünkü hedefi tamamladın!', 'Today’s goal is done!') : T('Bugünkü hedef', 'Today’s goal')}</b><p class="soluk" style="margin:2px 0 0">${n >= h ? T('Yarın da devam edelim.', 'Let’s continue tomorrow.') : T('Günde ' + h + ' ders', h + ' lesson' + (h > 1 ? 's' : '') + ' a day')}${currentStreak() ? ' · 🔥 ' + currentStreak() : ''}</p></div></section>`;
   }
   function favoriKarti() {
     const l = Object.keys(S.favori).map(ders).filter(Boolean); if (!l.length) return '';
@@ -751,7 +753,7 @@
   }
   function ozetKarti() {
     const tum = TUM.length, bitti = TUM.filter(e => gecti(e.x.id)).length;
-    return `<section class="kart"><h2>${S.seri.gun ? T(S.seri.gun + ' günlük seri', S.seri.gun + '-day streak') : T('İlerlemen', 'Your progress')}</h2><p class="soluk" style="margin:0 0 8px"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}</p><div class="ilerle" style="margin:0"><i style="width:${bitti / tum * 100}%"></i></div></section>`;
+    return `<section class="kart"><h2>${currentStreak() ? T(currentStreak() + ' günlük seri', currentStreak() + '-day streak') : T('İlerlemen', 'Your progress')}</h2><p class="soluk" style="margin:0 0 8px"><b>${bitti} / ${tum}</b> ${T('ders tamamlandı', 'lessons completed')}</p><div class="ilerle" style="margin:0"><i style="width:${bitti / tum * 100}%"></i></div></section>`;
   }
   // Android uygulamasında Google, WebView içinden girişe izin vermez; e-posta ile giriş kullanılır
   const yerliMi = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
