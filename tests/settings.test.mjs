@@ -242,3 +242,9 @@ test('every animal eye in the drawings sits in a face group', async () => {
   }));
   assert.deepEqual(loose, []);
 });
+
+test('only the birds of the Elephant incident carry a stone', async () => {
+  const page = await visit({ state: {} });
+  const withStone = await page.evaluate(() => Object.keys(window.CIZIM_C).filter((id) => window.CIZIM_C[id]().includes('r="3.6" fill="#9aa0a6"')));
+  assert.deepEqual(withStone, ['fil']);
+});

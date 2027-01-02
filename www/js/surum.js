@@ -4,6 +4,7 @@
   const LISTE = [
     { s: '0.4.11', t: '2027-01-02', l: [
       'Yeni ayar: çocuk çizimlerinde hayvanlar yüzsüz olabilir (Ben › Mod ve tema). Boyama sayfalarında da geçerli',
+      'Fil Olayı dışındaki çizimlerde kuşlar artık taş taşımıyor',
     ] },
     { s: '0.4.10', t: '2027-01-02', l: [
       'Hicret dersine, Medine’deki karşılama için kaynaklı bir satır eklendi',
