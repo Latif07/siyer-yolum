@@ -76,6 +76,16 @@ const EKRANLAR = [['ana'], ['yol'], ['ben'], ['tekrar'], ['mola'], ['ilk'], ['ka
   await sayfa.evaluate(() => { window.SY.S.mod = 'buyuk'; window.SY.sekme('yol'); window.SY.git('ders', 'fil'); });
   const ust = () => sayfa.evaluate(() => window.SY.durum().map(x => x[0]).join('>'));
   for (const beklenen of ['yol', 'ana']) { await sayfa.evaluate(() => history.back()); await sayfa.waitForTimeout(150); const u = await ust(); if (u !== beklenen) hatalar.push(`geri tuşu: ${beklenen} beklendi, ${u} geldi`); }
+  // Açık mesaj penceresi: geri tuşu yalnız pencereyi kapatır, ders yerinde kalır; ✕ sonrası geri tuşu dersi kapatır
+  await sayfa.evaluate(() => { window.SY.sekme('yol'); window.SY.git('ders', 'fil'); });
+  for (const kapat of ['geri', 'carpi']) {
+    await sayfa.evaluate(() => window.ltFeedback()); await sayfa.waitForTimeout(100);
+    if (kapat === 'geri') await sayfa.evaluate(() => history.back()); else await sayfa.click('.fb-x');
+    await sayfa.waitForTimeout(150); const u = await ust(), n = await sayfa.locator('dialog.lt-fb').count(); if (u !== 'yol>ders' || n) hatalar.push(`mesaj penceresi ${kapat}: ${u}, pencere ${n}`);
+  }
+  await sayfa.evaluate(() => history.back()); await sayfa.waitForTimeout(150); { const u = await ust(); if (u !== 'yol') hatalar.push('mesaj penceresinden sonra geri tuşu: ' + u); }
+  // Alt menüsü olan her ekranda bir sekme yanar
+  for (const [ad, ...a] of EKRANLAR) { await sayfa.evaluate(([x, g]) => { window.SY.sekme('ana'); window.SY.git(x, ...g); }, [ad, a[0] ? [].concat(a[0]) : []]); if (await sayfa.evaluate(() => { const n = document.querySelectorAll('.altmenu'); return n.length && document.querySelectorAll('.altmenu .on').length !== 1; })) hatalar.push('sekme yanmıyor: ' + ad); }
   // Çocuk olay kartları: her olayda emoji, başlık ve metin ayrı ayrı olmalı
   const bozuk = await sayfa.evaluate(() => window.SY.TUM.filter(e => e.x.cocuk.olaylar.some(o => !o.b || !o.m || !/\p{Extended_Pictographic}/u.test(o.e || ''))).map(e => e.x.id));
   if (bozuk.length) hatalar.push('çocuk olay kartı eksik: ' + bozuk.join(','));
